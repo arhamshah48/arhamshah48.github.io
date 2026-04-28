@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EdTech Platform — Security Assessment · ARHAM SHAH</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0b0a14; --bg-deep: #060510; --panel: #11101e; --panel-2: #181628;
+    --border: #1f1d35; --border-bright: #2d2a4a;
+    --text: #c5c1e0; --text-dim: #6a6585; --text-bright: #f0edff;
+    --magenta: #ff2d92; --cyan: #00e5ff; --amber: #ffaa00;
+    --lime: #b6ff3c; --red: #ff4757; --orange: #ff8800;
+    --mono: 'JetBrains Mono', monospace; --display: 'Syne', sans-serif;
+    --condensed: 'Bebas Neue', sans-serif;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--text);
+    font-family: var(--mono); font-size: 14px; line-height: 1.7;
+    min-height: 100vh; position: relative; overflow-x: hidden;
+  }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.06; pointer-events: none; z-index: 100; mix-blend-mode: overlay;
+  }
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .aurora::before {
+    content: ''; position: absolute; width: 700px; height: 700px;
+    border-radius: 50%; filter: blur(140px); opacity: 0.18;
+    background: var(--magenta); top: 10%; right: -15%;
+  }
+  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 10, 20, 0.85); backdrop-filter: blur(12px);
+    padding: 16px 0; position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 0 24px;
+  }
+  .back-link {
+    color: var(--text-dim); text-decoration: none; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--magenta); }
+  .topbar-brand {
+    font-family: var(--display); font-weight: 800; font-size: 16px;
+    color: var(--text-bright); letter-spacing: 0.02em;
+  }
+  article header {
+    padding: 80px 0 60px; border-bottom: 1px solid var(--border);
+    margin-bottom: 60px;
+  }
+  .article-tag {
+    display: inline-flex; gap: 12px; align-items: center;
+    font-size: 10px; letter-spacing: 0.25em; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 24px;
+  }
+  .article-tag::before { content: ''; width: 30px; height: 1px; background: var(--cyan); }
+  article h1 {
+    font-family: var(--display); font-size: clamp(2.3rem, 5.5vw, 4rem);
+    color: var(--text-bright); line-height: 1; margin-bottom: 24px;
+    letter-spacing: -0.03em; font-weight: 800;
+  }
+  article h1 em { font-style: italic; color: var(--magenta); font-weight: 500; }
+
+  /* NDA badge */
+  .nda-banner {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--panel); border: 1px solid var(--amber);
+    padding: 8px 14px; margin-bottom: 24px;
+    font-size: 11px; color: var(--amber); letter-spacing: 0.2em;
+    text-transform: uppercase; font-weight: 600;
+  }
+  .nda-banner::before {
+    content: '🔒'; font-size: 14px;
+  }
+
+  .article-meta {
+    display: flex; gap: 24px; flex-wrap: wrap;
+    padding: 20px 0; border-top: 1px dashed var(--border-bright);
+    border-bottom: 1px dashed var(--border-bright); margin: 32px 0;
+  }
+  .meta-item .lbl {
+    font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim);
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .meta-item .val { color: var(--text-bright); font-size: 13px; }
+  .difficulty-easy { color: var(--lime) !important; }
+  .difficulty-med { color: var(--amber) !important; }
+  .difficulty-hard { color: var(--red) !important; }
+  .summary-box {
+    background: var(--panel); border-left: 3px solid var(--magenta);
+    padding: 20px 24px; margin-top: 24px;
+  }
+  .summary-box .summary-label {
+    font-size: 10px; letter-spacing: 0.25em; color: var(--magenta);
+    text-transform: uppercase; margin-bottom: 8px;
+  }
+  .content { padding-bottom: 100px; }
+  .content h2 {
+    font-family: var(--display); font-size: 30px; color: var(--text-bright);
+    font-weight: 800; margin: 60px 0 20px; letter-spacing: -0.02em;
+    display: flex; align-items: baseline; gap: 16px;
+  }
+  .content h2::before {
+    content: attr(data-num); font-family: var(--condensed); font-size: 48px;
+    color: var(--magenta); letter-spacing: -0.02em; line-height: 1;
+  }
+  .content h3 {
+    font-family: var(--display); font-size: 19px; color: var(--text-bright);
+    font-weight: 700; margin: 36px 0 14px;
+  }
+  .content p { margin-bottom: 18px; color: var(--text); font-size: 15px; }
+  .content p strong { color: var(--text-bright); }
+  .content p em { color: var(--cyan); font-style: normal; background: rgba(0,229,255,0.08); padding: 1px 6px; }
+  .content ul, .content ol { margin: 0 0 20px 20px; color: var(--text); font-size: 15px; }
+  .content li { margin-bottom: 8px; }
+
+  pre {
+    background: var(--bg-deep); border: 1px solid var(--border);
+    border-left: 3px solid var(--cyan);
+    padding: 18px 22px; margin: 20px 0;
+    overflow-x: auto; font-size: 12.5px; line-height: 1.7;
+    color: var(--text); position: relative;
+  }
+  pre::before {
+    content: attr(data-lang); position: absolute; top: 8px; right: 14px;
+    font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  code { font-family: var(--mono); }
+  p code, li code {
+    background: var(--bg-deep); border: 1px solid var(--border);
+    padding: 1px 6px; font-size: 12px; color: var(--cyan);
+  }
+  pre code .c { color: var(--text-dim); font-style: italic; }
+  pre code .k { color: var(--magenta); }
+  pre code .s { color: var(--lime); }
+  pre code .n { color: var(--amber); }
+
+  .callout {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 18px 22px; margin: 24px 0;
+    border-left: 3px solid var(--amber);
+  }
+  .callout.tip { border-left-color: var(--lime); }
+  .callout.warn { border-left-color: var(--red); }
+  .callout.nda { border-left-color: var(--cyan); }
+  .callout-label {
+    font-size: 10px; letter-spacing: 0.25em; color: var(--amber);
+    text-transform: uppercase; font-weight: 700; margin-bottom: 8px;
+  }
+  .callout.tip .callout-label { color: var(--lime); }
+  .callout.warn .callout-label { color: var(--red); }
+  .callout.nda .callout-label { color: var(--cyan); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .vuln-table {
+    margin: 24px 0; border: 1px solid var(--border);
+    background: var(--panel); overflow-x: auto;
+  }
+  .vuln-table table { width: 100%; border-collapse: collapse; min-width: 600px; }
+  .vuln-table th, .vuln-table td {
+    padding: 12px 14px; text-align: left;
+    border-bottom: 1px solid var(--border); font-size: 13px;
+  }
+  .vuln-table th {
+    background: var(--bg-deep); color: var(--text-dim);
+    font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
+    font-weight: 600;
+  }
+  .vuln-table td { color: var(--text); }
+  .vuln-table td:first-child { color: var(--text-bright); font-weight: 500; }
+  .vuln-table tr:last-child td { border-bottom: none; }
+  .sev {
+    display: inline-block; padding: 2px 8px; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700;
+  }
+  .sev-crit { color: var(--red); border: 1px solid var(--red); }
+  .sev-high { color: var(--orange); border: 1px solid var(--orange); }
+  .sev-med { color: var(--amber); border: 1px solid var(--amber); }
+  .sev-low { color: var(--lime); border: 1px solid var(--lime); }
+
+  .sev-tally {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 0; border: 1px solid var(--border); margin: 24px 0;
+  }
+  .sev-tally > div {
+    padding: 20px; text-align: center;
+    border-right: 1px solid var(--border); background: var(--panel);
+  }
+  .sev-tally > div:last-child { border-right: none; }
+  .sev-tally .num { font-family: var(--condensed); font-size: 44px; line-height: 1; }
+  .sev-tally .lbl {
+    font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim);
+    text-transform: uppercase; margin-top: 6px;
+  }
+  .sev-tally .crit .num { color: var(--red); }
+  .sev-tally .high .num { color: var(--orange); }
+  .sev-tally .med .num { color: var(--amber); }
+  .sev-tally .low .num { color: var(--lime); }
+
+  .takeaways {
+    margin-top: 50px; padding: 30px;
+    background: var(--panel); border: 1px solid var(--border-bright);
+    position: relative;
+  }
+  .takeaways::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--magenta), var(--cyan));
+  }
+  .takeaways h3 {
+    font-family: var(--display); color: var(--text-bright);
+    font-size: 22px; font-weight: 800; margin-bottom: 20px;
+  }
+  .takeaways ul { list-style: none; margin: 0; }
+  .takeaways li {
+    padding: 10px 0; padding-left: 24px; position: relative;
+    border-bottom: 1px dotted var(--border); font-size: 14px;
+  }
+  .takeaways li:last-child { border-bottom: none; }
+  .takeaways li::before {
+    content: '→'; position: absolute; left: 0; top: 10px; color: var(--magenta);
+  }
+
+  .team-block {
+    margin: 30px 0; padding: 20px 24px;
+    background: var(--bg-deep); border: 1px dashed var(--border-bright);
+    font-size: 13px;
+  }
+  .team-block .lbl {
+    font-size: 10px; letter-spacing: 0.25em; color: var(--cyan);
+    text-transform: uppercase; margin-bottom: 6px;
+  }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 30px 0;
+    color: var(--text-dim); font-size: 11px; letter-spacing: 0.1em;
+  }
+  .footer-inner {
+    max-width: 1100px; margin: 0 auto; padding: 0 24px;
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .content h2 { font-size: 24px; flex-wrap: wrap; }
+    .content h2::before { font-size: 36px; }
+    .sev-tally { grid-template-columns: repeat(2, 1fr); }
+    .sev-tally > div:nth-child(2) { border-right: none; }
+    .sev-tally > div:nth-child(1), .sev-tally > div:nth-child(2) {
+      border-bottom: 1px solid var(--border);
+    }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <a href="../index.html" class="back-link">← Back to Dossier</a>
+    <div class="topbar-brand">CASE FILE · 0001</div>
+  </div>
+</div>
+
+<article>
+  <div class="container">
+    <header>
+      <div class="article-tag">CASE FILE · CLIENT ENGAGEMENT</div>
+      <div class="nda-banner">Client identity protected · NDA</div>
+      <h1>EdTech Platform — <em>security assessment</em></h1>
+      <div class="article-meta">
+        <div class="meta-item">
+          <div class="lbl">Client Sector</div>
+          <div class="val">Children's Media · Early-stage Startup</div>
+        </div>
+        <div class="meta-item">
+          <div class="lbl">Engagement Type</div>
+          <div class="val">Web App Security Assessment</div>
+        </div>
+        <div class="meta-item">
+          <div class="lbl">Duration</div>
+          <div class="val">4 weeks</div>
+        </div>
+        <div class="meta-item">
+          <div class="lbl">Stack</div>
+          <div class="val">Next.js · Supabase · PostgreSQL</div>
+        </div>
+        <div class="meta-item">
+          <div class="lbl">Severity Distribution</div>
+          <div class="val difficulty-hard">1 Critical · 5 High</div>
+        </div>
+      </div>
+      <div class="summary-box">
+        <div class="summary-label">EXECUTIVE SUMMARY</div>
+        <p style="margin: 0; color: var(--text);">
+          Conducted a 4-week early-stage security assessment of a web platform built on Next.js and Supabase. Identified <strong>12 vulnerabilities</strong> spanning authentication, access control, and database configuration, including a <strong>critical Row-Level Security misconfiguration</strong> that could expose user data via the public anon key. Delivered a prioritized remediation roadmap and a handoff guide for the client's incoming security team.
+        </p>
+      </div>
+      <div class="callout nda">
+        <div class="callout-label">▸ Confidentiality note</div>
+        <p>The client's name and any identifying details have been removed in accordance with the signed non-disclosure agreement. Methodology, findings, and lessons learned are shared at a level that does not compromise the client. Happy to discuss further under NDA.</p>
+      </div>
+      <div class="team-block">
+        <div class="lbl">▸ Team</div>
+        Conducted as part of a four-person assessment team during graduate-level coursework. Findings, methodology, and recommendations were collaboratively developed.
+      </div>
+    </header>
+
+    <div class="content">
+
+      <h2 data-num="01">Engagement scope</h2>
+      <p>The client is an early-stage web platform built on a modern serverless stack. Because the application was still under active development, the engagement was framed as an <em>assessment</em> rather than a live pentest — the goal was to find and fix issues before the platform reached production.</p>
+
+      <p>In scope:</p>
+      <ul>
+        <li>The Next.js client application and its server actions (signup, login, auth flows)</li>
+        <li>Supabase Auth configuration — bot protection, rate limits, and password policies</li>
+        <li>The PostgreSQL database — schema, Row-Level Security policies, and SQL functions</li>
+        <li>Supabase Storage buckets and access control on uploaded media</li>
+        <li>Application logic for user posts, profiles, and media upload flows</li>
+      </ul>
+
+      <h2 data-num="02">Methodology</h2>
+      <p>The assessment combined three complementary frameworks so we wouldn't miss a class of issue by leaning on any single one:</p>
+      <ul>
+        <li><strong>OWASP Top 10</strong> — for a baseline of web application vulnerability categories</li>
+        <li><strong>STRIDE threat modeling</strong> — to systematically reason about Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service, and Elevation of Privilege</li>
+        <li><strong>Supabase security best practices</strong> — configuration review of the dashboard, plus static code review of the repository</li>
+      </ul>
+
+      <p>The work moved through five phases: reconnaissance, threat modeling, vulnerability assessment, proof-of-concept development, and reporting.</p>
+
+      <h2 data-num="03">Threat model (STRIDE)</h2>
+      <p>Applying STRIDE to the application's auth, database, and storage layers surfaced threats that mapped cleanly onto Supabase-specific misconfigurations. A few of the most consequential:</p>
+
+      <div class="vuln-table">
+        <table>
+          <thead>
+            <tr><th>STRIDE</th><th>Threat</th><th>Why it matters</th><th>Impact</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Tampering</td><td>Unauthorized DB writes</td><td>RLS enabled but no policies — open table access possible</td><td><span class="sev sev-crit">Critical</span></td></tr>
+            <tr><td>Elevation of Privilege</td><td>Auth bypass via misconfigured RLS</td><td>Users could escalate to admin-like access</td><td><span class="sev sev-crit">Critical</span></td></tr>
+            <tr><td>Spoofing</td><td>Credential stuffing</td><td>Bot protection disabled — brute-force possible</td><td><span class="sev sev-high">High</span></td></tr>
+            <tr><td>Information Disclosure</td><td>User enumeration via auth errors</td><td>Distinct messages reveal which emails are registered</td><td><span class="sev sev-med">Medium</span></td></tr>
+            <tr><td>Denial of Service</td><td>Password reset flooding</td><td>No rate limiting on auth endpoints</td><td><span class="sev sev-high">High</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 data-num="04">Findings</h2>
+      <p>The full assessment surfaced <strong>12 distinct vulnerabilities</strong>, distributed across severity levels:</p>
+
+      <div class="sev-tally">
+        <div class="crit"><div class="num">1</div><div class="lbl">Critical</div></div>
+        <div class="high"><div class="num">5</div><div class="lbl">High</div></div>
+        <div class="med"><div class="num">5</div><div class="lbl">Medium</div></div>
+        <div class="low"><div class="num">1</div><div class="lbl">Low</div></div>
+      </div>
+
+      <h3>Headline finding: RLS enabled, no policies</h3>
+      <p>The Supabase dashboard flagged several tables as <em>"RLS is enabled but no policies exist for this table."</em> This is one of those Supabase footguns that looks fine but isn't — depending on grants, it can leave tables broadly accessible from any client holding the public anon key.</p>
+
+      <pre data-lang="http"><code><span class="c"># Anyone with the public anon key could potentially issue:</span>
+GET /rest/v1/&lt;table&gt;?select=*
+Authorization: Bearer &lt;anon-key&gt;</code></pre>
+
+      <div class="callout warn">
+        <div class="callout-label">⚠ Why this is critical</div>
+        <p>The anon key is shipped to every browser. If RLS is enabled but no policies exist, the protection model is ambiguous and table-level grants can create unintended access. The fix is explicit: every table needs <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, and <code>DELETE</code> policies tied to <code>auth.uid()</code>.</p>
+      </div>
+
+      <h3>Authentication weaknesses</h3>
+      <p>The Supabase Auth dashboard had three protective features turned off: <strong>bot/abuse protection</strong>, <strong>leaked-password checks (HaveIBeenPwned)</strong>, and <strong>rate limiting</strong>. Together, these would let an attacker brute-force the login endpoint with a wordlist like <code>rockyou.txt</code>:</p>
+
+      <pre data-lang="http"><code>POST /auth/v1/token
+email=user@example.com
+password=&lt;password-from-rockyou.txt&gt;</code></pre>
+
+      <p>Compounding this, the login endpoint returned <em>different error messages</em> for "user not found" versus "wrong password" — a textbook user enumeration vulnerability that lets attackers build a list of real accounts before they even start guessing passwords.</p>
+
+      <h3>Mutable search_path in SQL functions</h3>
+      <p>A database trigger function had no fixed <code>search_path</code>. That's a sneaky one — it means an attacker who can create objects in another schema could trick the function into resolving names against attacker-controlled tables, opening a path to privilege escalation:</p>
+
+      <pre data-lang="sql"><code><span class="c">-- Hypothetical attacker scenario</span>
+<span class="k">SET</span> search_path = attacker_schema, public;
+<span class="k">SELECT</span> public.&lt;target_function&gt;(<span class="n">123</span>);</code></pre>
+
+      <p>The fix is one line: <code>SET search_path = public, pg_catalog;</code> inside the function definition.</p>
+
+      <h2 data-num="05">Recommendations</h2>
+      <p>The report shipped with a developer-ready remediation roadmap organized by domain. The high-impact items:</p>
+
+      <ul>
+        <li><strong>Authentication:</strong> Enable bot protection, leaked-password checks, CAPTCHA on signup/reset, and rate limits on every auth endpoint. Normalize error messages to a generic <em>"Invalid credentials"</em> to kill enumeration.</li>
+        <li><strong>Database:</strong> Write explicit RLS policies for every table — <code>SELECT</code>, <code>INSERT</code>, <code>UPDATE</code>, <code>DELETE</code> — all tied to <code>auth.uid() = user_id</code>. Strip direct table privileges from the <code>anon</code> role; let RLS do all the gating.</li>
+        <li><strong>SQL functions:</strong> Pin <code>search_path</code> in every function definition.</li>
+        <li><strong>Server actions:</strong> Never trust client-supplied <code>role</code>, <code>user_id</code>, or any access-control field. Always derive identity from the verified JWT.</li>
+        <li><strong>Operations:</strong> Enable Supabase auth, DB, and storage logs. Build alerts for failed login bursts, mass signups, and storage enumeration.</li>
+      </ul>
+
+      <h2 data-num="06">Deliverables &amp; handoff</h2>
+      <p>The engagement closed with two artifacts: a final report covering all findings, PoCs, and recommendations, and a <em>handoff guide</em> for the client's next security team. The handoff laid out tasks to re-test quarterly (RLS enforcement, storage permissions, bot protection) and a release-gate checklist (review new server actions, audit new tables for RLS, scan dependencies, verify no secrets are committed).</p>
+
+      <div class="callout">
+        <div class="callout-label">▸ Engagement constraints</div>
+        <p>Because the application was pre-production with the team holding only temporary access, no live pentest was performed. PoCs were theoretical — derived from configuration review and static analysis rather than active exploitation. This is a deliberate framing: assessing during development is cheaper, lower-risk, and catches issues before they ever hit users.</p>
+      </div>
+
+      <div class="takeaways">
+        <h3>What I took from this engagement</h3>
+        <ul>
+          <li>Supabase ships secure-by-default <em>only if</em> you actually configure it. RLS-enabled-no-policies is a class of bug worth checking on every Supabase project.</li>
+          <li>STRIDE shines when paired with platform-specific knowledge — generic threats become concrete misconfigurations.</li>
+          <li>A good security report is a roadmap, not a verdict. Devs should be able to read it, prioritize, and start fixing on day one.</li>
+          <li>"Theoretical PoC" isn't a weakness when the engagement is pre-production — it's the entire point.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</article>
+
+<footer>
+  <div class="footer-inner">
+    <div>CASE FILE 0001 · ARHAM SHAH · DETAILS REDACTED PER NDA</div>
+    <div>STATUS <span style="color: var(--lime);">CLOSED</span></div>
+  </div>
+</footer>
+
+</body>
+</html>

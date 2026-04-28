@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HeaderHound · Security Header Scanner</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #0b0a14;
+    --bg-deep: #060510;
+    --panel: #11101e;
+    --panel-2: #181628;
+    --border: #1f1d35;
+    --border-bright: #2d2a4a;
+    --text: #c5c1e0;
+    --text-dim: #6a6585;
+    --text-bright: #f0edff;
+    --magenta: #ff2d92;
+    --cyan: #00e5ff;
+    --amber: #ffaa00;
+    --lime: #b6ff3c;
+    --red: #ff4757;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --condensed: 'Bebas Neue', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 100;
+    mix-blend-mode: overlay;
+  }
+
+  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+  .aurora::before {
+    content: ''; position: absolute; width: 700px; height: 700px;
+    border-radius: 50%; filter: blur(140px); opacity: 0.2;
+    background: var(--cyan); top: -20%; left: 50%; transform: translateX(-50%);
+  }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* TOP BAR */
+  .topbar {
+    border-bottom: 1px solid var(--border);
+    background: rgba(11, 10, 20, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 16px 0;
+    position: sticky; top: 0; z-index: 50;
+  }
+  .topbar-inner {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px;
+  }
+  .back-link {
+    color: var(--text-dim); text-decoration: none; font-size: 11px;
+    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
+  }
+  .back-link:hover { color: var(--magenta); }
+  .topbar-brand {
+    font-family: var(--display); font-weight: 800; font-size: 16px;
+    color: var(--text-bright); letter-spacing: 0.02em;
+  }
+  .topbar-brand .accent { color: var(--magenta); }
+
+  /* HEADER */
+  .header {
+    padding: 80px 0 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .header .tag {
+    display: inline-block; font-size: 10px; letter-spacing: 0.3em;
+    color: var(--cyan); padding: 6px 14px; border: 1px solid var(--cyan);
+    margin-bottom: 28px; text-transform: uppercase;
+  }
+  .header h1 {
+    font-family: var(--display); font-size: clamp(2.5rem, 7vw, 5rem);
+    color: var(--text-bright); line-height: 0.95; margin-bottom: 20px;
+    letter-spacing: -0.03em; font-weight: 800;
+  }
+  .header h1 .stroke {
+    -webkit-text-stroke: 1.5px var(--magenta);
+    color: transparent; font-style: italic;
+  }
+  .header p {
+    max-width: 580px; margin: 0 auto;
+    color: var(--text-dim); font-size: 15px;
+  }
+
+  /* SCANNER FORM */
+  .scanner {
+    padding: 60px 0;
+  }
+  .scan-form {
+    background: var(--panel); border: 1px solid var(--border-bright);
+    padding: 30px; position: relative;
+  }
+  .scan-form::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--magenta), var(--cyan));
+  }
+  .scan-form-label {
+    font-size: 10px; letter-spacing: 0.25em; color: var(--text-dim);
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .scan-input-row {
+    display: flex; gap: 12px; flex-wrap: wrap;
+  }
+  .scan-input {
+    flex: 1; min-width: 240px;
+    background: var(--bg-deep); border: 1px solid var(--border-bright);
+    color: var(--text-bright); padding: 16px 18px;
+    font-family: var(--mono); font-size: 14px;
+    transition: border-color 0.2s;
+  }
+  .scan-input:focus {
+    outline: none; border-color: var(--magenta);
+  }
+  .scan-input::placeholder { color: var(--text-dim); }
+  .scan-btn {
+    padding: 16px 32px; background: var(--magenta); color: var(--bg-deep);
+    border: none; font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    transition: all 0.25s; white-space: nowrap;
+  }
+  .scan-btn:hover:not(:disabled) {
+    transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--cyan);
+  }
+  .scan-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .scan-presets {
+    margin-top: 16px;
+    display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
+  }
+  .scan-presets-label {
+    font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim);
+    text-transform: uppercase;
+  }
+  .preset-btn {
+    background: transparent; border: 1px solid var(--border-bright);
+    color: var(--text-dim); font-family: var(--mono); font-size: 11px;
+    padding: 4px 10px; cursor: pointer; transition: all 0.2s;
+  }
+  .preset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+  /* RESULTS */
+  .results { padding: 0 0 80px; display: none; }
+  .results.show { display: block; animation: fadeIn 0.5s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  .summary {
+    display: grid; grid-template-columns: 1fr 2fr; gap: 0;
+    background: var(--panel); border: 1px solid var(--border-bright);
+    margin-bottom: 30px;
+  }
+  .grade-block {
+    padding: 40px 30px; text-align: center;
+    border-right: 1px solid var(--border-bright);
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .grade-letter {
+    font-family: var(--condensed); font-size: 140px; line-height: 0.85;
+    letter-spacing: -0.04em;
+  }
+  .grade-A { color: var(--lime); }
+  .grade-B { color: var(--cyan); }
+  .grade-C { color: var(--amber); }
+  .grade-D { color: #ff8800; }
+  .grade-F { color: var(--red); }
+  .grade-score { font-size: 12px; color: var(--text-dim); letter-spacing: 0.2em; margin-top: 8px; }
+
+  .summary-info { padding: 30px; }
+  .summary-url {
+    font-family: var(--mono); font-size: 13px; color: var(--cyan);
+    word-break: break-all; margin-bottom: 12px;
+  }
+  .summary-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-top: 16px;
+  }
+  .summary-stat .num {
+    font-family: var(--condensed); font-size: 38px; line-height: 1;
+  }
+  .summary-stat:nth-child(1) .num { color: var(--lime); }
+  .summary-stat:nth-child(2) .num { color: var(--amber); }
+  .summary-stat:nth-child(3) .num { color: var(--red); }
+  .summary-stat .lbl {
+    font-size: 10px; color: var(--text-dim); letter-spacing: 0.15em;
+    text-transform: uppercase; margin-top: 4px;
+  }
+
+  /* HEADER LIST */
+  .header-list { display: flex; flex-direction: column; gap: 12px; }
+  .hcard {
+    background: var(--panel); border: 1px solid var(--border);
+    padding: 22px 24px; transition: all 0.2s;
+    border-left: 4px solid var(--border);
+  }
+  .hcard.pass { border-left-color: var(--lime); }
+  .hcard.warn { border-left-color: var(--amber); }
+  .hcard.fail { border-left-color: var(--red); }
+  .hcard:hover { background: var(--panel-2); }
+
+  .hcard-head {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 12px; margin-bottom: 10px;
+  }
+  .hcard-name {
+    font-family: var(--display); font-weight: 700; font-size: 17px;
+    color: var(--text-bright);
+  }
+  .hcard-status {
+    font-size: 10px; letter-spacing: 0.2em; padding: 3px 10px;
+    text-transform: uppercase; font-weight: 700;
+  }
+  .hcard.pass .hcard-status { color: var(--lime); border: 1px solid var(--lime); }
+  .hcard.warn .hcard-status { color: var(--amber); border: 1px solid var(--amber); }
+  .hcard.fail .hcard-status { color: var(--red); border: 1px solid var(--red); }
+
+  .hcard-desc { color: var(--text-dim); font-size: 13px; margin-bottom: 12px; }
+
+  .hcard-value {
+    background: var(--bg-deep); border: 1px solid var(--border);
+    padding: 10px 14px; font-size: 12px;
+    word-break: break-all; color: var(--cyan);
+    font-family: var(--mono);
+  }
+  .hcard-value.empty { color: var(--text-dim); font-style: italic; }
+  .hcard-tip {
+    margin-top: 10px; font-size: 11px; color: var(--text-dim);
+    border-top: 1px dotted var(--border); padding-top: 10px;
+  }
+  .hcard-tip strong { color: var(--text); }
+
+  /* LOADING */
+  .loading {
+    display: none; text-align: center; padding: 60px 0;
+  }
+  .loading.show { display: block; }
+  .loading-bar {
+    width: 100%; max-width: 400px; height: 3px;
+    background: var(--border); margin: 0 auto;
+    position: relative; overflow: hidden;
+  }
+  .loading-bar::after {
+    content: ''; position: absolute; top: 0; left: 0; height: 100%;
+    width: 30%; background: linear-gradient(90deg, var(--magenta), var(--cyan));
+    animation: scan 1.4s ease-in-out infinite;
+  }
+  @keyframes scan {
+    0% { left: -30%; } 100% { left: 100%; }
+  }
+  .loading-text {
+    margin-top: 18px; font-size: 11px; color: var(--text-dim);
+    letter-spacing: 0.25em; text-transform: uppercase;
+  }
+
+  /* ERROR */
+  .error {
+    background: rgba(255, 71, 87, 0.08); border: 1px solid var(--red);
+    padding: 20px; color: var(--text); margin-top: 20px;
+    display: none;
+  }
+  .error.show { display: block; }
+  .error strong { color: var(--red); display: block; margin-bottom: 8px; letter-spacing: 0.1em; }
+
+  /* ABOUT TOOL */
+  .about-tool {
+    margin-top: 60px; padding: 30px;
+    background: var(--panel); border: 1px solid var(--border);
+  }
+  .about-tool h3 {
+    font-family: var(--display); color: var(--text-bright);
+    font-size: 18px; margin-bottom: 12px;
+  }
+  .about-tool p { color: var(--text-dim); font-size: 13px; margin-bottom: 8px; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border); padding: 30px 0;
+    color: var(--text-dim); font-size: 11px; letter-spacing: 0.1em;
+  }
+  .footer-inner {
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .summary { grid-template-columns: 1fr; }
+    .grade-block { border-right: none; border-bottom: 1px solid var(--border-bright); }
+    .summary-stats { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="aurora"></div>
+
+<div class="topbar">
+  <div class="container topbar-inner">
+    <a href="../index.html" class="back-link">← Back to Dossier</a>
+    <div class="topbar-brand">HEADER<span class="accent">HOUND</span></div>
+  </div>
+</div>
+
+<header class="header">
+  <div class="container">
+    <span class="tag">LIVE TOOL · v1.0</span>
+    <h1>scan the <span class="stroke">headers.</span></h1>
+    <p>Audit any URL's HTTP security headers — CSP, HSTS, X-Frame-Options, and more — graded against modern best practices.</p>
+  </div>
+</header>
+
+<section class="scanner">
+  <div class="container">
+    <div class="scan-form">
+      <div class="scan-form-label">→ Target URL</div>
+      <div class="scan-input-row">
+        <input type="text" id="urlInput" class="scan-input" placeholder="https://example.com" value="https://github.com" autocomplete="off" />
+        <button id="scanBtn" class="scan-btn">Run Scan →</button>
+      </div>
+      <div class="scan-presets">
+        <span class="scan-presets-label">QUICK SCAN:</span>
+        <button class="preset-btn" data-url="https://github.com">github.com</button>
+        <button class="preset-btn" data-url="https://mozilla.org">mozilla.org</button>
+        <button class="preset-btn" data-url="https://wikipedia.org">wikipedia.org</button>
+        <button class="preset-btn" data-url="https://example.com">example.com</button>
+      </div>
+      <div id="errorBox" class="error"></div>
+    </div>
+
+    <div id="loading" class="loading">
+      <div class="loading-bar"></div>
+      <div class="loading-text">Probing target · Inspecting response headers</div>
+    </div>
+
+    <div id="results" class="results">
+      <div class="summary">
+        <div class="grade-block">
+          <div id="gradeLetter" class="grade-letter grade-A">A</div>
+          <div id="gradeScore" class="grade-score">0 / 100</div>
+        </div>
+        <div class="summary-info">
+          <div style="font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;">Scanned target</div>
+          <div id="summaryUrl" class="summary-url"></div>
+          <div class="summary-stats">
+            <div class="summary-stat"><div id="passCount" class="num">0</div><div class="lbl">Passed</div></div>
+            <div class="summary-stat"><div id="warnCount" class="num">0</div><div class="lbl">Warnings</div></div>
+            <div class="summary-stat"><div id="failCount" class="num">0</div><div class="lbl">Missing</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="headerList" class="header-list"></div>
+    </div>
+
+    <div class="about-tool">
+      <h3>How it works</h3>
+      <p>HeaderHound sends a request to the target URL via a public CORS proxy and inspects the HTTP response headers. Each security-relevant header is checked against a rubric: present and well-configured (PASS), present but suboptimal (WARN), or missing entirely (FAIL).</p>
+      <p style="margin-top: 12px;">The grade reflects what an attacker would see when probing your perimeter. Tools like this are a quick first check — they don't replace a real security audit, but they catch the obvious gaps fast.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container footer-inner">
+    <div>HEADERHOUND · BUILT BY ARHAM SHAH</div>
+    <div>NO DATA STORED · ALL CHECKS RUN CLIENT-SIDE</div>
+  </div>
+</footer>
+
+<script>
+  // Header rubric
+  const HEADERS = [
+    {
+      name: 'Strict-Transport-Security',
+      key: 'strict-transport-security',
+      weight: 20,
+      desc: 'Forces HTTPS connections. Without it, attackers can downgrade traffic to HTTP.',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing entirely. Add: <strong>Strict-Transport-Security: max-age=31536000; includeSubDomains</strong>' };
+        const m = v.match(/max-age=(\d+)/i);
+        const age = m ? parseInt(m[1]) : 0;
+        if (age < 15768000) return { status: 'warn', score: 10, tip: 'Present, but max-age is short. Use at least <strong>15768000</strong> (6 months).' };
+        if (!/includeSubDomains/i.test(v)) return { status: 'warn', score: 15, tip: 'Add <strong>includeSubDomains</strong> to protect all subdomains.' };
+        return { status: 'pass', score: 20, tip: 'Strong HSTS configuration.' };
+      }
+    },
+    {
+      name: 'Content-Security-Policy',
+      key: 'content-security-policy',
+      weight: 25,
+      desc: 'Defines what scripts, styles, and resources can load — your strongest XSS defense.',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing. CSP is the most impactful header you can deploy. Start with a report-only policy.' };
+        if (/unsafe-inline/i.test(v) && /unsafe-eval/i.test(v)) return { status: 'warn', score: 10, tip: 'Uses both <strong>unsafe-inline</strong> and <strong>unsafe-eval</strong> — neutralizes most CSP protection.' };
+        if (/unsafe-inline/i.test(v)) return { status: 'warn', score: 15, tip: 'Allows <strong>unsafe-inline</strong>. Move toward nonces or hashes for inline scripts.' };
+        return { status: 'pass', score: 25, tip: 'CSP is configured. Verify directives match your app\'s actual needs.' };
+      }
+    },
+    {
+      name: 'X-Frame-Options',
+      key: 'x-frame-options',
+      weight: 10,
+      desc: 'Prevents the page from being embedded in iframes (clickjacking protection).',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing. Set to <strong>DENY</strong> or <strong>SAMEORIGIN</strong>. (CSP frame-ancestors also works.)' };
+        if (/deny|sameorigin/i.test(v)) return { status: 'pass', score: 10, tip: 'Clickjacking protection is in place.' };
+        return { status: 'warn', score: 5, tip: 'Unusual value — verify it\'s what you intended.' };
+      }
+    },
+    {
+      name: 'X-Content-Type-Options',
+      key: 'x-content-type-options',
+      weight: 10,
+      desc: 'Stops browsers from MIME-sniffing the content type, blocking certain attack vectors.',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing. Add: <strong>X-Content-Type-Options: nosniff</strong>' };
+        if (/nosniff/i.test(v)) return { status: 'pass', score: 10, tip: 'MIME sniffing is disabled.' };
+        return { status: 'warn', score: 5, tip: 'Should be set to <strong>nosniff</strong>.' };
+      }
+    },
+    {
+      name: 'Referrer-Policy',
+      key: 'referrer-policy',
+      weight: 10,
+      desc: 'Controls how much referrer info leaks when users follow outbound links.',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing. Recommended: <strong>strict-origin-when-cross-origin</strong>' };
+        if (/no-referrer|strict-origin/i.test(v)) return { status: 'pass', score: 10, tip: 'Referrer information is properly restricted.' };
+        if (/unsafe-url/i.test(v)) return { status: 'warn', score: 3, tip: '<strong>unsafe-url</strong> leaks full URLs across origins.' };
+        return { status: 'warn', score: 6, tip: 'Acceptable, but stricter values are recommended.' };
+      }
+    },
+    {
+      name: 'Permissions-Policy',
+      key: 'permissions-policy',
+      weight: 10,
+      desc: 'Restricts which browser features (camera, mic, geolocation, etc.) the page can use.',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing. Lock down APIs you don\'t use, e.g. <strong>camera=(), microphone=(), geolocation=()</strong>' };
+        return { status: 'pass', score: 10, tip: 'Permissions are explicitly scoped.' };
+      }
+    },
+    {
+      name: 'X-XSS-Protection',
+      key: 'x-xss-protection',
+      weight: 5,
+      desc: 'Legacy header for older browsers. Modern apps should rely on CSP instead.',
+      check: (v) => {
+        if (!v) return { status: 'warn', score: 3, tip: 'Deprecated, but still informational. CSP supersedes this.' };
+        if (v.trim() === '0') return { status: 'pass', score: 5, tip: 'Correctly disabled — modern guidance.' };
+        return { status: 'warn', score: 2, tip: 'Modern guidance is to set this to <strong>0</strong> or omit it.' };
+      }
+    },
+    {
+      name: 'Cross-Origin-Opener-Policy',
+      key: 'cross-origin-opener-policy',
+      weight: 5,
+      desc: 'Isolates your browsing context from cross-origin windows (Spectre mitigation).',
+      check: (v) => {
+        if (!v) return { status: 'fail', score: 0, tip: 'Missing. Recommended: <strong>same-origin</strong>' };
+        if (/same-origin/i.test(v)) return { status: 'pass', score: 5, tip: 'Cross-origin isolation is enforced.' };
+        return { status: 'warn', score: 2, tip: 'Consider tightening to <strong>same-origin</strong>.' };
+      }
+    },
+    {
+      name: 'Server',
+      key: 'server',
+      weight: 5,
+      desc: 'Reveals server software/version to attackers. Best to omit or obscure.',
+      check: (v) => {
+        if (!v) return { status: 'pass', score: 5, tip: 'No server info leaked.' };
+        if (/\d/.test(v)) return { status: 'warn', score: 1, tip: 'Reveals version (<strong>' + v + '</strong>). Consider hiding or genericizing.' };
+        return { status: 'warn', score: 3, tip: 'Reveals software (<strong>' + v + '</strong>). Acceptable, but version-free is ideal.' };
+      }
+    }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const urlInput = $('urlInput');
+  const scanBtn = $('scanBtn');
+  const loading = $('loading');
+  const results = $('results');
+  const errorBox = $('errorBox');
+
+  function showError(msg) {
+    errorBox.innerHTML = '<strong>SCAN FAILED</strong>' + msg;
+    errorBox.classList.add('show');
+  }
+  function clearError() { errorBox.classList.remove('show'); }
+
+  function gradeFromScore(score) {
+    if (score >= 90) return 'A';
+    if (score >= 75) return 'B';
+    if (score >= 60) return 'C';
+    if (score >= 40) return 'D';
+    return 'F';
+  }
+
+  async function scan(url) {
+    clearError();
+    results.classList.remove('show');
+
+    // Normalize URL
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+    try { new URL(url); } catch { showError('That doesn\'t look like a valid URL. Try something like https://example.com'); return; }
+
+    loading.classList.add('show');
+    scanBtn.disabled = true;
+
+    try {
+      // Use a CORS proxy that returns headers in JSON
+      // allorigins is a free public proxy that includes response headers
+      const proxyUrl = 'https://api.allorigins.win/get?url=' + encodeURIComponent(url);
+      const res = await fetch(proxyUrl);
+      if (!res.ok) throw new Error('Proxy returned ' + res.status);
+      const data = await res.json();
+
+      // The allorigins API returns the original response in `contents` and metadata
+      // Headers are not always passed through — fallback to checking what we can
+      // Use a more reliable approach: fetch with mode: 'no-cors' won't give headers,
+      // so we try a HEAD request through a different proxy that surfaces headers
+      const headerProxy = 'https://corsproxy.io/?' + encodeURIComponent(url);
+      const probe = await fetch(headerProxy, { method: 'GET' });
+
+      const headers = {};
+      probe.headers.forEach((v, k) => { headers[k.toLowerCase()] = v; });
+
+      renderResults(url, headers);
+    } catch (e) {
+      showError('Couldn\'t reach that URL. The CORS proxy may be down, or the target may not allow this kind of probe. Try one of the preset URLs to verify the tool works.');
+    } finally {
+      loading.classList.remove('show');
+      scanBtn.disabled = false;
+    }
+  }
+
+  function renderResults(url, headers) {
+    let totalScore = 0;
+    let maxScore = 0;
+    let pass = 0, warn = 0, fail = 0;
+
+    const list = $('headerList');
+    list.innerHTML = '';
+
+    HEADERS.forEach(h => {
+      const value = headers[h.key] || '';
+      const result = h.check(value);
+      maxScore += h.weight;
+      totalScore += result.score;
+      if (result.status === 'pass') pass++;
+      else if (result.status === 'warn') warn++;
+      else fail++;
+
+      const card = document.createElement('div');
+      card.className = 'hcard ' + result.status;
+      card.innerHTML = `
+        <div class="hcard-head">
+          <div class="hcard-name">${h.name}</div>
+          <div class="hcard-status">${result.status === 'pass' ? '✓ PASS' : result.status === 'warn' ? '! WARN' : '✗ MISSING'}</div>
+        </div>
+        <div class="hcard-desc">${h.desc}</div>
+        <div class="hcard-value ${value ? '' : 'empty'}">${value ? escapeHtml(value) : '— not present —'}</div>
+        <div class="hcard-tip">${result.tip}</div>
+      `;
+      list.appendChild(card);
+    });
+
+    const finalScore = Math.round((totalScore / maxScore) * 100);
+    const grade = gradeFromScore(finalScore);
+
+    $('gradeLetter').textContent = grade;
+    $('gradeLetter').className = 'grade-letter grade-' + grade;
+    $('gradeScore').textContent = finalScore + ' / 100';
+    $('summaryUrl').textContent = url;
+    $('passCount').textContent = pass;
+    $('warnCount').textContent = warn;
+    $('failCount').textContent = fail;
+
+    results.classList.add('show');
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+
+  scanBtn.addEventListener('click', () => scan(urlInput.value.trim()));
+  urlInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') scan(urlInput.value.trim()); });
+
+  document.querySelectorAll('.preset-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      urlInput.value = b.dataset.url;
+      scan(b.dataset.url);
+    });
+  });
+</script>
+</body>
+</html>

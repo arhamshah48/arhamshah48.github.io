@@ -1,0 +1,65 @@
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.settings/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Dependency directories (in case you ever add tooling)
+node_modules/
+jspm_packages/
+bower_components/
+
+# Build output
+/dist/
+/build/
+/.cache/
+*.min.js.map
+*.min.css.map
+
+# Environment / secrets — NEVER commit
+.env
+.env.local
+.env.*.local
+secrets.json
+*.pem
+*.key
+*.p12
+.aws/
+.ssh/
+
+# Local-only working files
+/scratch/
+/private/
+/drafts/
+*.draft.md
+TODO.local.md
+
+# Large binaries / report sources kept out of git
+*.psd
+*.ai
+*.sketch
+*.fig
+
+# OS clipboard / temp
+*.tmp
+*.temp
+*.bak
