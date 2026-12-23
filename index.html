@@ -1,859 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="Arham Shah — Cybersecurity Professional · Offensive Security & Investigations · Toronto" />
-<link rel="icon" type="image/x-icon" href="arham avatar.png">
-<title>Arham Shah · Cybersecurity Professional</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arham Shah, cybersecurity in Toronto</title>
+<meta name="description" content="I work in security, and I play keyboard and sing. This is my story, told as a song.">
+<meta name="theme-color" content="#d3dbe4">
+<meta property="og:title" content="Arham Shah">
+<meta property="og:description" content="I work in security, and I play keyboard and sing. This is my story, told as a song.">
+<link rel="icon" type="image/jpeg" href="assets/arham-shah.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
-
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap">
 <style>
-  :root {
-    --bg: #0b0a14;
-    --bg-deep: #060510;
-    --panel: #11101e;
-    --panel-2: #181628;
-    --border: #1f1d35;
-    --border-bright: #2d2a4a;
-    --text: #c5c1e0;
-    --text-dim: #6a6585;
-    --text-bright: #f0edff;
-    --magenta: #ff2d92;
-    --cyan: #00e5ff;
-    --amber: #ffaa00;
-    --lime: #b6ff3c;
-    --violet: #9d5cff;
-    --mono: 'JetBrains Mono', ui-monospace, monospace;
-    --display: 'Syne', sans-serif;
-    --condensed: 'Bebas Neue', sans-serif;
-  }
-
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-
-  body {
-    background: var(--bg);
-    color: var(--text);
-    font-family: var(--mono);
-    font-size: 14px;
-    line-height: 1.65;
-    overflow-x: hidden;
-    min-height: 100vh;
-    position: relative;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 100;
-    mix-blend-mode: overlay;
-  }
-
-  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  .aurora::before, .aurora::after {
-    content: ''; position: absolute; border-radius: 50%;
-    filter: blur(120px); opacity: 0.25;
-  }
-  .aurora::before {
-    width: 600px; height: 600px; background: var(--magenta);
-    top: -10%; right: -10%; animation: float1 20s ease-in-out infinite;
-  }
-  .aurora::after {
-    width: 500px; height: 500px; background: var(--cyan);
-    bottom: -10%; left: -10%; animation: float2 25s ease-in-out infinite;
-  }
-
-  @keyframes float1 {
-    0%, 100% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(-100px, 80px) scale(1.1); }
-  }
-  @keyframes float2 {
-    0%, 100% { transform: translate(0,0) scale(1); }
-    50% { transform: translate(120px, -60px) scale(0.9); }
-  }
-
-  .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-
-  .classification-bar {
-    background: var(--magenta); color: var(--bg-deep);
-    text-align: center; padding: 6px 0;
-    font-family: var(--mono); font-size: 10px; font-weight: 700;
-    letter-spacing: 0.4em; text-transform: uppercase;
-    position: relative; z-index: 60;
-  }
-
-  nav {
-    position: sticky; top: 0;
-    background: rgba(11, 10, 20, 0.85); backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--border); z-index: 50; padding: 18px 0;
-  }
-  .nav-inner {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 16px;
-  }
-  .nav-brand {
-    font-family: var(--display); font-weight: 800; font-size: 18px;
-    color: var(--text-bright); letter-spacing: 0.02em;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .nav-brand .dot {
-    width: 8px; height: 8px; background: var(--lime); border-radius: 50%;
-    box-shadow: 0 0 12px var(--lime); animation: pulse 2s ease-in-out infinite;
-  }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.6; transform: scale(0.85); }
-  }
-  .nav-links {
-    display: flex; gap: 28px; list-style: none; font-size: 11px;
-    letter-spacing: 0.15em; text-transform: uppercase; font-weight: 500;
-  }
-  .nav-links a {
-    color: var(--text-dim); text-decoration: none; transition: color 0.2s;
-    position: relative; padding-bottom: 4px;
-  }
-  .nav-links a::after {
-    content: ''; position: absolute; bottom: 0; left: 0;
-    width: 0; height: 1px; background: var(--magenta); transition: width 0.3s;
-  }
-  .nav-links a:hover { color: var(--text-bright); }
-  .nav-links a:hover::after { width: 100%; }
-
-  .hero {
-    min-height: 92vh; display: flex; align-items: center;
-    padding: 80px 0 60px; position: relative;
-  }
-  .hero-grid {
-    display: grid; grid-template-columns: 1.3fr 1fr;
-    gap: 80px; align-items: center; width: 100%;
-  }
-  .hero-meta-row {
-    display: flex; gap: 16px; margin-bottom: 32px; font-size: 10px;
-    letter-spacing: 0.2em; text-transform: uppercase;
-    color: var(--text-dim); flex-wrap: wrap;
-  }
-  .hero-meta-row span:not(:last-child)::after {
-    content: '·'; margin-left: 16px; color: var(--magenta);
-  }
-  .hero h1 {
-    font-family: var(--display); font-size: clamp(3rem, 8vw, 6.5rem);
-    line-height: 0.95; color: var(--text-bright); margin-bottom: 28px;
-    letter-spacing: -0.04em; font-weight: 800;
-  }
-  .hero h1 .stroke {
-    -webkit-text-stroke: 1.5px var(--text-bright);
-    color: transparent; font-style: italic;
-  }
-  .hero h1 .accent { color: var(--magenta); position: relative; display: inline-block; }
-  .hero-tagline {
-    font-size: 17px; color: var(--text); margin-bottom: 36px;
-    max-width: 580px; line-height: 1.6;
-  }
-  .hero-tagline .hl {
-    color: var(--text-bright);
-    background: linear-gradient(transparent 60%, rgba(255,45,146,0.25) 60%);
-    padding: 0 2px;
-  }
-  .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 14px 24px; background: var(--magenta); color: var(--bg-deep);
-    border: none; text-decoration: none; font-family: var(--mono);
-    font-size: 11px; font-weight: 700; letter-spacing: 0.18em;
-    text-transform: uppercase; cursor: pointer; transition: all 0.25s;
-    position: relative; overflow: hidden;
-  }
-  .btn:hover { transform: translate(-2px, -2px); box-shadow: 4px 4px 0 var(--cyan); }
-  .btn.ghost {
-    background: transparent; color: var(--text-bright);
-    border: 1px solid var(--border-bright);
-  }
-  .btn.ghost:hover { border-color: var(--cyan); color: var(--cyan); box-shadow: 4px 4px 0 var(--magenta); }
-
-  .dossier {
-    background: var(--panel); border: 1px solid var(--border-bright);
-    padding: 32px; position: relative; transform: rotate(-1deg);
-  }
-  .dossier::before {
-    content: 'CONFIDENTIAL'; position: absolute; top: 14px; right: -42px;
-    background: var(--magenta); color: var(--bg-deep); padding: 4px 50px;
-    font-size: 10px; font-weight: 700; letter-spacing: 0.3em;
-    transform: rotate(45deg); z-index: 2;
-  }
-  .dossier-header { border-bottom: 1px dashed var(--border-bright); padding-bottom: 18px; margin-bottom: 18px; }
-  .dossier-id { font-size: 10px; color: var(--text-dim); letter-spacing: 0.2em; margin-bottom: 8px; }
-  .dossier-name { font-family: var(--condensed); font-size: 32px; color: var(--text-bright); letter-spacing: 0.05em; line-height: 1; }
-  .dossier-row {
-    display: grid; grid-template-columns: 90px 1fr; gap: 12px;
-    padding: 8px 0; font-size: 12px; border-bottom: 1px dotted var(--border);
-  }
-  .dossier-row:last-child { border-bottom: none; }
-  .dossier-row .k { color: var(--text-dim); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; padding-top: 2px; }
-  .dossier-row .v { color: var(--text-bright); }
-  .dossier-row .v .pill {
-    display: inline-block; padding: 2px 8px; background: var(--bg-deep);
-    border: 1px solid var(--border-bright); font-size: 10px;
-    margin-right: 4px; margin-bottom: 4px; letter-spacing: 0.05em;
-  }
-  .dossier-row .v .pill.m { color: var(--magenta); border-color: var(--magenta); }
-  .dossier-row .v .pill.c { color: var(--cyan); border-color: var(--cyan); }
-  .dossier-row .v .pill.a { color: var(--amber); border-color: var(--amber); }
-
-  section { padding: 110px 0; position: relative; }
-  .section-head {
-    display: grid; grid-template-columns: auto 1fr; gap: 28px;
-    align-items: end; margin-bottom: 60px; padding-bottom: 24px;
-    border-bottom: 1px solid var(--border);
-  }
-  .section-num {
-    font-family: var(--condensed); font-size: 88px; line-height: 0.85;
-    color: var(--magenta); letter-spacing: -0.02em;
-  }
-  .section-title-block .section-tag {
-    font-size: 10px; color: var(--text-dim); letter-spacing: 0.25em;
-    text-transform: uppercase; margin-bottom: 10px;
-    display: flex; align-items: center; gap: 10px;
-  }
-  .section-tag::before { content: ''; width: 30px; height: 1px; background: var(--cyan); }
-  .section-title {
-    font-family: var(--display); font-size: clamp(2.2rem, 4.5vw, 3.4rem);
-    color: var(--text-bright); line-height: 1; letter-spacing: -0.02em; font-weight: 800;
-  }
-  .section-title em { font-style: italic; color: var(--cyan); font-weight: 500; }
-
-  .stats {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 0; border: 1px solid var(--border); background: var(--panel);
-  }
-  .stat { padding: 28px 26px; border-right: 1px solid var(--border); position: relative; }
-  .stat:last-child { border-right: none; }
-  .stat-num { font-family: var(--condensed); font-size: 56px; line-height: 1; color: var(--text-bright); margin-bottom: 8px; }
-  .stat:nth-child(1) .stat-num { color: var(--magenta); }
-  .stat:nth-child(2) .stat-num { color: var(--cyan); }
-  .stat:nth-child(3) .stat-num { color: var(--amber); }
-  .stat:nth-child(4) .stat-num { color: var(--lime); }
-  .stat-label { font-size: 10px; color: var(--text-dim); letter-spacing: 0.2em; text-transform: uppercase; }
-
-  /* EXPERIENCE TIMELINE */
-  .exp-timeline {
-    position: relative;
-    padding-left: 32px;
-  }
-  .exp-timeline::before {
-    content: ''; position: absolute; left: 6px; top: 8px; bottom: 8px;
-    width: 1px; background: linear-gradient(to bottom, var(--magenta), var(--cyan), var(--lime));
-  }
-  .exp-item {
-    margin-bottom: 36px; position: relative;
-    padding: 22px 26px; background: var(--panel); border: 1px solid var(--border);
-    transition: all 0.3s;
-  }
-  .exp-item:last-child { margin-bottom: 0; }
-  .exp-item::before {
-    content: ''; position: absolute; left: -32px; top: 26px;
-    width: 13px; height: 13px; border-radius: 50%;
-    background: var(--bg); border: 2px solid var(--magenta);
-    box-shadow: 0 0 10px rgba(255,45,146,0.3);
-  }
-  .exp-item:nth-child(2)::before { border-color: var(--cyan); box-shadow: 0 0 10px rgba(0,229,255,0.3); }
-  .exp-item:nth-child(3)::before { border-color: var(--amber); box-shadow: 0 0 10px rgba(255,170,0,0.3); }
-  .exp-item:nth-child(4)::before { border-color: var(--lime); box-shadow: 0 0 10px rgba(182,255,60,0.3); }
-  .exp-item:hover { border-color: var(--border-bright); transform: translateX(4px); }
-
-  .exp-head {
-    display: flex; justify-content: space-between; align-items: baseline;
-    flex-wrap: wrap; gap: 8px; margin-bottom: 4px;
-  }
-  .exp-role {
-    font-family: var(--display); font-size: 18px; font-weight: 700;
-    color: var(--text-bright); letter-spacing: -0.01em;
-  }
-  .exp-dates {
-    font-size: 10px; letter-spacing: 0.15em; color: var(--text-dim);
-    text-transform: uppercase;
-  }
-  .exp-company {
-    font-size: 12px; color: var(--cyan); margin-bottom: 12px;
-    letter-spacing: 0.05em;
-  }
-  .exp-company .sep { color: var(--text-dim); margin: 0 8px; }
-  .exp-desc { font-size: 13px; color: var(--text); }
-  .exp-desc ul { list-style: none; margin-top: 8px; }
-  .exp-desc ul li {
-    padding: 4px 0 4px 16px; position: relative;
-  }
-  .exp-desc ul li::before {
-    content: '▸'; position: absolute; left: 0; color: var(--magenta); font-size: 10px;
-  }
-
-  /* SKILLS */
-  .skills-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 0; border: 1px solid var(--border);
-  }
-  .skill-card {
-    background: var(--panel); border-right: 1px solid var(--border);
-    border-bottom: 1px solid var(--border); padding: 32px 28px;
-    transition: all 0.3s; position: relative; overflow: hidden;
-  }
-  .skill-card:hover { background: var(--panel-2); }
-  .skill-card::after {
-    content: ''; position: absolute; top: 0; right: 0;
-    width: 60px; height: 60px;
-    background: linear-gradient(135deg, transparent 50%, currentColor 50%);
-    opacity: 0.15; transition: opacity 0.3s;
-  }
-  .skill-card:hover::after { opacity: 0.4; }
-  .skill-card.s-red { color: var(--magenta); }
-  .skill-card.s-blue { color: var(--cyan); }
-  .skill-card.s-amber { color: var(--amber); }
-  .skill-card.s-violet { color: var(--violet); }
-  .skill-tag {
-    display: inline-block; font-family: var(--condensed); font-size: 22px;
-    letter-spacing: 0.1em; color: currentColor; margin-bottom: 18px;
-  }
-  .skill-card h3 {
-    font-family: var(--display); color: var(--text-bright); font-size: 22px;
-    font-weight: 700; margin-bottom: 18px; letter-spacing: -0.01em;
-  }
-  .skill-list { list-style: none; font-size: 13px; color: var(--text); }
-  .skill-list li {
-    padding: 6px 0; display: flex; align-items: center; gap: 10px;
-    border-bottom: 1px dotted var(--border);
-  }
-  .skill-list li:last-child { border-bottom: none; }
-  .skill-list li::before { content: '→'; color: currentColor; font-size: 12px; }
-
-  /* PROJECTS */
-  .projects-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
-    gap: 20px;
-  }
-  .project-card {
-    background: var(--panel); border: 1px solid var(--border); padding: 0;
-    text-decoration: none; color: inherit; transition: all 0.3s;
-    display: flex; flex-direction: column; position: relative; overflow: hidden;
-  }
-  .project-card:hover { border-color: var(--magenta); transform: translateY(-4px); }
-  .project-card:hover .project-arrow { color: var(--magenta); transform: translate(6px, -6px); }
-  .project-card:hover .project-banner::before { transform: translateX(0); }
-  .project-banner { height: 6px; background: var(--border); position: relative; overflow: hidden; }
-  .project-banner::before {
-    content: ''; position: absolute; inset: 0;
-    background: linear-gradient(90deg, var(--magenta), var(--cyan));
-    transform: translateX(-101%); transition: transform 0.5s;
-  }
-  .project-body { padding: 26px; flex: 1; display: flex; flex-direction: column; }
-  .project-status {
-    display: flex; justify-content: space-between; align-items: center;
-    margin-bottom: 16px; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase;
-  }
-  .status-active { color: var(--lime); }
-  .status-tool { color: var(--amber); }
-  .status-archive { color: var(--text-dim); }
-  .project-arrow {
-    color: var(--text-dim); transition: all 0.3s;
-    font-size: 20px; font-family: var(--condensed);
-  }
-  .project-card h3 {
-    font-family: var(--display); color: var(--text-bright); font-size: 22px;
-    margin-bottom: 12px; font-weight: 700; line-height: 1.2;
-  }
-  .project-card p { color: var(--text-dim); font-size: 13px; margin-bottom: 22px; flex: 1; }
-  .project-stack {
-    display: flex; flex-wrap: wrap; gap: 6px;
-    padding-top: 16px; border-top: 1px dashed var(--border);
-  }
-  .project-stack span {
-    font-size: 10px; color: var(--text-dim); padding: 3px 8px;
-    border: 1px solid var(--border); letter-spacing: 0.08em;
-  }
-
-  /* CERTS */
-  .certs {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 14px;
-  }
-  .cert {
-    border: 1px solid var(--border); background: var(--panel);
-    padding: 22px; transition: all 0.2s; position: relative;
-  }
-  .cert:hover { border-color: var(--cyan); transform: translateY(-2px); }
-  .cert-stamp {
-    position: absolute; top: 8px; right: 10px; font-size: 9px;
-    color: var(--text-dim); letter-spacing: 0.15em;
-  }
-  .cert-name {
-    font-family: var(--display); font-weight: 700; color: var(--text-bright);
-    font-size: 16px; margin-bottom: 6px; margin-top: 4px;
-    line-height: 1.3;
-  }
-  .cert-issuer { font-size: 11px; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; }
-  .cert-year { font-size: 10px; color: var(--cyan); margin-top: 6px; letter-spacing: 0.15em; }
-
-  .contact-block {
-    background: var(--panel); border: 1px solid var(--border-bright);
-    padding: 50px 40px; position: relative; overflow: hidden;
-  }
-  .contact-block::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
-    background: linear-gradient(90deg, var(--magenta), var(--cyan), var(--lime));
-  }
-  .contact-pre {
-    font-family: var(--condensed); font-size: 80px; line-height: 0.9;
-    color: var(--text-bright); letter-spacing: 0.02em; margin-bottom: 28px;
-  }
-  .contact-pre .alt {
-    color: transparent; -webkit-text-stroke: 1.5px var(--magenta); font-style: italic;
-  }
-  .contact-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 24px; margin-top: 32px; padding-top: 32px; border-top: 1px solid var(--border);
-  }
-  .contact-item .label {
-    font-size: 10px; color: var(--text-dim); letter-spacing: 0.2em;
-    text-transform: uppercase; margin-bottom: 6px;
-  }
-  .contact-item a {
-    color: var(--text-bright); text-decoration: none; font-size: 14px;
-    transition: color 0.2s; border-bottom: 1px solid transparent;
-    word-break: break-all;
-  }
-  .contact-item a:hover { color: var(--cyan); border-bottom-color: var(--cyan); }
-
-  footer {
-    border-top: 1px solid var(--border); padding: 40px 0;
-    color: var(--text-dim); font-size: 11px;
-  }
-  .footer-inner {
-    display: flex; justify-content: space-between; flex-wrap: wrap;
-    gap: 16px; letter-spacing: 0.1em;
-  }
-  .footer-inner .lime { color: var(--lime); }
-
-  @media (max-width: 800px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 50px; }
-    .nav-links { gap: 18px; font-size: 10px; }
-    section { padding: 80px 0; }
-    .section-head { grid-template-columns: 1fr; gap: 16px; }
-    .section-num { font-size: 60px; }
-    .stat { border-right: none; border-bottom: 1px solid var(--border); }
-    .stat:last-child { border-bottom: none; }
-    .skill-card { border-right: none; }
-    .contact-pre { font-size: 48px; }
-    .dossier { transform: none; }
-  }
-
-  .reveal {
-    opacity: 0; transform: translateY(24px);
-    animation: reveal 0.9s cubic-bezier(.2,.7,.2,1) forwards;
-  }
-  @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
-  .delay-1 { animation-delay: 0.1s; }
-  .delay-2 { animation-delay: 0.25s; }
-  .delay-3 { animation-delay: 0.4s; }
+body{margin:0}
+a{color:inherit}a:hover{text-decoration-thickness:3px}
+a:focus-visible,summary:focus-visible,button:focus-visible{outline:4px solid currentColor;outline-offset:3px}
+@keyframes sway{50%{transform:rotate(9deg) translateY(-8px)}}
+@keyframes fly{50%{transform:translate(10px,-10px)}}
+@keyframes dim{50%{opacity:.35}}
+.kite{animation:sway 5s ease-in-out infinite}
+.plane{animation:fly 6s ease-in-out infinite}
+.blink1{animation:dim 4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){.kite,.plane,.blink1{animation:none}}
+[data-key]{touch-action:manipulation}
 </style>
 </head>
 <body>
-<div class="aurora"></div>
 
-<div class="classification-bar">/// CLASSIFIED · SUBJECT FILE A-SHAH · ACCESS GRANTED ///</div>
-
-<nav>
-  <div class="container nav-inner">
-    <div class="nav-brand"><img src="arham avatar.png" width="50" height="60"></span>ARHAM SHAH</div>
-    <ul class="nav-links">
-      <li><a href="#about">Subject</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#skills">Capabilities</a></li>
-      <li><a href="#projects">Operations</a></li>
-      <li><a href="#certs">Credentials</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </div>
-</nav>
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="hero-meta-row reveal">
-          <span>TORONTO · CANADA</span>
-          <span>STATUS: ACTIVE</span>
-          <span>CLEARANCE: PUBLIC</span>
-        </div>
-        <h1 class="reveal delay-1">
-          finding<br/>
-          <span class="stroke">the things</span><br/>
-          <span class="accent">others miss.</span>
-        </h1>
-        <p class="hero-tagline reveal delay-2">
-          Cybersecurity professional with <span class="hl">dual post-graduate certifications from York University</span> and a background in software engineering, GRC, and corporate security operations. I work across offensive and investigative security — and I'm targeting roles at <span class="hl">global financial institutions</span> where stakes and structure both matter.
-        </p>
-        <div class="cta-row reveal delay-3">
-          <a href="#projects" class="btn">Open Operations →</a>
-          <a href="#contact" class="btn ghost">Get in Touch →</a>
-        </div>
-      </div>
-
-      <div class="dossier reveal delay-2">
-        <div class="dossier-header">
-          <div class="dossier-id">FILE NO. A-SHAH-01</div>
-          <div class="dossier-name">SUBJECT: ARHAM SHAH</div>
-        </div>
-        <div class="dossier-row"><span class="k">Role</span><span class="v">Cybersecurity Investigator</span></div>
-        <div class="dossier-row"><span class="k">Based</span><span class="v">Toronto · Canada</span></div>
-        <div class="dossier-row"><span class="k">Domains</span>
-          <span class="v">
-            <span class="pill m">OFFENSIVE</span>
-            <span class="pill c">INVESTIGATIONS</span>
-            <span class="pill a">GRC</span>
-          </span>
-        </div>
-        <div class="dossier-row"><span class="k">Experience</span><span class="v">B.Tech CompEng · Dual PG Certs</span></div>
-        <div class="dossier-row"><span class="k">Status</span><span class="v" style="color: var(--lime);">● Open to opportunities</span></div>
-      </div>
-    </div>
-  </div>
+<div style="font-family: 'Rethink Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.5; color: #1a2036; overflow-x: clip">
+<main>
+<section id="intro" style="position: relative; overflow: clip; min-height: 780px; background: #d3dbe4; color: #1a2036">
+<div role="group" aria-label="Playable piano keys" style="position: absolute; left: 0; right: 0; bottom: 0; height: 140px; display: flex; background: #1a2036; padding-top: 8px; box-sizing: border-box"><button type="button" aria-label="C" data-key="60" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="D" data-key="62" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="E" data-key="64" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="F" data-key="65" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="G" data-key="67" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="A" data-key="69" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="B" data-key="71" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="high C" data-key="72" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="high D" data-key="74" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="high E" data-key="76" style="flex: 1 1 0; min-width: 0; margin: 0 1.5px; border: 0; border-radius: 0 0 8px 8px; cursor: pointer; background: #ffffff"></button><button type="button" aria-label="C sharp" data-key="61" style="position: absolute; top: 8px; left: 7.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button><button type="button" aria-label="D sharp" data-key="63" style="position: absolute; top: 8px; left: 17.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button><button type="button" aria-label="F sharp" data-key="66" style="position: absolute; top: 8px; left: 37.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button><button type="button" aria-label="G sharp" data-key="68" style="position: absolute; top: 8px; left: 47.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button><button type="button" aria-label="A sharp" data-key="70" style="position: absolute; top: 8px; left: 57.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button><button type="button" aria-label="high C sharp" data-key="73" style="position: absolute; top: 8px; left: 77.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button><button type="button" aria-label="high D sharp" data-key="75" style="position: absolute; top: 8px; left: 87.1%; width: 5.8%; height: 78px; border: 0; border-radius: 0 0 6px 6px; cursor: pointer; background: #1a2036"></button></div><svg role="img" aria-label="Arham singing and playing keyboard on a rooftop at sunset, above a giant playable piano" viewBox="0 0 1280 780" style="position: absolute; left: 50%; bottom: 0; width: 1280px; height: 780px; margin-left: -640px; overflow: visible; pointer-events: none"><path d="M531 632A240 240 0 1 1 989 632z" fill="#f3e9d2"/><g transform="translate(0 -22)"><path fill="#b1bdcc" d="M-700 660V580h120v-50h110v70h130V520h100v80h120v-40q40-60 80 0v40h70v-90h20v-40l10-24 10 24v40h20v90h90v-50h110v60h120v-90q50-74 100 0v90h60v-130h16v-34l10-24 10 24v34h16v130h110v-70h120v50h100v-90h130v90h120v-50h200v110z"/></g><rect x="-700" y="632" width="2680" height="14" fill="#1a2036"/><path d="M820 50Q1080 220 1380 40" stroke="#1a2036" stroke-width="4" fill="none"/><circle cx="900" cy="108" r="11" fill="#ecd8a6"/><circle cx="980" cy="134" r="11" fill="#ecd8a6"/><circle cx="1060" cy="148" r="11" fill="#ecd8a6"/><circle cx="1140" cy="146" r="11" fill="#ecd8a6"/><circle cx="1220" cy="128" r="11" fill="#ecd8a6"/><circle cx="1300" cy="98" r="11" fill="#ecd8a6"/><g transform="translate(540 634) scale(1)"><circle cx="0" cy="-142" r="25" fill="#1a2036"/><path d="M-32 0V-78q0-34 32-34t32 34V0z" fill="#1a2036"/><path d="M14-88L72-98" stroke="#1a2036" stroke-width="15" stroke-linecap="round"/></g><path d="M600 634L716 546M716 634L600 546" stroke="#1a2036" stroke-width="8"/><rect x="574" y="534" width="170" height="20" fill="#1a2036" rx="4"/><rect x="582" y="526" width="154" height="10" fill="#ffffff"/><rect x="590" y="526" width="7" height="6" fill="#1a2036"/><rect x="604" y="526" width="7" height="6" fill="#1a2036"/><rect x="618" y="526" width="7" height="6" fill="#1a2036"/><rect x="632" y="526" width="7" height="6" fill="#1a2036"/><rect x="646" y="526" width="7" height="6" fill="#1a2036"/><rect x="660" y="526" width="7" height="6" fill="#1a2036"/><rect x="674" y="526" width="7" height="6" fill="#1a2036"/><rect x="688" y="526" width="7" height="6" fill="#1a2036"/><rect x="702" y="526" width="7" height="6" fill="#1a2036"/><rect x="716" y="526" width="7" height="6" fill="#1a2036"/><path d="M746 634h48M770 634V530L640 470L592 496" stroke="#1a2036" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="584" cy="496" r="12" fill="#5f6d8c"/><rect x="880" y="556" width="84" height="76" fill="#1a2036" rx="6"/><circle cx="922" cy="598" r="25" fill="#66718e"/><circle cx="922" cy="598" r="9" fill="#1a2036"/><g transform="translate(706 436) scale(0.9)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#9a2f45"/><path d="M12-4V-74" stroke="#9a2f45" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#9a2f45"/></g></g><g transform="translate(800 330) scale(1.1)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#1a2036"/><ellipse cx="52" cy="-10" rx="15" ry="11" transform="rotate(-20 52 -10)" fill="#1a2036"/><path d="M12-4V-72L64-84V-14" stroke="#1a2036" stroke-width="7" fill="none"/><path d="M12-72L64-84V-66L12-54z" fill="#1a2036"/></g></g><g transform="translate(960 400) scale(0.9)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#3f6b66"/><path d="M12-4V-74" stroke="#3f6b66" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#3f6b66"/></g></g><g transform="translate(1080 300) scale(1.2)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#9a2f45"/><ellipse cx="52" cy="-10" rx="15" ry="11" transform="rotate(-20 52 -10)" fill="#9a2f45"/><path d="M12-4V-72L64-84V-14" stroke="#9a2f45" stroke-width="7" fill="none"/><path d="M12-72L64-84V-66L12-54z" fill="#9a2f45"/></g></g><g transform="translate(1190 420) scale(0.9)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#1a2036"/><path d="M12-4V-74" stroke="#1a2036" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#1a2036"/></g></g><path class="thread" pathLength="1" d="M770 632C770 690 812 640 812 700V780" fill="none" stroke="#9a2f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 64px) 40px 420px clamp(20px, 4vw, 40px)">
+<div style="pointer-events: auto; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h1 style="margin: 0; font-size: clamp(44px, 6.2vw, 84px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Hi, I’m<br>Arham Shah</h1>
+<p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 25em">I work in security, and I play keyboard and sing. This is my story, told as a song. Try the piano below.</p>
+<button type="button" data-play="0" style="align-self: flex-start; font: inherit; font-weight: 700; color: #d3dbe4; background: #1a2036; border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer">Play the music</button><a href="#facts" style="align-self: flex-start; padding: 10px 0; font-weight: 700">Skip to my experience</a></div></div>
 </section>
-
-<section id="about">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">01</div>
-      <div class="section-title-block">
-        <div class="section-tag">SUBJECT BACKGROUND</div>
-        <h2 class="section-title">The <em>operator</em></h2>
-      </div>
-    </div>
-    <p style="font-size: 16px; color: var(--text); max-width: 740px; margin-bottom: 24px;">
-      I started my career as a software engineer in India, working on a GRC platform for one of the country's largest banks — that's where I first saw how security, compliance, and engineering actually intersect inside a financial institution. After moving to Canada in 2022, I took a role in Aviva's 24/7 corporate security control room — physical security and surveillance, not cyber, but exactly the kind of high-pressure, stakeholder-heavy incident response work that translates cleanly into SOC and investigations roles.
-    </p>
-    <p style="font-size: 16px; color: var(--text); max-width: 740px; margin-bottom: 40px;">
-      Two York University post-graduate certificates later — one in <em>Cybersecurity Operations</em>, one in <em>Offensive Cybersecurity</em> — plus two real client engagements under NDA, I'm now combining all three sides of that experience: the developer's eye for systems, the operator's discipline under pressure, and the attacker's eye for what actually breaks.
-    </p>
-    <div class="stats">
-      <div class="stat"><div class="stat-num">2</div><div class="stat-label">PG Certs · York University</div></div>
-      <div class="stat"><div class="stat-num">2</div><div class="stat-label">Client Engagements (NDA)</div></div>
-      <div class="stat"><div class="stat-num">19</div><div class="stat-label">Vulnerabilities Documented</div></div>
-      <div class="stat"><div class="stat-num">22</div><div class="stat-label">IPs Pentested</div></div>
-    </div>
-  </div>
+<section id="verse" style="position: relative; overflow: clip; min-height: 780px; background: #e7d9bb; color: #1a2036">
+<div aria-hidden="true" style="position: absolute; left: calc(50% + 169px); top: 0; bottom: 779px; width: 6px; background: #9a2f45"></div><svg role="img" aria-label="Arham at a computer showing musical notes, beside a bank built from piano keys" viewBox="0 0 1280 780" style="position: absolute; left: 50%; bottom: 0; width: 1280px; height: 780px; margin-left: -640px; overflow: visible; pointer-events: none"><path d="M880 400l170-96 170 96z" fill="#b9985a"/><rect x="896" y="410" width="308" height="24" fill="#b9985a"/><rect x="896" y="440" width="308" height="206" fill="#1a2036"/><rect x="900.0" y="440" width="40" height="202" fill="#ffffff"/><rect x="943.4" y="440" width="40" height="202" fill="#ffffff"/><rect x="986.8" y="440" width="40" height="202" fill="#ffffff"/><rect x="1030.2" y="440" width="40" height="202" fill="#ffffff"/><rect x="1073.6" y="440" width="40" height="202" fill="#ffffff"/><rect x="1117.0" y="440" width="40" height="202" fill="#ffffff"/><rect x="1160.4" y="440" width="40" height="202" fill="#ffffff"/><rect x="929.4" y="440" width="26" height="122" fill="#1a2036"/><rect x="972.8" y="440" width="26" height="122" fill="#1a2036"/><rect x="1059.6" y="440" width="26" height="122" fill="#1a2036"/><rect x="1103.0" y="440" width="26" height="122" fill="#1a2036"/><rect x="1146.4" y="440" width="26" height="122" fill="#1a2036"/><rect x="880" y="652" width="340" height="40" fill="#b9985a"/><path d="M1290 692V230M1290 250H1010M1290 230l-60 20M1290 230l70 20h-70" stroke="#1a2036" stroke-width="9" fill="none"/><path d="M1057 250v36" stroke="#1a2036" stroke-width="4"/><g transform="translate(1050 350) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#9a2f45"/><path d="M12-4V-74" stroke="#9a2f45" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#9a2f45"/></g></g><rect x="-700" y="692" width="2680" height="88" fill="#8a6d42"/><rect x="468" y="574" width="364" height="14" fill="#1a2036"/><rect x="488" y="586" width="12" height="106" fill="#1a2036"/><rect x="800" y="586" width="12" height="106" fill="#1a2036"/><rect x="640" y="470" width="142" height="92" fill="#1a2036" rx="6"/><rect x="700" y="560" width="22" height="16" fill="#1a2036"/><path d="M656 492h110M656 508h110M656 524h110M656 540h110" stroke="#66718e" stroke-width="3"/><g transform="translate(680 526) scale(0.42)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#bcd0cb"/><path d="M12-4V-74" stroke="#bcd0cb" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#bcd0cb"/></g></g><g transform="translate(714 512) scale(0.42)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ecd8a6"/><path d="M12-4V-74" stroke="#ecd8a6" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ecd8a6"/></g></g><g transform="translate(744 534) scale(0.42)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#bcd0cb"/><path d="M12-4V-74" stroke="#bcd0cb" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#bcd0cb"/></g></g><rect x="584" y="564" width="84" height="10" fill="#8791ab" rx="3"/><g transform="translate(566 692) scale(1)"><circle cx="0" cy="-142" r="25" fill="#1a2036"/><path d="M-32 0V-78q0-34 32-34t32 34V0z" fill="#1a2036"/><path d="M18-86L62-124" stroke="#1a2036" stroke-width="15" stroke-linecap="round"/></g><path class="thread" pathLength="1" d="M812 0V400C812 470 850 520 784 520" fill="none" stroke="#9a2f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="thread" pathLength="1" d="M712 576C712 640 812 620 812 700V780" fill="none" stroke="#9a2f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 64px) 40px 420px clamp(20px, 4vw, 40px)">
+<div style="pointer-events: auto; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">I learned<br>to build</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 700">India, 2018 to 2022</p><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 25em">I studied computer engineering. Then I helped build software for one of India’s largest private banks.</p>
+<button type="button" data-play="1" style="align-self: flex-start; font: inherit; font-weight: 700; color: #e7d9bb; background: #1a2036; border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer">Play the music</button><details style="font-size: 18px; max-width: 30em"><summary style="cursor: pointer; font-weight: 700; padding: 10px 0">What I did there</summary><p style="margin: 4px 0 0">I did my B.Tech at Nirma University. At CS Infocomm I tested software and wrote documentation. At Finarya Tech I was a software engineer on a risk and compliance platform.</p></details></div></div>
 </section>
-
-<section id="experience">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">02</div>
-      <div class="section-title-block">
-        <div class="section-tag">FIELD HISTORY</div>
-        <h2 class="section-title">Career <em>timeline</em></h2>
-      </div>
-    </div>
-
-    <div class="exp-timeline">
-      <div class="exp-item">
-        <div class="exp-head">
-          <div class="exp-role">Corporate Security Control Room — Security Officer</div>
-          <div class="exp-dates">Oct 2022 — Present</div>
-        </div>
-        <div class="exp-company">Aviva Canada<span class="sep">·</span>Toronto<span class="sep">·</span><span style="color: var(--text-dim);">Physical Security · Not Cyber</span></div>
-        <div class="exp-desc">
-          <ul>
-            <li>Monitor CCTV, access control, and alarm systems in a 24/7 corporate environment, triaging and escalating physical security incidents to internal stakeholders and law enforcement.</li>
-            <li>Maintain incident logs and coordinate emergency response across a large, regulated organization, applying structured decision-making during simultaneous events.</li>
-            <li><span style="color: var(--cyan);">Transferable to cyber:</span> incident triage discipline, structured escalation, stakeholder communication under pressure, and 24/7 control-room operating tempo — the same patterns used in a SOC, applied to a different threat surface.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <div class="exp-role">Tech Associate</div>
-          <div class="exp-dates">Oct 2023 — Jan 2024</div>
-        </div>
-        <div class="exp-company">Z Nation Global<span class="sep">·</span>Toronto</div>
-        <div class="exp-desc">
-          <ul>
-            <li>Conducted structured risk and technical assessments for 10+ startups, identifying security and operational control gaps and communicating findings to stakeholders through clear written and verbal reporting.</li>
-            <li>Coordinated deliverables and escalated risks across multiple business lines in a fast-paced, multi-stakeholder environment.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <div class="exp-role">Software Engineer</div>
-          <div class="exp-dates">May 2022 — Nov 2022</div>
-        </div>
-        <div class="exp-company">Finarya Tech Pvt. Ltd<span class="sep">·</span>India</div>
-        <div class="exp-desc">
-          <ul>
-            <li>Contributed to the development of an enterprise GRC platform for one of India's largest private banks — gaining direct exposure to data security workflows, identity controls, and regulatory compliance in a major financial institution.</li>
-            <li>Collaborated with client stakeholders to gather security and compliance requirements, translating them into technical solutions aligned with audit and regulatory objectives.</li>
-            <li>Managed version control and code integrity via GitHub and SourceTree, maintaining audit traceability across development sprints.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="exp-item">
-        <div class="exp-head">
-          <div class="exp-role">Associate, Professional Services</div>
-          <div class="exp-dates">Jul 2021 — Apr 2022</div>
-        </div>
-        <div class="exp-company">CS Infocomm Pvt. Ltd<span class="sep">·</span>India</div>
-        <div class="exp-desc">
-          <ul>
-            <li>Collaborated across cross-functional teams to gather requirements, conduct QA testing, and escalate issues — demonstrating strong problem-solving and communication skills in a large professional organization.</li>
-            <li>Maintained comprehensive project documentation to support traceability, change tracking, and audit readiness.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
+<section id="key-change" style="position: relative; overflow: clip; min-height: 780px; background: #bcd0cb; color: #1a2036">
+<div aria-hidden="true" style="position: absolute; left: calc(50% + 169px); top: 0; bottom: 779px; width: 6px; background: #9a2f45"></div><svg role="img" aria-label="A plane flying to Toronto over a sea drawn as lines of sheet music" viewBox="0 0 1280 780" style="position: absolute; left: 50%; bottom: 0; width: 1280px; height: 780px; margin-left: -640px; overflow: visible; pointer-events: none"><circle cx="1130" cy="210" r="74" fill="#ecd8a6"/><g fill="#ffffff"><path d="M960 330q0-22 24-22 8-24 34-20 26-10 38 14 26 0 26 28z"/></g><path fill="#8aaaa5" d="M900 650V560h50v-40h60v60h30V490h54v90h34v-50h8v-34l6-190 7-60 7 60 6 190v34h8v50h30V500h64v60h40v-30h70v60h500v60zM1112 506h44l-8 26h-28z"/><path fill="#8aaaa5" d="M-700 650v-50h560v-50h90v30h50q36-56 72 0h20v-60h14v-28l8-20 8 20v28h14v60h60v-30h70v100z"/><rect x="-700" y="620" width="2680" height="160" fill="#23504f"/><path d="M-700 650q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0" stroke="#bcd0cb" stroke-width="3" fill="none"/><path d="M-700 674q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0" stroke="#bcd0cb" stroke-width="3" fill="none"/><path d="M-700 698q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0" stroke="#bcd0cb" stroke-width="3" fill="none"/><path d="M-700 722q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0" stroke="#bcd0cb" stroke-width="3" fill="none"/><path d="M-700 746q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0q40-14 80 0t80 0" stroke="#bcd0cb" stroke-width="3" fill="none"/><g transform="translate(500 700) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ffffff"/><path d="M12-4V-74" stroke="#ffffff" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ffffff"/></g></g><g transform="translate(610 676) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ffffff"/><ellipse cx="52" cy="-10" rx="15" ry="11" transform="rotate(-20 52 -10)" fill="#ffffff"/><path d="M12-4V-72L64-84V-14" stroke="#ffffff" stroke-width="7" fill="none"/><path d="M12-72L64-84V-66L12-54z" fill="#ffffff"/></g></g><g transform="translate(730 724) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ecd8a6"/><path d="M12-4V-74" stroke="#ecd8a6" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ecd8a6"/></g></g><g transform="translate(900 700) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ffffff"/><path d="M12-4V-74" stroke="#ffffff" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ffffff"/></g></g><g transform="translate(1010 676) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ffffff"/><path d="M12-4V-74" stroke="#ffffff" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ffffff"/></g></g><g transform="translate(1120 726) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ecd8a6"/><ellipse cx="52" cy="-10" rx="15" ry="11" transform="rotate(-20 52 -10)" fill="#ecd8a6"/><path d="M12-4V-72L64-84V-14" stroke="#ecd8a6" stroke-width="7" fill="none"/><path d="M12-72L64-84V-66L12-54z" fill="#ecd8a6"/></g></g><g transform="translate(200 700) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ffffff"/><path d="M12-4V-74" stroke="#ffffff" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ffffff"/></g></g><g transform="translate(330 724) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#ffffff"/><path d="M12-4V-74" stroke="#ffffff" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#ffffff"/></g></g><path class="thread" pathLength="1" d="M812 0V310C812 400 430 350 430 420C436 460 520 466 572 462" fill="none" stroke="#9a2f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="thread" pathLength="1" d="M700 490C700 590 812 570 812 690V780" fill="none" stroke="#9a2f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 10)"><g class="plane"><path d="M560 430l-26-58h30l40 48h120q62 4 74 34-10 24-60 26H604q-34 0-44-50z" fill="#ffffff"/><path d="M650 462h54l-62 72h-26zM534 372h30l28 34-42 0z" fill="#9a2f45"/><path d="M734 430h20q18 4 26 16h-46z" fill="#1a2036"/><circle cx="620" cy="440" r="6" fill="#1a2036"/><circle cx="642" cy="440" r="6" fill="#1a2036"/><circle cx="664" cy="440" r="6" fill="#1a2036"/><circle cx="686" cy="440" r="6" fill="#1a2036"/><circle cx="708" cy="440" r="6" fill="#1a2036"/></g></g></svg>
+<div style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 64px) 40px 420px clamp(20px, 4vw, 40px)">
+<div style="pointer-events: auto; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">I moved<br>to Canada</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 700">2022</p><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 25em">A new country and a new start.</p>
+<button type="button" data-play="2" style="align-self: flex-start; font: inherit; font-weight: 700; color: #bcd0cb; background: #1a2036; border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer">Play the music</button></div></div>
 </section>
-
-<section id="skills">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">03</div>
-      <div class="section-title-block">
-        <div class="section-tag">CAPABILITIES MATRIX</div>
-        <h2 class="section-title">The <em>arsenal</em></h2>
-      </div>
-    </div>
-    <div class="skills-grid">
-      <div class="skill-card s-red">
-        <div class="skill-tag">[ OFFENSIVE ]</div>
-        <h3>Offensive Security</h3>
-        <ul class="skill-list">
-          <li>Penetration testing methodology</li>
-          <li>Burp Suite, Metasploit, Nmap</li>
-          <li>Vulnerability assessment (Nessus)</li>
-          <li>Network log analysis &amp; OSINT</li>
-          <li>OWASP Top 10 · MITRE ATT&amp;CK</li>
-        </ul>
-      </div>
-      <div class="skill-card s-blue">
-        <div class="skill-tag">[ INVESTIGATIONS ]</div>
-        <h3>Investigations &amp; Response</h3>
-        <ul class="skill-list">
-          <li>Incident triage &amp; structured escalation</li>
-          <li>Investigation methodology (coursework)</li>
-          <li>Incident documentation &amp; reporting</li>
-          <li>Stakeholder &amp; law enforcement liaison</li>
-          <li>NIST Cybersecurity Framework</li>
-        </ul>
-      </div>
-      <div class="skill-card s-amber">
-        <div class="skill-tag">[ GRC ]</div>
-        <h3>Risk &amp; Compliance</h3>
-        <ul class="skill-list">
-          <li>Risk &amp; technical assessments</li>
-          <li>Identity &amp; access management</li>
-          <li>Audit traceability &amp; documentation</li>
-          <li>Regulatory &amp; compliance workflows</li>
-          <li>STRIDE threat modeling</li>
-        </ul>
-      </div>
-      <div class="skill-card s-violet">
-        <div class="skill-tag">[ TOOLING ]</div>
-        <h3>Languages &amp; Tools</h3>
-        <ul class="skill-list">
-          <li>Python · Bash · Java · SQL</li>
-          <li>Linux (Kali) · Windows</li>
-          <li>Wireshark, tcpdump</li>
-          <li>JIRA, GitHub, SourceTree</li>
-          <li>Microsoft Suite</li>
-        </ul>
-      </div>
-    </div>
-  </div>
+<section id="nocturne" style="position: relative; overflow: clip; min-height: 780px; background: #2b3b60; color: #ffffff">
+<div aria-hidden="true" style="position: absolute; left: calc(50% + 169px); top: 0; bottom: 779px; width: 6px; background: #d8b468"></div><svg role="img" aria-label="Two people at night facing a wall of security screens that pulse like a sound mixer" viewBox="0 0 1280 780" style="position: absolute; left: 50%; bottom: 0; width: 1280px; height: 780px; margin-left: -640px; overflow: visible; pointer-events: none"><rect x="-700" y="700" width="2680" height="80" fill="#1a2036"/><g transform="translate(468 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink0"><rect x="12" y="46" width="10" height="14" fill="#bcd0cb"/><rect x="27" y="30" width="10" height="30" fill="#bcd0cb"/><rect x="42" y="14" width="10" height="46" fill="#ecd8a6"/><rect x="57" y="36" width="10" height="24" fill="#bcd0cb"/><rect x="72" y="22" width="10" height="38" fill="#ecd8a6"/><rect x="87" y="42" width="10" height="18" fill="#bcd0cb"/></g></g><g transform="translate(590 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink1"><rect x="12" y="38" width="10" height="22" fill="#bcd0cb"/><rect x="27" y="18" width="10" height="42" fill="#ecd8a6"/><rect x="42" y="42" width="10" height="18" fill="#bcd0cb"/><rect x="57" y="30" width="10" height="30" fill="#bcd0cb"/><rect x="72" y="10" width="10" height="50" fill="#ecd8a6"/><rect x="87" y="26" width="10" height="34" fill="#ecd8a6"/></g></g><g transform="translate(712 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink2"><path d="M16 58V26h32v32zM60 58V14h32v44z" fill="#8791ab"/><path d="M70 58V36h12v22z" fill="#ecd8a6"/></g></g><g transform="translate(834 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink0"><rect x="12" y="26" width="10" height="34" fill="#ecd8a6"/><rect x="27" y="40" width="10" height="20" fill="#bcd0cb"/><rect x="42" y="32" width="10" height="28" fill="#bcd0cb"/><rect x="57" y="12" width="10" height="48" fill="#ecd8a6"/><rect x="72" y="44" width="10" height="16" fill="#bcd0cb"/><rect x="87" y="34" width="10" height="26" fill="#bcd0cb"/></g></g><g transform="translate(956 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink1"><circle cx="53" cy="28" r="9" fill="#d8b468"/><path d="M36 58q0-18 17-18t17 18z" fill="#d8b468"/></g></g><g transform="translate(1078 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink2"><path d="M10 35h12l8-20 12 42 12-34 8 20 8-8h28" stroke="#ecd8a6" stroke-width="5" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(1200 400)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink0"><rect x="12" y="46" width="10" height="14" fill="#bcd0cb"/><rect x="27" y="30" width="10" height="30" fill="#bcd0cb"/><rect x="42" y="14" width="10" height="46" fill="#ecd8a6"/><rect x="57" y="36" width="10" height="24" fill="#bcd0cb"/><rect x="72" y="22" width="10" height="38" fill="#ecd8a6"/><rect x="87" y="42" width="10" height="18" fill="#bcd0cb"/></g></g><g transform="translate(468 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink1"><rect x="12" y="46" width="10" height="14" fill="#bcd0cb"/><rect x="27" y="30" width="10" height="30" fill="#bcd0cb"/><rect x="42" y="14" width="10" height="46" fill="#ecd8a6"/><rect x="57" y="36" width="10" height="24" fill="#bcd0cb"/><rect x="72" y="22" width="10" height="38" fill="#ecd8a6"/><rect x="87" y="42" width="10" height="18" fill="#bcd0cb"/></g></g><g transform="translate(590 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink2"><rect x="12" y="38" width="10" height="22" fill="#bcd0cb"/><rect x="27" y="18" width="10" height="42" fill="#ecd8a6"/><rect x="42" y="42" width="10" height="18" fill="#bcd0cb"/><rect x="57" y="30" width="10" height="30" fill="#bcd0cb"/><rect x="72" y="10" width="10" height="50" fill="#ecd8a6"/><rect x="87" y="26" width="10" height="34" fill="#ecd8a6"/></g></g><g transform="translate(712 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink0"><path d="M16 58V26h32v32zM60 58V14h32v44z" fill="#8791ab"/><path d="M70 58V36h12v22z" fill="#ecd8a6"/></g></g><g transform="translate(834 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink1"><rect x="12" y="26" width="10" height="34" fill="#ecd8a6"/><rect x="27" y="40" width="10" height="20" fill="#bcd0cb"/><rect x="42" y="32" width="10" height="28" fill="#bcd0cb"/><rect x="57" y="12" width="10" height="48" fill="#ecd8a6"/><rect x="72" y="44" width="10" height="16" fill="#bcd0cb"/><rect x="87" y="34" width="10" height="26" fill="#bcd0cb"/></g></g><g transform="translate(956 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink2"><circle cx="53" cy="28" r="9" fill="#d8b468"/><path d="M36 58q0-18 17-18t17 18z" fill="#d8b468"/></g></g><g transform="translate(1078 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink0"><path d="M10 35h12l8-20 12 42 12-34 8 20 8-8h28" stroke="#ecd8a6" stroke-width="5" fill="none" stroke-linejoin="round"/></g></g><g transform="translate(1200 484)"><rect x="0" y="0" width="108" height="70" fill="#1a2036" rx="4"/><g class="blink1"><rect x="12" y="46" width="10" height="14" fill="#bcd0cb"/><rect x="27" y="30" width="10" height="30" fill="#bcd0cb"/><rect x="42" y="14" width="10" height="46" fill="#ecd8a6"/><rect x="57" y="36" width="10" height="24" fill="#bcd0cb"/><rect x="72" y="22" width="10" height="38" fill="#ecd8a6"/><rect x="87" y="42" width="10" height="18" fill="#bcd0cb"/></g></g><path d="M790 360l-210 340h360l-110-340z" fill="#ecd8a6" opacity="0.14"/><path d="M520 636h580l40 64H480z" fill="#1a2036"/><rect x="560" y="618" width="60" height="18" fill="#8791ab"/><rect x="900" y="618" width="60" height="18" fill="#8791ab"/><g transform="translate(664 724) scale(1)"><circle cx="0" cy="-142" r="25" fill="#ecd8a6"/><path d="M-32 0V-78q0-34 32-34t32 34V0z" fill="#ecd8a6"/><path d="M-27-140v-6q0-28 27-28t27 28v6" stroke="#d8b468" stroke-width="7" fill="none"/><rect x="-34" y="-150" width="13" height="26" rx="5" fill="#d8b468"/><rect x="21" y="-150" width="13" height="26" rx="5" fill="#d8b468"/></g><g transform="translate(772 724) scale(1)"><circle cx="0" cy="-142" r="25" fill="#ecd8a6"/><path d="M-32 0V-78q0-34 32-34t32 34V0z" fill="#ecd8a6"/></g><path d="M604 690h232v90H604z" fill="#1a2036"/><path d="M1150 290a52 52 0 1 0 50 74 44 44 0 1 1-50-74z" fill="#ecd8a6"/><path class="thread" pathLength="1" d="M812 0V326" fill="none" stroke="#d8b468" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="thread" pathLength="1" d="M842 362C900 362 852 400 852 440S886 600 860 650S812 700 812 780" fill="none" stroke="#d8b468" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(0 30) rotate(14 812 316)"><rect x="766" y="296" width="86" height="40" fill="#ffffff" rx="6"/><rect x="746" y="304" width="22" height="24" fill="#ecd8a6"/><circle cx="836" cy="316" r="6" fill="#d8b468"/></g></svg>
+<div style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 64px) 40px 420px clamp(20px, 4vw, 40px)">
+<div style="pointer-events: auto; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">I keep watch</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 700">Aviva Canada, Toronto, October 2022 to now</p><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 25em">I work in a security control room that never closes. When something is wrong, I stay calm and act fast.</p>
+<button type="button" data-play="3" style="align-self: flex-start; font: inherit; font-weight: 700; color: #2b3b60; background: #ffffff; border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer">Play the music</button><details style="font-size: 18px; max-width: 30em"><summary style="cursor: pointer; font-weight: 700; padding: 10px 0">What I do there</summary><p style="margin: 4px 0 0">I watch cameras, doors and alarms. When something happens, I call the right people, including the police. This is physical security, and it taught me habits I use in cyber.</p></details></div></div>
 </section>
-
-<section id="projects">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">04</div>
-      <div class="section-title-block">
-        <div class="section-tag">FIELD OPERATIONS</div>
-        <h2 class="section-title">Projects &amp; <em>case files</em></h2>
-      </div>
-    </div>
-    <div class="projects-grid">
-      <a href="writeups/edtech-assessment.html" class="project-card">
-        <div class="project-banner"></div>
-        <div class="project-body">
-          <div class="project-status">
-            <span class="status-active">● CLIENT ENGAGEMENT · NDA</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <h3>EdTech Platform — Security Assessment</h3>
-          <p>4-week security assessment of a Next.js + Supabase web platform for a children's media startup. Identified 12 vulnerabilities (1 critical, 5 high) across authentication, RLS policies, and storage — delivered with developer-ready remediation guidance.</p>
-          <div class="project-stack">
-            <span>STRIDE</span><span>OWASP</span><span>SUPABASE</span><span>NEXT.JS</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="writeups/restaurant-chain-pentest.html" class="project-card">
-        <div class="project-banner"></div>
-        <div class="project-body">
-          <div class="project-status">
-            <span class="status-active">● CLIENT ENGAGEMENT · NDA</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <h3>Restaurant Chain — External Pentest</h3>
-          <p>External perimeter penetration test across 22 locations of a national restaurant chain. Hardened perimeter shifted the threat model toward identity-based attacks, OSINT, and phishing — mapped to MITRE ATT&amp;CK with prioritized recommendations.</p>
-          <div class="project-stack">
-            <span>NMAP</span><span>OSINT</span><span>MITRE ATT&amp;CK</span><span>STRIDE</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="tools/header-scanner.html" class="project-card">
-        <div class="project-banner"></div>
-        <div class="project-body">
-          <div class="project-status">
-            <span class="status-tool">● LIVE TOOL</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <h3>HeaderHound</h3>
-          <p>Interactive HTTP security header scanner. Audit any URL's CSP, HSTS, X-Frame-Options and more — graded against modern best practices. Built to demonstrate practical AppSec knowledge in a hands-on way.</p>
-          <div class="project-stack">
-            <span>JAVASCRIPT</span><span>SECURITY</span><span>OPEN SOURCE</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="#" class="project-card">
-        <div class="project-banner"></div>
-        <div class="project-body">
-          <div class="project-status">
-            <span class="status-active">● ACADEMIC CAPSTONE</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <h3>Penetration Testing &amp; Investigation Capstone</h3>
-          <p>Full-scope penetration test across target systems with findings documented in a structured report — attack paths, CVSS-based risk ratings, and remediation recommendations mapped to OWASP Top 10 and MITRE ATT&amp;CK.</p>
-          <div class="project-stack">
-            <span>YORK UNIVERSITY</span><span>CVSS</span><span>OWASP</span><span>MITRE</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="#" class="project-card">
-        <div class="project-banner"></div>
-        <div class="project-body">
-          <div class="project-status">
-            <span class="status-active">● ONGOING</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <h3>TryHackMe — Hands-on Labs &amp; CTFs</h3>
-          <p>Continuous practice through TryHackMe — web application attacks, network security, privilege escalation, plus SOC-focused rooms covering threat detection and incident response. Profile available on request.</p>
-          <div class="project-stack">
-            <span>WEB EXPLOITS</span><span>PRIVESC</span><span>SOC</span><span>CTF</span>
-          </div>
-        </div>
-      </a>
-
-      <a href="#" class="project-card">
-        <div class="project-banner"></div>
-        <div class="project-body">
-          <div class="project-status">
-            <span class="status-archive">● MORE COMING</span>
-            <span class="project-arrow">↗</span>
-          </div>
-          <h3>More Writeups in Progress</h3>
-          <p>Currently working on detection-focused writeups, blue-team detection rules, and a small portfolio of Python utilities for log triage. Check back — or get in touch directly.</p>
-          <div class="project-stack">
-            <span>BLUE TEAM</span><span>PYTHON</span><span>DETECTION</span>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
+<section id="break" style="position: relative; overflow: clip; min-height: 780px; background: #3c1626; color: #ffffff">
+<div aria-hidden="true" style="position: absolute; left: calc(50% + 169px); top: 0; bottom: 779px; width: 6px; background: #d8b468"></div><svg role="img" aria-label="A person picking a lock in the centre of a vault door that is also a vinyl record, beside twelve notes, one of them red" viewBox="0 0 1280 780" style="position: absolute; left: 50%; bottom: 0; width: 1280px; height: 780px; margin-left: -640px; overflow: visible; pointer-events: none"><rect x="-700" y="716" width="2680" height="64" fill="#260c17"/><path d="M560 716L380 780h560l-90-64z" fill="#ecd8a6" opacity="0.25"/><circle cx="716" cy="546" r="184" fill="#7a4256"/><circle cx="716" cy="546" r="150" fill="#ecd8a6"/><circle cx="730" cy="546" r="146" fill="#1d0b13"/><circle cx="730" cy="546" r="134" fill="none" stroke="#7a4256" stroke-width="3"/><circle cx="730" cy="546" r="120" fill="none" stroke="#7a4256" stroke-width="3"/><circle cx="730" cy="546" r="106" fill="none" stroke="#7a4256" stroke-width="3"/><circle cx="730" cy="546" r="92" fill="none" stroke="#7a4256" stroke-width="3"/><circle cx="730" cy="546" r="78" fill="none" stroke="#7a4256" stroke-width="3"/><circle cx="730" cy="546" r="58" fill="#efe6d2"/><circle cx="730" cy="538" r="13" fill="#1a2036"/><path d="M724 540h12l7 32h-26z" fill="#1a2036"/><g transform="translate(512 722) scale(1.05)"><circle cx="0" cy="-142" r="25" fill="#e6c8b4"/><path d="M-32 0V-78q0-34 32-34t32 34V0z" fill="#e6c8b4"/><path d="M18-84L92-134" stroke="#e6c8b4" stroke-width="15" stroke-linecap="round"/></g><g transform="translate(970 480) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1052 480) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1134 480) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1216 480) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(970 568) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1052 568) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#d8b468"/><path d="M12-4V-74" stroke="#d8b468" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#d8b468"/></g></g><g transform="translate(1134 568) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1216 568) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(970 656) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1052 656) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1134 656) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><g transform="translate(1216 656) scale(0.85)"><g class="still"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#8a5a6b"/><path d="M12-4V-74" stroke="#8a5a6b" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#8a5a6b"/></g></g><path class="thread" pathLength="1" d="M812 0V370C812 440 566 390 566 470C570 524 606 560 612 580S690 540 728 540" fill="none" stroke="#d8b468" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path class="thread" pathLength="1" d="M730 562C730 660 812 640 812 716V780" fill="none" stroke="#d8b468" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 64px) 40px 420px clamp(20px, 4vw, 40px)">
+<div style="pointer-events: auto; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">I learned<br>to break in</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 700">York University, Toronto, 2023 to 2025</p><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 25em">With permission, of course. I studied how attackers get in, so I can help keep them out.</p>
+<button type="button" data-play="4" style="align-self: flex-start; font: inherit; font-weight: 700; color: #3c1626; background: #ffffff; border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer">Play the music</button><details style="font-size: 18px; max-width: 30em"><summary style="cursor: pointer; font-weight: 700; padding: 10px 0">What we found</summary><p style="margin: 4px 0 0">I worked in a team of four on two real clients. We found 12 security problems in a startup’s website, one of them critical. We also tested 22 restaurant locations, and every firewall held.</p><p style="margin: 10px 0 0"><a href="writeups/edtech-assessment.html">Read the startup project</a><br><a href="writeups/restaurant-chain-pentest.html">Read the restaurant project</a></p></details></div></div>
 </section>
-
-<section id="certs">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">05</div>
-      <div class="section-title-block">
-        <div class="section-tag">VERIFIED CREDENTIALS</div>
-        <h2 class="section-title">Education &amp; <em>training</em></h2>
-      </div>
-    </div>
-    <div class="certs">
-      <div class="cert">
-        <div class="cert-stamp">COMPLETED</div>
-        <div class="cert-name">PG Certificate · Offensive Cybersecurity</div>
-        <div class="cert-issuer">York University · Canada</div>
-        <div class="cert-year">2024 — 2025</div>
-      </div>
-      <div class="cert">
-        <div class="cert-stamp">COMPLETED</div>
-        <div class="cert-name">PG Certificate · Cybersecurity Operations</div>
-        <div class="cert-issuer">York University · Canada</div>
-        <div class="cert-year">2023</div>
-      </div>
-      <div class="cert">
-        <div class="cert-stamp">B.TECH</div>
-        <div class="cert-name">Computer Engineering</div>
-        <div class="cert-issuer">Nirma University · India</div>
-        <div class="cert-year">2018 — 2021</div>
-      </div>
-      <div class="cert">
-        <div class="cert-stamp">ONGOING</div>
-        <div class="cert-name">TryHackMe</div>
-        <div class="cert-issuer">Hands-on Labs &amp; CTFs</div>
-        <div class="cert-year">Ongoing</div>
-      </div>
-    </div>
-  </div>
+<section id="duet" style="position: relative; overflow: clip; min-height: 780px; background: #dfc6c1; color: #1a2036">
+<div aria-hidden="true" style="position: absolute; left: calc(50% + 169px); top: 0; bottom: 779px; width: 6px; background: #9a2f45"></div><svg role="img" aria-label="Arham at a keyboard on a Toronto rooftop, with a second microphone waiting for an outlined figure labelled You" viewBox="0 0 1280 780" style="position: absolute; left: 50%; bottom: 0; width: 1280px; height: 780px; margin-left: -640px; overflow: visible; pointer-events: none"><circle cx="700" cy="620" r="240" fill="#ecd8a6"/><path fill="#c09a97" d="M-700 780V580h140v-60h90v110h110V500h100v130h120v-70h90v90h110V540h90v90h110v-60h80v80h140v-90h70v110h80V540h64v-44h10v-40l7-210 8-70 8 70 7 210v40h10v64h60V480h90v110h80V520h110v100h90v-80h120v120h200V560h200v220zM1000 470h70l-10 34h-50z"/><rect x="-700" y="680" width="2680" height="100" fill="#1a2036"/><rect x="-700" y="668" width="2680" height="14" fill="#1a2036"/><rect x="-640" y="712" width="64" height="68" fill="#ffffff"/><rect x="-572" y="712" width="64" height="68" fill="#ffffff"/><rect x="-504" y="712" width="64" height="68" fill="#ffffff"/><rect x="-436" y="712" width="64" height="68" fill="#ffffff"/><rect x="-368" y="712" width="64" height="68" fill="#ffffff"/><rect x="-300" y="712" width="64" height="68" fill="#ffffff"/><rect x="-232" y="712" width="64" height="68" fill="#ffffff"/><rect x="-164" y="712" width="64" height="68" fill="#ffffff"/><rect x="-96" y="712" width="64" height="68" fill="#ffffff"/><rect x="-28" y="712" width="64" height="68" fill="#ffffff"/><rect x="40" y="712" width="64" height="68" fill="#ffffff"/><rect x="108" y="712" width="64" height="68" fill="#ffffff"/><rect x="176" y="712" width="64" height="68" fill="#ffffff"/><rect x="244" y="712" width="64" height="68" fill="#ffffff"/><rect x="312" y="712" width="64" height="68" fill="#ffffff"/><rect x="380" y="712" width="64" height="68" fill="#ffffff"/><rect x="448" y="712" width="64" height="68" fill="#ffffff"/><rect x="516" y="712" width="64" height="68" fill="#ffffff"/><rect x="584" y="712" width="64" height="68" fill="#ffffff"/><rect x="652" y="712" width="64" height="68" fill="#ffffff"/><rect x="720" y="712" width="64" height="68" fill="#ffffff"/><rect x="788" y="712" width="64" height="68" fill="#ffffff"/><rect x="856" y="712" width="64" height="68" fill="#ffffff"/><rect x="924" y="712" width="64" height="68" fill="#ffffff"/><rect x="992" y="712" width="64" height="68" fill="#ffffff"/><rect x="1060" y="712" width="64" height="68" fill="#ffffff"/><rect x="1128" y="712" width="64" height="68" fill="#ffffff"/><rect x="1196" y="712" width="64" height="68" fill="#ffffff"/><rect x="1264" y="712" width="64" height="68" fill="#ffffff"/><rect x="1332" y="712" width="64" height="68" fill="#ffffff"/><rect x="1400" y="712" width="64" height="68" fill="#ffffff"/><rect x="1468" y="712" width="64" height="68" fill="#ffffff"/><rect x="1536" y="712" width="64" height="68" fill="#ffffff"/><rect x="1604" y="712" width="64" height="68" fill="#ffffff"/><rect x="1672" y="712" width="64" height="68" fill="#ffffff"/><rect x="1740" y="712" width="64" height="68" fill="#ffffff"/><rect x="1808" y="712" width="64" height="68" fill="#ffffff"/><rect x="1876" y="712" width="64" height="68" fill="#ffffff"/><rect x="1944" y="712" width="64" height="68" fill="#ffffff"/><rect x="-592" y="712" width="38" height="42" fill="#1a2036"/><rect x="-524" y="712" width="38" height="42" fill="#1a2036"/><rect x="-388" y="712" width="38" height="42" fill="#1a2036"/><rect x="-320" y="712" width="38" height="42" fill="#1a2036"/><rect x="-252" y="712" width="38" height="42" fill="#1a2036"/><rect x="-116" y="712" width="38" height="42" fill="#1a2036"/><rect x="-48" y="712" width="38" height="42" fill="#1a2036"/><rect x="88" y="712" width="38" height="42" fill="#1a2036"/><rect x="156" y="712" width="38" height="42" fill="#1a2036"/><rect x="224" y="712" width="38" height="42" fill="#1a2036"/><rect x="360" y="712" width="38" height="42" fill="#1a2036"/><rect x="428" y="712" width="38" height="42" fill="#1a2036"/><rect x="564" y="712" width="38" height="42" fill="#1a2036"/><rect x="632" y="712" width="38" height="42" fill="#1a2036"/><rect x="700" y="712" width="38" height="42" fill="#1a2036"/><rect x="836" y="712" width="38" height="42" fill="#1a2036"/><rect x="904" y="712" width="38" height="42" fill="#1a2036"/><rect x="1040" y="712" width="38" height="42" fill="#1a2036"/><rect x="1108" y="712" width="38" height="42" fill="#1a2036"/><rect x="1176" y="712" width="38" height="42" fill="#1a2036"/><rect x="1312" y="712" width="38" height="42" fill="#1a2036"/><rect x="1380" y="712" width="38" height="42" fill="#1a2036"/><rect x="1516" y="712" width="38" height="42" fill="#1a2036"/><rect x="1584" y="712" width="38" height="42" fill="#1a2036"/><rect x="1652" y="712" width="38" height="42" fill="#1a2036"/><rect x="1788" y="712" width="38" height="42" fill="#1a2036"/><rect x="1856" y="712" width="38" height="42" fill="#1a2036"/><g transform="translate(500 670) scale(1)"><circle cx="0" cy="-142" r="25" fill="#1a2036"/><path d="M-32 0V-78q0-34 32-34t32 34V0z" fill="#1a2036"/><path d="M14-88L72-98" stroke="#1a2036" stroke-width="15" stroke-linecap="round"/></g><path d="M560 670L676 582M676 670L560 582" stroke="#1a2036" stroke-width="8"/><rect x="534" y="570" width="170" height="20" fill="#1a2036" rx="4"/><rect x="542" y="562" width="154" height="10" fill="#ffffff"/><rect x="550" y="562" width="7" height="6" fill="#1a2036"/><rect x="564" y="562" width="7" height="6" fill="#1a2036"/><rect x="578" y="562" width="7" height="6" fill="#1a2036"/><rect x="592" y="562" width="7" height="6" fill="#1a2036"/><rect x="606" y="562" width="7" height="6" fill="#1a2036"/><rect x="620" y="562" width="7" height="6" fill="#1a2036"/><rect x="634" y="562" width="7" height="6" fill="#1a2036"/><rect x="648" y="562" width="7" height="6" fill="#1a2036"/><rect x="662" y="562" width="7" height="6" fill="#1a2036"/><rect x="676" y="562" width="7" height="6" fill="#1a2036"/><path d="M666 670h48M690 670V590L734 534" stroke="#1a2036" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/><circle cx="741" cy="530" r="12" fill="#5f6d8c"/><g fill="none" stroke="#1a2036" stroke-width="5" stroke-dasharray="11 10"><circle cx="786" cy="528" r="25"/><path d="M754 666V592q0-34 32-34t32 34v74"/></g><text x="786" y="638" text-anchor="middle" font-size="25" font-weight="800" fill="#1a2036">You?</text><g transform="translate(920 420) scale(1)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#1a2036"/><path d="M12-4V-74" stroke="#1a2036" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#1a2036"/></g></g><g transform="translate(1030 330) scale(1.2)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#9a2f45"/><ellipse cx="52" cy="-10" rx="15" ry="11" transform="rotate(-20 52 -10)" fill="#9a2f45"/><path d="M12-4V-72L64-84V-14" stroke="#9a2f45" stroke-width="7" fill="none"/><path d="M12-72L64-84V-66L12-54z" fill="#9a2f45"/></g></g><g transform="translate(1160 400) scale(1)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#5f6d8c"/><path d="M12-4V-74" stroke="#5f6d8c" stroke-width="7"/><path d="M9-76q4 24 28 28-4-16-28-28z" fill="#5f6d8c"/></g></g><g transform="translate(960 250) scale(0.8)"><g class="kite"><ellipse cx="0" cy="0" rx="15" ry="11" transform="rotate(-20)" fill="#3f6b66"/><ellipse cx="52" cy="-10" rx="15" ry="11" transform="rotate(-20 52 -10)" fill="#3f6b66"/><path d="M12-4V-72L64-84V-14" stroke="#3f6b66" stroke-width="7" fill="none"/><path d="M12-72L64-84V-66L12-54z" fill="#3f6b66"/></g></g><path class="thread" pathLength="1" d="M812 0V430C812 490 694 440 694 500S710 560 734 534" fill="none" stroke="#9a2f45" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<div style="position: relative; pointer-events: none; max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(36px, 5vw, 64px) 40px 420px clamp(20px, 4vw, 40px)">
+<div style="pointer-events: auto; max-width: 560px; display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-size: clamp(38px, 4.8vw, 62px); line-height: 1; letter-spacing: -0.035em; font-weight: 700">Let’s work<br>together</h2>
+<p style="margin: 0; font-size: 19px; font-weight: 700">Toronto, next</p><p style="margin: 0; font-size: 21px; line-height: 1.45; max-width: 25em">I’m looking for a full-time cybersecurity role. Big company or small team, any industry, I’d love to hear from you. Help me play the last note.</p>
+<button type="button" data-play="5" style="align-self: flex-start; font: inherit; font-weight: 700; color: #dfc6c1; background: #1a2036; border: 0; border-radius: 6px; padding: 12px 22px; cursor: pointer">Play the whole song</button><button type="button" data-finish style="align-self: flex-start; font: inherit; font-weight: 700; color: #1a2036; background: #ecd8a6; border: 0; border-radius: 6px; padding: 12px 22px; margin-top: -4px; cursor: pointer">Play the last note</button><p aria-live="polite" style="margin: 0; font-weight: 700"><span data-ending>Want to talk?</span> <a href="mailto:shah.arhamm@gmail.com">Email me</a> or <a href="https://linkedin.com/in/arham-m-shah">find me on LinkedIn</a>.</p></div></div>
 </section>
-
-<section id="contact">
-  <div class="container">
-    <div class="section-head">
-      <div class="section-num">06</div>
-      <div class="section-title-block">
-        <div class="section-tag">SECURE CHANNEL</div>
-        <h2 class="section-title">Initiate <em>handshake</em></h2>
-      </div>
-    </div>
-    <div class="contact-block">
-      <div class="contact-pre">
-        let's <span class="alt">build</span><br/>
-        something <span class="alt">resilient.</span>
-      </div>
-      <p style="color: var(--text); font-size: 15px; max-width: 580px;">
-        Open to full-time roles in cybersecurity — investigations, SOC, offensive security, or GRC. Particularly interested in financial institutions and regulated industries. Email is the fastest way to reach me.
-      </p>
-      <div class="contact-grid">
-        <div class="contact-item"><div class="label">EMAIL</div><a href="mailto:shah.arhamm@gmail.com">shah.arhamm@gmail.com</a></div>
-        <div class="contact-item"><div class="label">PHONE</div><a href="tel:[removed]">[removed]</a></div>
-        <div class="contact-item"><div class="label">LINKEDIN</div><a href="https://linkedin.com/in/arham-m-shah" target="_blank" rel="noopener">linkedin.com/in/arham-m-shah</a></div>
-        <div class="contact-item"><div class="label">LOCATION</div><a href="#" style="cursor: default;">Toronto, Canada</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <div class="container footer-inner">
-    <div>© 2026 ARHAM SHAH · BUILT WITH PARANOIA AND HTML</div>
-    <div>UPTIME <span class="lime">99.99%</span> · STATUS <span class="lime">NOMINAL</span></div>
-  </div>
-</footer>
-
+</main>
+<footer id="facts" style="background: #1a2036; color: #f3f1ec">
+<div style="max-width: 1160px; margin: 0 auto; box-sizing: border-box; padding: clamp(48px, 6vw, 84px) clamp(20px, 4vw, 40px); display: flex; flex-wrap: wrap; gap: 40px 56px">
+<div style="flex: 1 1 260px; min-width: 0; display: flex; flex-direction: column; gap: 14px; align-items: flex-start">
+<img src="assets/arham-shah.jpg" alt="Illustrated portrait of Arham Shah" style="width: 150px; height: 150px; border-radius: 50%; object-fit: cover">
+<h2 style="margin: 0; font-size: 40px; line-height: 1.02; letter-spacing: -0.03em; font-weight: 700">In short</h2>
+<a href="mailto:shah.arhamm@gmail.com" style="padding: 6px 0; font-weight: 700">shah.arhamm@gmail.com</a>
+<a href="https://linkedin.com/in/arham-m-shah" style="padding: 6px 0; font-weight: 700">linkedin.com/in/arham-m-shah</a>
+</div>
+<div style="flex: 1 1 330px; min-width: 0; display: flex; flex-direction: column; gap: 20px"><h2 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.1">Experience</h2><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Security control room officer</h3><p style="margin: 2px 0 0">Aviva Canada, October 2022 to now</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Tech associate, startup risk reviews</h3><p style="margin: 2px 0 0">Z Nation Global, October 2023 to January 2024</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Software engineer, banking software</h3><p style="margin: 2px 0 0">Finarya Tech, May to November 2022</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Associate, professional services</h3><p style="margin: 2px 0 0">CS Infocomm, July 2021 to April 2022</p></div></div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 20px"><h2 style="margin: 0; font-size: 28px; font-weight: 700; line-height: 1.1">Education and skills</h2><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Offensive cybersecurity</h3><p style="margin: 2px 0 0">Post-graduate certificate, York University, 2024 to 2025</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Cybersecurity operations</h3><p style="margin: 2px 0 0">Post-graduate certificate, York University, 2023</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Computer engineering</h3><p style="margin: 2px 0 0">B.Tech, Nirma University, 2018 to 2021</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Tools</h3><p style="margin: 2px 0 0">Burp Suite, Metasploit, Nmap, Nessus, Wireshark, Python, Bash, SQL</p></div><div><h3 style="margin: 0; font-size: 20px; line-height: 1.25">Outside work</h3><p style="margin: 2px 0 0">I play keyboard and sing</p></div></div>
+</div></footer>
+</div>
+<script src="assets/song.js"></script>
+<script src="assets/story.js"></script>
 </body>
 </html>

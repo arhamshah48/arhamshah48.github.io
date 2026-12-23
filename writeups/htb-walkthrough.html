@@ -3,31 +3,32 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
 <title>HTB: Vault — Writeup · ARHAM SHAH</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --bg: #0b0a14;
-    --bg-deep: #060510;
-    --panel: #11101e;
-    --panel-2: #181628;
-    --border: #1f1d35;
-    --border-bright: #2d2a4a;
-    --text: #c5c1e0;
-    --text-dim: #6a6585;
-    --text-bright: #f0edff;
-    --magenta: #ff2d92;
-    --cyan: #00e5ff;
-    --amber: #ffaa00;
-    --lime: #b6ff3c;
-    --red: #ff4757;
-    --mono: 'JetBrains Mono', monospace;
-    --display: 'Syne', sans-serif;
-    --condensed: 'Bebas Neue', sans-serif;
+    --bg: #eef1f5;
+    --bg-deep: #e1e7ee;
+    --panel: #ffffff;
+    --panel-2: #f7f9fb;
+    --border: #cfd7e0;
+    --border-bright: #b1bdcc;
+    --text: #333b52;
+    --text-dim: #59627a;
+    --text-bright: #1a2036;
+    --magenta: #9a2f45;
+    --cyan: #28577f;
+    --amber: #80590f;
+    --lime: #2a6547;
+    --red: #a3233a;
+    --mono: 'Rethink Sans', system-ui, sans-serif; --code: ui-monospace, Menlo, Consolas, monospace;
+    --display: 'Rethink Sans', system-ui, sans-serif;
+    --condensed: 'Rethink Sans', system-ui, sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -37,29 +38,11 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.7;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 100;
-    mix-blend-mode: overlay;
-  }
-
-  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  .aurora::before {
-    content: ''; position: absolute; width: 700px; height: 700px;
-    border-radius: 50%; filter: blur(140px); opacity: 0.18;
-    background: var(--magenta); top: 10%; right: -15%;
   }
 
   .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
@@ -67,7 +50,7 @@
   /* TOP BAR */
   .topbar {
     border-bottom: 1px solid var(--border);
-    background: rgba(11, 10, 20, 0.85);
+    background: rgba(238, 241, 245, 0.94);
     backdrop-filter: blur(12px);
     padding: 16px 0;
     position: sticky; top: 0; z-index: 50;
@@ -77,13 +60,12 @@
     flex-wrap: wrap; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 0 24px;
   }
   .back-link {
-    color: var(--text-dim); text-decoration: none; font-size: 11px;
-    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
+    color: var(--text-dim); text-decoration: none; font-size: 15px; transition: color 0.2s;
   }
   .back-link:hover { color: var(--magenta); }
   .topbar-brand {
-    font-family: var(--display); font-weight: 800; font-size: 16px;
-    color: var(--text-bright); letter-spacing: 0.02em;
+    font-family: var(--display); font-weight: 700; font-size: 16px;
+    color: var(--text-bright);
   }
 
   /* HEADER */
@@ -95,8 +77,7 @@
 
   .article-tag {
     display: inline-flex; gap: 12px; align-items: center;
-    font-size: 10px; letter-spacing: 0.25em; color: var(--cyan);
-    text-transform: uppercase; margin-bottom: 24px;
+    font-size: 15px; color: var(--cyan); margin-bottom: 24px;
   }
   .article-tag::before {
     content: ''; width: 30px; height: 1px; background: var(--cyan);
@@ -105,7 +86,7 @@
   article h1 {
     font-family: var(--display); font-size: clamp(2.5rem, 6vw, 4.5rem);
     color: var(--text-bright); line-height: 1; margin-bottom: 24px;
-    letter-spacing: -0.03em; font-weight: 800;
+    letter-spacing: -0.03em; font-weight: 700;
   }
   article h1 em {
     font-style: italic; color: var(--magenta); font-weight: 500;
@@ -118,10 +99,9 @@
     margin: 32px 0;
   }
   .meta-item .lbl {
-    font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim);
-    text-transform: uppercase; margin-bottom: 4px;
+    font-size: 15px; color: var(--text-dim); margin-bottom: 4px;
   }
-  .meta-item .val { color: var(--text-bright); font-size: 13px; }
+  .meta-item .val { color: var(--text-bright); font-size: 15px; }
   .difficulty-easy { color: var(--lime) !important; }
   .difficulty-med { color: var(--amber) !important; }
   .difficulty-hard { color: var(--red) !important; }
@@ -131,15 +111,14 @@
     padding: 20px 24px; margin-top: 24px;
   }
   .summary-box .summary-label {
-    font-size: 10px; letter-spacing: 0.25em; color: var(--magenta);
-    text-transform: uppercase; margin-bottom: 8px;
+    font-size: 15px; color: var(--magenta); margin-bottom: 8px;
   }
 
   /* CONTENT */
   .content { padding-bottom: 100px; }
   .content h2 {
     font-family: var(--display); font-size: 30px; color: var(--text-bright);
-    font-weight: 800; margin: 60px 0 20px;
+    font-weight: 700; margin: 60px 0 20px;
     letter-spacing: -0.02em;
     display: flex; align-items: baseline; gap: 16px;
   }
@@ -153,12 +132,12 @@
     font-family: var(--display); font-size: 19px; color: var(--text-bright);
     font-weight: 700; margin: 36px 0 14px;
   }
-  .content p { margin-bottom: 18px; color: var(--text); font-size: 15px; }
+  .content p { margin-bottom: 18px; color: var(--text); font-size: 18px; }
   .content p strong { color: var(--text-bright); }
-  .content p em { color: var(--cyan); font-style: normal; background: rgba(0,229,255,0.08); padding: 1px 6px; }
+  .content p em { color: var(--cyan); font-style: normal; background: transparent; padding: 1px 6px; }
 
   .content ul, .content ol {
-    margin: 0 0 20px 20px; color: var(--text); font-size: 15px;
+    margin: 0 0 20px 20px; color: var(--text); font-size: 18px;
   }
   .content li { margin-bottom: 8px; }
 
@@ -172,20 +151,19 @@
     background: var(--bg-deep); border: 1px solid var(--border);
     border-left: 3px solid var(--cyan);
     padding: 18px 22px; margin: 20px 0;
-    overflow-x: auto; font-size: 12.5px;
+    overflow-x: auto; font-size: 15px;
     line-height: 1.7; color: var(--text);
     position: relative;
   }
   pre::before {
     content: attr(data-lang);
     position: absolute; top: 8px; right: 14px;
-    font-size: 9px; letter-spacing: 0.2em; color: var(--text-dim);
-    text-transform: uppercase;
+    font-size: 15px; color: var(--text-dim);
   }
-  code { font-family: var(--mono); }
+  code, pre { font-family: var(--code); }
   p code, li code {
     background: var(--bg-deep); border: 1px solid var(--border);
-    padding: 1px 6px; font-size: 12px; color: var(--cyan);
+    padding: 1px 6px; font-size: 15px; color: var(--cyan);
   }
   pre code .c { color: var(--text-dim); font-style: italic; }
   pre code .k { color: var(--magenta); }
@@ -202,8 +180,7 @@
   .callout.tip { border-left-color: var(--lime); }
   .callout.warn { border-left-color: var(--red); }
   .callout-label {
-    font-size: 10px; letter-spacing: 0.25em; color: var(--amber);
-    text-transform: uppercase; font-weight: 700; margin-bottom: 8px;
+    font-size: 15px; color: var(--amber); font-weight: 700; margin-bottom: 8px;
   }
   .callout.tip .callout-label { color: var(--lime); }
   .callout.warn .callout-label { color: var(--red); }
@@ -213,13 +190,12 @@
   .flag {
     background: var(--bg-deep); border: 1px dashed var(--lime);
     padding: 16px 20px; margin: 24px 0; font-family: var(--mono);
-    color: var(--lime); font-size: 13px; word-break: break-all;
+    color: var(--lime); font-size: 15px; word-break: break-all;
     position: relative; padding-left: 90px;
   }
   .flag::before {
     content: 'FLAG ⚑'; position: absolute; left: 16px; top: 50%;
-    transform: translateY(-50%); font-size: 10px;
-    letter-spacing: 0.2em; color: var(--lime); font-weight: 700;
+    transform: translateY(-50%); font-size: 15px; color: var(--lime); font-weight: 700;
   }
 
   /* TIMELINE */
@@ -234,14 +210,13 @@
     background: var(--bg); border: 2px solid var(--magenta);
   }
   .timeline-time {
-    font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim);
-    text-transform: uppercase; margin-bottom: 4px;
+    font-size: 15px; color: var(--text-dim); margin-bottom: 4px;
   }
   .timeline-item h4 {
     font-family: var(--display); color: var(--text-bright);
     font-size: 15px; margin-bottom: 6px;
   }
-  .timeline-item p { margin: 0; font-size: 13px; color: var(--text-dim); }
+  .timeline-item p { margin: 0; font-size: 15px; color: var(--text-dim); }
 
   /* TAKEAWAYS */
   .takeaways {
@@ -255,7 +230,7 @@
   }
   .takeaways h3 {
     font-family: var(--display); color: var(--text-bright);
-    font-size: 22px; font-weight: 800; margin-bottom: 20px;
+    font-size: 22px; font-weight: 700; margin-bottom: 20px;
   }
   .takeaways ul { list-style: none; margin: 0; }
   .takeaways li {
@@ -271,7 +246,7 @@
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border); padding: 30px 0;
-    color: var(--text-dim); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--text-dim); font-size: 15px;
   }
   .footer-inner {
     max-width: 1100px; margin: 0 auto; padding: 0 24px;
@@ -282,23 +257,23 @@
     .content h2 { font-size: 24px; flex-wrap: wrap; }
     .content h2::before { font-size: 36px; }
   }
+  a { color: var(--magenta); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 </style>
 </head>
 <body>
-<div class="aurora"></div>
-
 <div class="topbar">
   <div class="topbar-inner">
-    <a href="../index.html" class="back-link">← Back to Dossier</a>
-    <div class="topbar-brand">WRITEUP · 0042</div>
+    <a href="../index.html" class="back-link">Back to home</a>
+    <div class="topbar-brand">Arham Shah</div>
   </div>
 </div>
 
 <article>
   <div class="container">
     <header>
-      <div class="article-tag">FIELD NOTES · HTB MACHINE</div>
-      <h1>HTB: <em>Vault</em> — root in 90 minutes</h1>
+      <div class="article-tag">Sample write-up, not a real machine</div>
+      <h1>Sample walkthrough: Vault</h1>
       <div class="article-meta">
         <div class="meta-item">
           <div class="lbl">Difficulty</div>
@@ -478,8 +453,8 @@ root@vault:/# <span class="k">cat</span> /root/root.txt</code></pre>
 
 <footer>
   <div class="footer-inner">
-    <div>WRITEUP 0042 · ARHAM SHAH · ALL HOSTS LEGALLY ACCESSED VIA HTB</div>
-    <div>FILED <span style="color: var(--lime);">04.27.26</span></div>
+    <div>Arham Shah</div>
+    <div>Sample write-up</div>
   </div>
 </footer>
 

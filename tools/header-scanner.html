@@ -7,27 +7,27 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=JetBrains+Mono:wght@300;400;500;700&family=Syne:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
 <style>
   :root {
-    --bg: #0b0a14;
-    --bg-deep: #060510;
-    --panel: #11101e;
-    --panel-2: #181628;
-    --border: #1f1d35;
-    --border-bright: #2d2a4a;
-    --text: #c5c1e0;
-    --text-dim: #6a6585;
-    --text-bright: #f0edff;
-    --magenta: #ff2d92;
-    --cyan: #00e5ff;
-    --amber: #ffaa00;
-    --lime: #b6ff3c;
-    --red: #ff4757;
-    --mono: 'JetBrains Mono', monospace;
-    --display: 'Syne', sans-serif;
-    --condensed: 'Bebas Neue', sans-serif;
+    --bg: #eef1f5;
+    --bg-deep: #e1e7ee;
+    --panel: #ffffff;
+    --panel-2: #f7f9fb;
+    --border: #cfd7e0;
+    --border-bright: #b1bdcc;
+    --text: #333b52;
+    --text-dim: #59627a;
+    --text-bright: #1a2036;
+    --magenta: #9a2f45;
+    --cyan: #28577f;
+    --amber: #80590f;
+    --lime: #2a6547;
+    --red: #a3233a;
+    --mono: 'Rethink Sans', system-ui, sans-serif; --code: ui-monospace, Menlo, Consolas, monospace;
+    --display: 'Rethink Sans', system-ui, sans-serif;
+    --condensed: 'Rethink Sans', system-ui, sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -37,29 +37,11 @@
     background: var(--bg);
     color: var(--text);
     font-family: var(--mono);
-    font-size: 14px;
+    font-size: 18px;
     line-height: 1.6;
     min-height: 100vh;
     position: relative;
     overflow-x: hidden;
-  }
-
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E");
-    opacity: 0.06;
-    pointer-events: none;
-    z-index: 100;
-    mix-blend-mode: overlay;
-  }
-
-  .aurora { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
-  .aurora::before {
-    content: ''; position: absolute; width: 700px; height: 700px;
-    border-radius: 50%; filter: blur(140px); opacity: 0.2;
-    background: var(--cyan); top: -20%; left: 50%; transform: translateX(-50%);
   }
 
   .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
@@ -67,7 +49,7 @@
   /* TOP BAR */
   .topbar {
     border-bottom: 1px solid var(--border);
-    background: rgba(11, 10, 20, 0.85);
+    background: rgba(238, 241, 245, 0.94);
     backdrop-filter: blur(12px);
     padding: 16px 0;
     position: sticky; top: 0; z-index: 50;
@@ -77,13 +59,12 @@
     flex-wrap: wrap; gap: 12px;
   }
   .back-link {
-    color: var(--text-dim); text-decoration: none; font-size: 11px;
-    letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.2s;
+    color: var(--text-dim); text-decoration: none; font-size: 15px; transition: color 0.2s;
   }
   .back-link:hover { color: var(--magenta); }
   .topbar-brand {
-    font-family: var(--display); font-weight: 800; font-size: 16px;
-    color: var(--text-bright); letter-spacing: 0.02em;
+    font-family: var(--display); font-weight: 700; font-size: 16px;
+    color: var(--text-bright);
   }
   .topbar-brand .accent { color: var(--magenta); }
 
@@ -94,14 +75,14 @@
     border-bottom: 1px solid var(--border);
   }
   .header .tag {
-    display: inline-block; font-size: 10px; letter-spacing: 0.3em;
+    display: inline-block; font-size: 15px;
     color: var(--cyan); padding: 6px 14px; border: 1px solid var(--cyan);
-    margin-bottom: 28px; text-transform: uppercase;
+    margin-bottom: 28px;
   }
   .header h1 {
     font-family: var(--display); font-size: clamp(2.5rem, 7vw, 5rem);
     color: var(--text-bright); line-height: 0.95; margin-bottom: 20px;
-    letter-spacing: -0.03em; font-weight: 800;
+    letter-spacing: -0.03em; font-weight: 700;
   }
   .header h1 .stroke {
     -webkit-text-stroke: 1.5px var(--magenta);
@@ -125,8 +106,7 @@
     background: linear-gradient(90deg, var(--magenta), var(--cyan));
   }
   .scan-form-label {
-    font-size: 10px; letter-spacing: 0.25em; color: var(--text-dim);
-    text-transform: uppercase; margin-bottom: 10px;
+    font-size: 15px; color: var(--text-dim); margin-bottom: 10px;
   }
   .scan-input-row {
     display: flex; gap: 12px; flex-wrap: wrap;
@@ -144,8 +124,7 @@
   .scan-input::placeholder { color: var(--text-dim); }
   .scan-btn {
     padding: 16px 32px; background: var(--magenta); color: var(--bg-deep);
-    border: none; font-family: var(--mono); font-size: 11px; font-weight: 700;
-    letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
+    border: none; font-family: var(--mono); font-size: 15px; font-weight: 700; cursor: pointer;
     transition: all 0.25s; white-space: nowrap;
   }
   .scan-btn:hover:not(:disabled) {
@@ -158,12 +137,11 @@
     display: flex; gap: 8px; flex-wrap: wrap; align-items: center;
   }
   .scan-presets-label {
-    font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim);
-    text-transform: uppercase;
+    font-size: 15px; color: var(--text-dim);
   }
   .preset-btn {
     background: transparent; border: 1px solid var(--border-bright);
-    color: var(--text-dim); font-family: var(--mono); font-size: 11px;
+    color: var(--text-dim); font-family: var(--mono); font-size: 15px;
     padding: 4px 10px; cursor: pointer; transition: all 0.2s;
   }
   .preset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
@@ -190,13 +168,13 @@
   .grade-A { color: var(--lime); }
   .grade-B { color: var(--cyan); }
   .grade-C { color: var(--amber); }
-  .grade-D { color: #ff8800; }
+  .grade-D { color: #96490f; }
   .grade-F { color: var(--red); }
-  .grade-score { font-size: 12px; color: var(--text-dim); letter-spacing: 0.2em; margin-top: 8px; }
+  .grade-score { font-size: 15px; color: var(--text-dim); margin-top: 8px; }
 
   .summary-info { padding: 30px; }
   .summary-url {
-    font-family: var(--mono); font-size: 13px; color: var(--cyan);
+    font-family: var(--mono); font-size: 15px; color: var(--cyan);
     word-break: break-all; margin-bottom: 12px;
   }
   .summary-stats {
@@ -210,8 +188,7 @@
   .summary-stat:nth-child(2) .num { color: var(--amber); }
   .summary-stat:nth-child(3) .num { color: var(--red); }
   .summary-stat .lbl {
-    font-size: 10px; color: var(--text-dim); letter-spacing: 0.15em;
-    text-transform: uppercase; margin-top: 4px;
+    font-size: 15px; color: var(--text-dim); margin-top: 4px;
   }
 
   /* HEADER LIST */
@@ -235,24 +212,23 @@
     color: var(--text-bright);
   }
   .hcard-status {
-    font-size: 10px; letter-spacing: 0.2em; padding: 3px 10px;
-    text-transform: uppercase; font-weight: 700;
+    font-size: 15px; padding: 3px 10px; font-weight: 700;
   }
   .hcard.pass .hcard-status { color: var(--lime); border: 1px solid var(--lime); }
   .hcard.warn .hcard-status { color: var(--amber); border: 1px solid var(--amber); }
   .hcard.fail .hcard-status { color: var(--red); border: 1px solid var(--red); }
 
-  .hcard-desc { color: var(--text-dim); font-size: 13px; margin-bottom: 12px; }
+  .hcard-desc { color: var(--text-dim); font-size: 15px; margin-bottom: 12px; }
 
   .hcard-value {
     background: var(--bg-deep); border: 1px solid var(--border);
-    padding: 10px 14px; font-size: 12px;
+    padding: 10px 14px; font-size: 15px;
     word-break: break-all; color: var(--cyan);
     font-family: var(--mono);
   }
   .hcard-value.empty { color: var(--text-dim); font-style: italic; }
   .hcard-tip {
-    margin-top: 10px; font-size: 11px; color: var(--text-dim);
+    margin-top: 10px; font-size: 15px; color: var(--text-dim);
     border-top: 1px dotted var(--border); padding-top: 10px;
   }
   .hcard-tip strong { color: var(--text); }
@@ -276,18 +252,17 @@
     0% { left: -30%; } 100% { left: 100%; }
   }
   .loading-text {
-    margin-top: 18px; font-size: 11px; color: var(--text-dim);
-    letter-spacing: 0.25em; text-transform: uppercase;
+    margin-top: 18px; font-size: 15px; color: var(--text-dim);
   }
 
   /* ERROR */
   .error {
-    background: rgba(255, 71, 87, 0.08); border: 1px solid var(--red);
+    background: #fbeef0; border: 1px solid var(--red);
     padding: 20px; color: var(--text); margin-top: 20px;
     display: none;
   }
   .error.show { display: block; }
-  .error strong { color: var(--red); display: block; margin-bottom: 8px; letter-spacing: 0.1em; }
+  .error strong { color: var(--red); display: block; margin-bottom: 8px; }
 
   /* ABOUT TOOL */
   .about-tool {
@@ -298,12 +273,12 @@
     font-family: var(--display); color: var(--text-bright);
     font-size: 18px; margin-bottom: 12px;
   }
-  .about-tool p { color: var(--text-dim); font-size: 13px; margin-bottom: 8px; }
+  .about-tool p { color: var(--text-dim); font-size: 15px; margin-bottom: 8px; }
 
   /* FOOTER */
   footer {
     border-top: 1px solid var(--border); padding: 30px 0;
-    color: var(--text-dim); font-size: 11px; letter-spacing: 0.1em;
+    color: var(--text-dim); font-size: 15px;
   }
   .footer-inner {
     display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
@@ -314,36 +289,35 @@
     .grade-block { border-right: none; border-bottom: 1px solid var(--border-bright); }
     .summary-stats { grid-template-columns: 1fr; }
   }
+  a { color: var(--magenta); }
+  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 </style>
 </head>
 <body>
-<div class="aurora"></div>
-
 <div class="topbar">
   <div class="container topbar-inner">
-    <a href="../index.html" class="back-link">← Back to Dossier</a>
-    <div class="topbar-brand">HEADER<span class="accent">HOUND</span></div>
+    <a href="../index.html" class="back-link">Back to home</a>
+    <div class="topbar-brand">HeaderHound</div>
   </div>
 </div>
 
 <header class="header">
   <div class="container">
-    <span class="tag">LIVE TOOL · v1.0</span>
-    <h1>scan the <span class="stroke">headers.</span></h1>
-    <p>Audit any URL's HTTP security headers — CSP, HSTS, X-Frame-Options, and more — graded against modern best practices.</p>
+    <h1>Check a website’s security headers</h1>
+    <p>Headers are small instructions a website sends to your browser. The right ones help keep visitors safe.</p>
   </div>
 </header>
 
 <section class="scanner">
   <div class="container">
     <div class="scan-form">
-      <div class="scan-form-label">→ Target URL</div>
+      <div class="scan-form-label">Website address</div>
       <div class="scan-input-row">
-        <input type="text" id="urlInput" class="scan-input" placeholder="https://example.com" value="https://github.com" autocomplete="off" />
-        <button id="scanBtn" class="scan-btn">Run Scan →</button>
+        <input type="text" id="urlInput" aria-label="Website address" class="scan-input" placeholder="https://example.com" value="https://github.com" autocomplete="off" />
+        <button id="scanBtn" class="scan-btn">Check it</button>
       </div>
       <div class="scan-presets">
-        <span class="scan-presets-label">QUICK SCAN:</span>
+        <span class="scan-presets-label">Or try:</span>
         <button class="preset-btn" data-url="https://github.com">github.com</button>
         <button class="preset-btn" data-url="https://mozilla.org">mozilla.org</button>
         <button class="preset-btn" data-url="https://wikipedia.org">wikipedia.org</button>
@@ -354,7 +328,7 @@
 
     <div id="loading" class="loading">
       <div class="loading-bar"></div>
-      <div class="loading-text">Probing target · Inspecting response headers</div>
+      <div class="loading-text">Checking the website</div>
     </div>
 
     <div id="results" class="results">
@@ -364,7 +338,7 @@
           <div id="gradeScore" class="grade-score">0 / 100</div>
         </div>
         <div class="summary-info">
-          <div style="font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;">Scanned target</div>
+          <div style="font-size: 10px; letter-spacing: 0.2em; color: var(--text-dim); text-transform: uppercase; margin-bottom: 8px;">Website</div>
           <div id="summaryUrl" class="summary-url"></div>
           <div class="summary-stats">
             <div class="summary-stat"><div id="passCount" class="num">0</div><div class="lbl">Passed</div></div>
@@ -379,16 +353,16 @@
 
     <div class="about-tool">
       <h3>How it works</h3>
-      <p>HeaderHound sends a request to the target URL via a public CORS proxy and inspects the HTTP response headers. Each security-relevant header is checked against a rubric: present and well-configured (PASS), present but suboptimal (WARN), or missing entirely (FAIL).</p>
-      <p style="margin-top: 12px;">The grade reflects what an attacker would see when probing your perimeter. Tools like this are a quick first check — they don't replace a real security audit, but they catch the obvious gaps fast.</p>
+      <p>The address you enter goes to two public helper services, allorigins.win and corsproxy.io, which load the website for you. This page then gives each header a score.</p>
+      <p>Treat the grade as a rough guide. A helper service can change or hide some headers, so the result may not match the real website.</p>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="container footer-inner">
-    <div>HEADERHOUND · BUILT BY ARHAM SHAH</div>
-    <div>NO DATA STORED · ALL CHECKS RUN CLIENT-SIDE</div>
+    <div>Made by Arham Shah</div>
+    <div>This site doesn’t save what you check</div>
   </div>
 </footer>
 
@@ -494,8 +468,8 @@
       desc: 'Reveals server software/version to attackers. Best to omit or obscure.',
       check: (v) => {
         if (!v) return { status: 'pass', score: 5, tip: 'No server info leaked.' };
-        if (/\d/.test(v)) return { status: 'warn', score: 1, tip: 'Reveals version (<strong>' + v + '</strong>). Consider hiding or genericizing.' };
-        return { status: 'warn', score: 3, tip: 'Reveals software (<strong>' + v + '</strong>). Acceptable, but version-free is ideal.' };
+        if (/\d/.test(v)) return { status: 'warn', score: 1, tip: 'Reveals version (<strong>' + escapeHtml(v) + '</strong>). Consider hiding or genericizing.' };
+        return { status: 'warn', score: 3, tip: 'Reveals software (<strong>' + escapeHtml(v) + '</strong>). Acceptable, but version-free is ideal.' };
       }
     }
   ];
@@ -508,7 +482,7 @@
   const errorBox = $('errorBox');
 
   function showError(msg) {
-    errorBox.innerHTML = '<strong>SCAN FAILED</strong>' + msg;
+    errorBox.innerHTML = '<strong>Something went wrong</strong>' + msg;
     errorBox.classList.add('show');
   }
   function clearError() { errorBox.classList.remove('show'); }
@@ -581,10 +555,10 @@
       card.innerHTML = `
         <div class="hcard-head">
           <div class="hcard-name">${h.name}</div>
-          <div class="hcard-status">${result.status === 'pass' ? '✓ PASS' : result.status === 'warn' ? '! WARN' : '✗ MISSING'}</div>
+          <div class="hcard-status">${result.status === 'pass' ? 'Good' : result.status === 'warn' ? 'Could be better' : 'Missing'}</div>
         </div>
         <div class="hcard-desc">${h.desc}</div>
-        <div class="hcard-value ${value ? '' : 'empty'}">${value ? escapeHtml(value) : '— not present —'}</div>
+        <div class="hcard-value ${value ? '' : 'empty'}">${value ? escapeHtml(value) : 'Not found'}</div>
         <div class="hcard-tip">${result.tip}</div>
       `;
       list.appendChild(card);

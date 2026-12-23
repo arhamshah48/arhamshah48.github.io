@@ -5,6 +5,21 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.0.0] — 2026-12-23
+
+### Changed
+- New homepage: my story told as a song, with a piano visitors can play
+- Simpler words and a calmer colour palette on every page
+- The sample walkthrough is now clearly labelled as a sample and hidden from search
+
+### Fixed
+- Homepage photo did not load
+- Homepage was too wide on phones
+- HeaderHound put a website's `Server` header into the page without escaping it
+
+### Removed
+- Phone number and unfinished project cards on the homepage
+
 ## [1.0.0] — 2026-04-28
 
 ### Added

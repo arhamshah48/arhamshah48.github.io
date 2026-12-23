@@ -8,10 +8,10 @@
 
 ## About
 
-This is the source for my cybersecurity portfolio — a single-page website plus dedicated case-file pages for client engagements and a working interactive security tool. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
+This is the source for my cybersecurity portfolio — a homepage that tells my story as a song, plus two client projects and a small security tool. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
 
 The site itself is a skill demonstration:
-- Custom design system with a "cyberpunk dossier" aesthetic
+- An illustrated story with a piano you can play (sound is made in the browser)
 - Fully responsive, accessible markup
 - Zero external JS dependencies on the homepage
 - A real working tool (HeaderHound) that scans HTTP security headers
@@ -29,7 +29,10 @@ The site itself is a skill demonstration:
 │   ├── edtech-assessment.html          # Case File 0001 — EdTech security assessment (NDA)
 │   ├── restaurant-chain-pentest.html   # Case File 0002 — Restaurant chain pentest (NDA)
 │   └── htb-walkthrough.html            # Sample HTB-style walkthrough writeup
-├── assets/                             # Images, PDFs, downloadable artifacts
+├── assets/
+│   ├── song.js                         # The tune. Change the music here
+│   ├── story.js                        # Plays the music and draws the cable
+│   └── arham-shah.jpg                  # Portrait
 ├── .well-known/
 │   └── security.txt                    # RFC 9116 security researcher contact
 ├── robots.txt                          # Crawler directives
@@ -80,7 +83,8 @@ To set up GitHub Pages from scratch:
 - HTML5 (semantic markup)
 - CSS3 (custom properties, grid, flexbox, no preprocessor)
 - Vanilla JavaScript (no framework, no bundler)
-- Google Fonts: Syne, JetBrains Mono, Bebas Neue
+- Google Fonts: Rethink Sans
+- Web Audio for the music
 - Hosted on GitHub Pages
 
 ## License
