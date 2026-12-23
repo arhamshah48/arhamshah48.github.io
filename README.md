@@ -2,7 +2,7 @@
 
 > Personal portfolio website showcasing my cybersecurity work, case files, and tooling.
 
-🌐 **Live site:** [arhamshah.github.io](https://arhamshah.github.io) *(replace with your actual URL once deployed)*
+🌐 **Live site:** [arhamshah48.github.io](https://arhamshah48.github.io)
 
 ---
 
@@ -62,8 +62,8 @@ The site itself is a skill demonstration:
 No build step. Clone and open `index.html` in your browser, or serve locally:
 
 ```bash
-git clone https://github.com/arhamshah/arhamshah.github.io.git
-cd arhamshah.github.io
+git clone https://github.com/arhamshah48/arhamshah48.github.io.git
+cd arhamshah48.github.io
 python3 -m http.server 8000
 # Visit http://localhost:8000
 ```

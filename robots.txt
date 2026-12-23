@@ -5,4 +5,4 @@ Disallow: /assets/private/
 # Be respectful — this is a small personal site
 Crawl-delay: 5
 
-Sitemap: https://arhamshah.github.io/sitemap.xml
+Sitemap: https://arhamshah48.github.io/sitemap.xml

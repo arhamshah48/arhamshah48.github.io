@@ -33,8 +33,8 @@ For my own future reference and anyone forking:
 ## Local Development
 
 ```bash
-git clone https://github.com/arhamshah/arhamshah.github.io.git
-cd arhamshah.github.io
+git clone https://github.com/arhamshah48/arhamshah48.github.io.git
+cd arhamshah48.github.io
 python3 -m http.server 8000
 ```
 

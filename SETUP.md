@@ -8,7 +8,7 @@ A step-by-step for taking this repo from your local machine to a live URL. Shoul
 
 1. Sign in at [github.com](https://github.com)
 2. Click **+** → **New repository**
-3. **Repository name:** `arhamshah.github.io` ← *exact format matters for free user-site hosting*
+3. **Repository name:** `arhamshah48.github.io` ← *exact format matters for free user-site hosting*
 4. **Visibility:** Public
 5. **Do NOT** check "Add a README" — we already have one
 6. Click **Create repository**
@@ -69,14 +69,14 @@ Visit the URL and check:
 
 ## Step 6 — Update the URLs in This Repo
 
-A few files reference `arhamshah.github.io` as a placeholder. If your URL is different (e.g., a custom domain later), update:
+A few files reference `arhamshah48.github.io` as a placeholder. If your URL is different (e.g., a custom domain later), update:
 
 - `README.md` — the "Live site" link at the top
 - `robots.txt` — the Sitemap line
 - `sitemap.xml` — every `<loc>` URL
 - `.well-known/security.txt` — the Canonical and Policy lines
 
-Find-and-replace `arhamshah.github.io` with your actual URL.
+Find-and-replace `arhamshah48.github.io` with your actual URL.
 
 ## Step 7 — Update the Year-from-Now Cycle
 
@@ -87,7 +87,7 @@ A few things have built-in expiry:
 
 ## Optional — Custom Domain
 
-If you ever want `arhamshah.com` instead of `arhamshah.github.io`:
+If you ever want `arhamshah.com` instead of `arhamshah48.github.io`:
 
 1. Buy the domain (Namecheap, Cloudflare, etc. — ~$10–15/year)
 2. In your repo: Settings → Pages → Custom domain → enter `arhamshah.com`
@@ -97,7 +97,7 @@ If you ever want `arhamshah.com` instead of `arhamshah.github.io`:
    A     @    185.199.109.153
    A     @    185.199.110.153
    A     @    185.199.111.153
-   CNAME www  arhamshah.github.io
+   CNAME www  arhamshah48.github.io
    ```
 4. Wait 10–60 minutes for DNS to propagate
 5. Back in GitHub Pages settings, check **Enforce HTTPS**
