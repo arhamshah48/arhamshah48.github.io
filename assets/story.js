@@ -65,7 +65,7 @@
     const press = () => {
       if (!audio()) return;
       note(Number(key.dataset.key), 0, 0.5, ctx.destination);
-      key.style.background = '#9a2f45';
+      key.style.background = '#e3203f';
       clearTimeout(lift);
       lift = setTimeout(() => { key.style.background = color; }, 220);
     };

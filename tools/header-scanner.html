@@ -11,20 +11,20 @@
 
 <style>
   :root {
-    --bg: #eef1f5;
-    --bg-deep: #e1e7ee;
+    --bg: #ffe9df;
+    --bg-deep: #ffd9c8;
     --panel: #ffffff;
-    --panel-2: #f7f9fb;
-    --border: #cfd7e0;
-    --border-bright: #b1bdcc;
-    --text: #333b52;
-    --text-dim: #59627a;
-    --text-bright: #1a2036;
-    --magenta: #9a2f45;
-    --cyan: #28577f;
-    --amber: #80590f;
-    --lime: #2a6547;
-    --red: #a3233a;
+    --panel-2: #ffffff;
+    --border: #eab49d;
+    --border-bright: #eab49d;
+    --text: #3b2f5c;
+    --text-dim: #5a4d7d;
+    --text-bright: #2b1d52;
+    --magenta: #c01733;
+    --cyan: #4a3789;
+    --amber: #7d5200;
+    --lime: #17614b;
+    --red: #c01733;
     --mono: 'Rethink Sans', system-ui, sans-serif; --code: ui-monospace, Menlo, Consolas, monospace;
     --display: 'Rethink Sans', system-ui, sans-serif;
     --condensed: 'Rethink Sans', system-ui, sans-serif;
@@ -49,7 +49,7 @@
   /* TOP BAR */
   .topbar {
     border-bottom: 1px solid var(--border);
-    background: rgba(238, 241, 245, 0.94);
+    background: #f9a477;
     backdrop-filter: blur(12px);
     padding: 16px 0;
     position: sticky; top: 0; z-index: 50;
@@ -289,6 +289,7 @@
     .grade-block { border-right: none; border-bottom: 1px solid var(--border-bright); }
     .summary-stats { grid-template-columns: 1fr; }
   }
+  .topbar .back-link, .topbar-brand { color: var(--text-bright); font-weight: 700; }
   a { color: var(--magenta); }
   a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 </style>
