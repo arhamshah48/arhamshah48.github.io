@@ -90,6 +90,7 @@
     } else {
       musicBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
     }
+    corner.classList.toggle('on', on);
     switches.forEach((button) => {
       button.textContent = on ? 'Turn music off' : 'Turn music on';
     });
@@ -148,23 +149,48 @@
     document.querySelector('[data-ending]').textContent = 'Sounds good. Let’s talk.';
   });
 
+  // The cable draws itself as the page scrolls, and the plane flies along its own piece of it.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
-  const drawings = [...document.querySelectorAll('section svg')]
-    .map((svg) => [svg, [...svg.querySelectorAll('.thread')]]);
-  function draw() {
-    drawings.forEach(([svg, cables]) => {
-      const box = svg.getBoundingClientRect();
-      const seen = (innerHeight * 0.8 - box.top) / box.height;
-      cables.forEach((cable, i) => {
-        let t = cables.length > 1 ? (i === 0 ? seen / 0.6 : (seen - 0.6) / 0.4) : seen;
-        t = still.matches ? 1 : Math.max(0, Math.min(1, t));
-        cable.style.strokeDasharray = t >= 1 ? 'none' : t + ' 2';
-        cable.style.opacity = t > 0 ? 1 : 0;
-      });
-    });
+  const cables = [...document.querySelectorAll('.thread')].map((path) => ({
+    path, from: Number(path.dataset.from), to: Number(path.dataset.to), shown: null
+  }));
+  const plane = document.getElementById('plane'), flight = document.getElementById('flight');
+  const distance = flight.getTotalLength();
+  let frame;
+
+  function fly(t) {
+    const here = flight.getPointAtLength(t * distance);
+    const a = flight.getPointAtLength(Math.max(0, t * distance - 4));
+    const b = flight.getPointAtLength(Math.min(distance, t * distance + 4));
+    const tilt = Math.max(-28, Math.min(28, Math.atan2(b.y - a.y, b.x - a.x) * 28)) * Math.min(1, t * 12, (1 - t) * 12);
+    plane.setAttribute('transform', `translate(${here.x} ${here.y - 12}) rotate(${tilt})`);
   }
-  addEventListener('scroll', draw, { passive: true });
-  addEventListener('resize', draw);
-  still.addEventListener('change', draw);
+  function draw() {
+    frame = 0;
+    let moving = false;
+    cables.forEach((cable) => {
+      const box = cable.path.ownerSVGElement.parentNode.getBoundingClientRect();
+      const seen = (innerHeight * 0.8 - box.top) / box.height;
+      const goal = still.matches ? 1 : Math.max(0, Math.min(1, (seen - cable.from) / (cable.to - cable.from)));
+      const gap = cable.shown === null ? 0 : goal - cable.shown;
+      const t = Math.abs(gap) < 0.002 || still.matches ? goal : cable.shown + gap * 0.14;
+      if (t === cable.shown) return;
+      if (t !== goal) moving = true;
+      cable.shown = t;
+      cable.path.style.strokeDasharray = t >= 1 ? 'none' : t + ' 2';
+      cable.path.style.opacity = t > 0 ? 1 : 0;
+      if (cable.path === flight) fly(t);
+    });
+    if (moving) queue();
+  }
+  function queue() { if (!frame) frame = requestAnimationFrame(draw); }
+  addEventListener('scroll', queue, { passive: true });
+  addEventListener('resize', queue);
+  still.addEventListener('change', queue);
   draw();
+
+  // Scenes only move while they are on the screen.
+  const watcher = new IntersectionObserver((entries) => entries.forEach((entry) =>
+    entry.target.classList.toggle('away', !entry.isIntersecting)));
+  document.querySelectorAll('section').forEach((section) => watcher.observe(section));
 })();
