@@ -146,7 +146,7 @@
     stop();
     setMusic(false);
     song.lastNote.forEach((pitch, i) => note(pitch, i * 0.05, 1.8, ctx.destination, pitch < 55 ? PIANO : BELLS));
-    document.querySelector('[data-ending]').textContent = 'Sounds good. Let’s talk.';
+    document.querySelector('[data-ending]').textContent = 'That sounded good. Let’s talk.';
   });
 
   // The cable draws itself as the page scrolls, and the plane flies along its own piece of it.

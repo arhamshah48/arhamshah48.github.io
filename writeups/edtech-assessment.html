@@ -253,18 +253,18 @@
 <div class="container">
 <header>
 <h1>Checking a startup’s website before launch</h1>
-<p style="font-size: 21px; margin: 0">We found 12 security problems while the website was still being built. Then we gave the team a clear plan to fix them.</p>
+<p style="font-size: 21px; margin: 0">We found 12 security problems while the website was still being built, when they’re cheapest to fix, and gave the team a clear plan.</p>
 <div class="article-meta">
 <div class="meta-item"><div class="lbl">Client</div><div class="val">A children’s media startup</div></div>
 <div class="meta-item"><div class="lbl">Time</div><div class="val">4 weeks</div></div>
 <div class="meta-item"><div class="lbl">Built with</div><div class="val">Next.js, Supabase, PostgreSQL</div></div>
 <div class="meta-item"><div class="lbl">Found</div><div class="val">12 problems, 1 critical</div></div>
 </div>
-<p style="margin: 0">I did this in a team of four, as part of my course at York University. The client is real. I can’t share their name because I signed a non-disclosure agreement.</p>
+<p style="margin: 0">I did this in a team of four, as part of my course at York University. The client is real, but a non-disclosure agreement keeps their name private.</p>
 </header>
 <div class="content">
 <h2>What we checked</h2>
-<p>The website was still being built, so we reviewed its code and settings. We did not attack it live.</p>
+<p>Since the website wasn’t live yet, we worked from the inside, reviewing its code and settings instead of attacking it.</p>
 <ul>
 <li>Sign-up and login</li>
 <li>The database and who can read it</li>
@@ -280,11 +280,11 @@
 <div class="low"><div class="num">1</div><div class="lbl">Low</div></div>
 </div>
 <h3>The critical one: missing database rules</h3>
-<p>Supabase uses row-level security to decide who can see which data. Several tables had it turned on, but nobody had written the rules. We rated this critical because a mistake here could expose user data.</p>
+<p>Supabase uses row-level security to decide who can see which data. Several tables had it switched on, but the rules themselves were never written. We rated this critical because one mistake here could expose user data.</p>
 <h3>Login was too easy to attack</h3>
-<p>Bot protection, leaked-password checks and rate limits were all turned off. An attacker could keep guessing passwords. The error messages also showed which emails had an account.</p>
+<p>Bot protection, leaked-password checks and rate limits were all off, so an attacker could keep guessing passwords. The error messages even gave away which emails had an account.</p>
 <h3>A database function could be tricked</h3>
-<p>One function did not say exactly where to look for its tables. An attacker might point it at their own. The fix is one line:</p>
+<p>One function never said exactly where to look for its tables, so an attacker might point it at their own. The fix takes one line:</p>
 <pre data-lang="sql"><code>SET search_path = public, pg_catalog;</code></pre>
 <h2>What we told them to do</h2>
 <ul>
@@ -294,12 +294,12 @@
 <li>Never trust a role or user ID sent by the browser.</li>
 <li>Turn on logs, and send alerts for unusual logins.</li>
 </ul>
-<p>We also wrote a handoff guide, so their next security team knows what to test and when.</p>
+<p>We also left a handoff guide, so whoever looks after security next knows what to test and when.</p>
 <h2>What I learned</h2>
 <ul>
-<li>Safe tools still need to be set up properly.</li>
-<li>It’s cheaper to fix problems before launch.</li>
-<li>A good report tells people what to do next.</li>
+<li>Even safe tools are only as safe as their settings.</li>
+<li>The best time to fix a problem is before launch.</li>
+<li>A good report doesn’t just list problems. It tells people what to do next.</li>
 </ul>
 </div>
 </div>
