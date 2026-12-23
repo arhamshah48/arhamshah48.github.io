@@ -119,9 +119,52 @@ section{min-height:0}
 @keyframes type6{0%,62.31%{transform:scaleX(1);animation-timing-function:steps(1)}62.86%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type6{animation:type6 14s infinite}
 .away *{animation-play-state:paused!important}
 }
+
+/* The opening screen. Its first tap is what lets the browser play music. It shows once per visit. */
+#curtain{display:none}
+.opening{overflow:hidden}
+.opening #curtain{display:block;position:fixed;inset:0;z-index:10;overflow:hidden auto;color:#fff;font:18px/1.5 'Rethink Sans',system-ui,sans-serif;outline:0}
+.drape{position:fixed;top:0;bottom:0;width:50.2%;background:repeating-linear-gradient(90deg,#1d1440 0 34px,#251a4c 34px 58px,#160e33 58px 72px);transition:transform 1.1s cubic-bezier(.7,0,.3,1)}
+.left{left:0}.right{right:0}
+.spot{position:fixed;inset:0;background:radial-gradient(ellipse 60% 75% at 50% 62%,rgba(255,226,122,.2),transparent 70%);transition:opacity .4s}
+.welcome{position:relative;min-height:100%;box-sizing:border-box;padding:32px 20px 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;text-align:center;transition:opacity .35s}
+.welcome p{margin:0}
+.who{font-size:22px;font-weight:700}
+.who span{display:block;font-size:18px;font-weight:400}
+#phrase{font-size:clamp(42px,7vw,88px);line-height:1.02;letter-spacing:-.035em;font-weight:700;max-width:12em;text-wrap:balance}
+#phrase span{color:#ffe27a;white-space:nowrap}
+.ways{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px 14px}
+.ways button,.ways a{font:inherit;font-weight:700;color:#fff;background:transparent;border:2px solid transparent;border-radius:6px;padding:10px 17px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ways #start{font-size:21px;color:#2b1d52;background:#ffe27a;padding:13px 28px;text-decoration:none}
+.ways #quiet{border-color:#fff;text-decoration:none}
+.stage{width:min(560px,88vw);height:auto;display:block}
+.parting .left{transform:translateX(-101%)}
+.parting .right{transform:translateX(101%)}
+.parting .welcome,.parting .spot{opacity:0}
+.parting #curtain{pointer-events:none}
+@media (max-width:620px){.ways #start{width:100%}}
+@media (max-height:520px){.welcome{gap:16px;padding-top:18px}#phrase{font-size:36px}.stage{width:260px}}
+@keyframes tune{0%,8%,100%{transform:none}4%{transform:translateY(7px)}}
+@keyframes weak{50%{fill:#ffb3bf}}
+@media (prefers-reduced-motion:no-preference){.tune{animation:tune 3.4s ease-in-out infinite}#weak{animation:tune 3.4s ease-in-out 1.32s infinite,weak 1.1s ease-in-out infinite}}
+@media (prefers-reduced-motion:reduce){.drape,.spot,.welcome{transition:none}}
 </style>
+<script>
+// Show the opening screen, unless this visit has already seen it or the link points at a section.
+try { if (!location.hash && !sessionStorage.getItem('seen')) document.documentElement.className = 'opening'; } catch (e) {}
+</script>
 </head>
 <body>
+<div id="curtain" role="dialog" aria-modal="true" aria-labelledby="phrase" tabindex="-1">
+<div class="drape left"></div><div class="drape right"></div><div class="spot"></div>
+<div class="welcome">
+<p class="who">Arham Shah<span>Cybersecurity professional in Toronto</span></p>
+<p id="phrase">Every system has a weak note. <span>I find it.</span></p>
+<div class="ways"><button type="button" id="start">Start the show</button><button type="button" id="quiet">Enter quietly</button><a href="assets/Arham-Shah-Resume.pdf" download>My resume</a></div>
+<svg class="stage" viewBox="0 0 600 230" aria-hidden="true"><ellipse cx="300" cy="204" rx="290" ry="24" fill="#ffe27a" opacity=".2"/><path d="M170 134L430 206M430 134L170 206" stroke="#8d78bf" stroke-width="12" stroke-linecap="round"/><rect x="52" y="18" width="496" height="120" rx="10" fill="#6b4fc0"/><rect class="tune" style="animation-delay:0.00s" x="70" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:0.22s" x="116" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:0.44s" x="162" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:0.66s" x="208" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:0.88s" x="254" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:1.10s" x="300" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:1.32s" x="346" y="40" width="42" height="84" rx="4" fill="#ff5268" id="weak"/><rect class="tune" style="animation-delay:1.54s" x="392" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:1.76s" x="438" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect class="tune" style="animation-delay:1.98s" x="484" y="40" width="42" height="84" rx="4" fill="#ffffff"/><rect x="101" y="40" width="26" height="50" rx="3" fill="#2b1d52"/><rect x="147" y="40" width="26" height="50" rx="3" fill="#2b1d52"/><rect x="239" y="40" width="26" height="50" rx="3" fill="#2b1d52"/><rect x="285" y="40" width="26" height="50" rx="3" fill="#2b1d52"/><rect x="331" y="40" width="26" height="50" rx="3" fill="#2b1d52"/><rect x="423" y="40" width="26" height="50" rx="3" fill="#2b1d52"/><rect x="469" y="40" width="26" height="50" rx="3" fill="#2b1d52"/></svg>
+</div>
+</div>
+
 
 <div style="font-family: 'Rethink Sans', system-ui, sans-serif; font-size: 18px; line-height: 1.5; color: #2b1d52; overflow-x: clip">
 <main>

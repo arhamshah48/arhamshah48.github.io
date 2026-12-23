@@ -193,4 +193,30 @@
   const watcher = new IntersectionObserver((entries) => entries.forEach((entry) =>
     entry.target.classList.toggle('away', !entry.isIntersecting)));
   document.querySelectorAll('section').forEach((section) => watcher.observe(section));
+
+  // The opening screen. The curtain parts, and the music starts if the visitor asked for it.
+  const page = document.documentElement, curtain = document.getElementById('curtain');
+  if (page.classList.contains('opening')) {
+    const behind = [...document.body.children].filter((el) => el !== curtain && el.tagName !== 'SCRIPT');
+    behind.forEach((el) => { el.inert = true; });
+    curtain.focus();
+    const enter = (loud) => {
+      if (page.classList.contains('parting')) return;
+      try { sessionStorage.setItem('seen', 'yes'); } catch (e) { /* Private windows may refuse. */ }
+      if (loud) {
+        setMusic(true);
+        scrolledAt = performance.now() + 6000;
+      }
+      page.classList.add('parting');
+      behind.forEach((el) => { el.inert = false; });
+      const title = document.querySelector('h1');
+      title.tabIndex = -1;
+      title.style.outline = 'none';
+      title.focus({ preventScroll: true });
+      setTimeout(() => page.classList.remove('opening', 'parting'), still.matches ? 0 : 1150);
+    };
+    document.getElementById('start').addEventListener('click', () => enter(true));
+    document.getElementById('quiet').addEventListener('click', () => enter(false));
+    curtain.addEventListener('keydown', (event) => { if (event.key === 'Escape') enter(false); });
+  }
 })();
