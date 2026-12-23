@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - New homepage: my story told as a song, with a piano visitors can play
 - First screen that says what job I want and links to my projects
+- Resume download, and job titles and dates that match the resume
 - Simpler words and a colourful new palette on every page
 - The sample walkthrough is now clearly labelled as a sample and hidden from search
 
