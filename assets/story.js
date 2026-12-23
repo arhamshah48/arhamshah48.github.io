@@ -1,4 +1,4 @@
-// Plays the song and the piano, and draws the cable as the page scrolls.
+// Plays the song as the page scrolls, plays the piano, and draws the cable as the page scrolls.
 (() => {
   const song = window.SONG;
   let ctx, bus, timer, playing = null;
@@ -44,6 +44,67 @@
     if (playing) { playing.textContent = playing.dataset.label; playing = null; }
   }
 
+  // Browsers block sound until a visitor taps something, so one button turns the music on.
+  // After that it plays while the page moves, half a part at a time. Each scene has its own part.
+  // When the page stops, the music finishes its phrase and waits.
+  const scenes = [...document.querySelectorAll('section')].slice(0, song.parts.length);
+  const switches = [...document.querySelectorAll('[data-music]')];
+  const corner = document.getElementById('music');
+  let music = false, musicBus, clock, scrolledAt = 0, nextAt = 0, scene = -1, half = 0;
+
+  function sceneNow() {
+    const middle = innerHeight * 0.55;
+    return scenes.findIndex((s) => {
+      const box = s.getBoundingClientRect();
+      return box.top <= middle && box.bottom > middle;
+    });
+  }
+  function playMusic() {
+    // Wait until the phrase that is playing is almost over.
+    if (ctx.state !== 'running' || ctx.currentTime < nextAt - 0.15) return;
+    const now = sceneNow();
+    if (now < 0) return;
+    const changed = now !== scene;
+    const moving = performance.now() - scrolledAt < 900;
+    if (!changed && !moving && half === 0) return;
+    if (changed) { scene = now; half = 0; }
+    const beat = song.secondsPerBeat, bar = song.beatsPerPart / 2;
+    const at = Math.max(nextAt, ctx.currentTime + 0.05);
+    song.parts[scene].filter(([, start]) => Math.floor(start / bar) === half)
+      .forEach(([pitch, start, length]) => note(pitch, at - ctx.currentTime + (start - half * bar) * beat,
+        length * beat, musicBus, pitch < 55 ? PIANO : BELLS));
+    nextAt = at + bar * beat;
+    half = 1 - half;
+  }
+  function setMusic(on) {
+    if (on === music || (on && !audio())) return;
+    music = on;
+    clearInterval(clock);
+    if (on) {
+      stop();
+      musicBus = ctx.createGain();
+      musicBus.connect(ctx.destination);
+      scene = -1;
+      nextAt = 0;
+      clock = setInterval(playMusic, 50);
+    } else {
+      musicBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
+    }
+    switches.forEach((button) => {
+      button.textContent = on ? 'Turn music off' : 'Turn music on';
+    });
+  }
+  switches.forEach((button) => button.addEventListener('click', () => setMusic(!music)));
+  addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) setMusic(false); });
+  // The corner button shows during the story, once the first one has scrolled away.
+  function placeCorner() {
+    corner.hidden = switches[0].getBoundingClientRect().bottom > 0 || sceneNow() < 0;
+  }
+  addEventListener('scroll', placeCorner, { passive: true });
+  addEventListener('resize', placeCorner);
+  placeCorner();
+
   document.querySelectorAll('[data-play]').forEach((button) => {
     button.dataset.label = button.textContent;
     button.addEventListener('click', () => {
@@ -51,6 +112,7 @@
       const same = playing === button;
       stop();
       if (same) return;
+      setMusic(false);
       const index = Number(button.dataset.play), beat = song.secondsPerBeat;
       const parts = index === song.parts.length - 1 ? song.parts : [song.parts[index]];
       bus = ctx.createGain();
@@ -81,6 +143,7 @@
   document.querySelector('[data-finish]').addEventListener('click', () => {
     if (!audio()) return;
     stop();
+    setMusic(false);
     song.lastNote.forEach((pitch, i) => note(pitch, i * 0.05, 1.8, ctx.destination, pitch < 55 ? PIANO : BELLS));
     document.querySelector('[data-ending]').textContent = 'Sounds good. Let’s talk.';
   });
