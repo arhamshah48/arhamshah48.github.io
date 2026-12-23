@@ -15,14 +15,18 @@
   // Phones only allow sound once a tap has finished.
   document.addEventListener('click', () => { if (ctx && ctx.state === 'suspended') ctx.resume(); });
 
-  function note(pitch, at, length, out) {
+  // The song rings like small bells. The keys at the top sound like a piano.
+  const PIANO = [[1, 'triangle', 1], [2, 'sine', 0.25]];
+  const BELLS = [[1, 'sine', 1], [2, 'sine', 0.2], [4, 'sine', 0.22]];
+
+  function note(pitch, at, length, out, sound = PIANO) {
     const t = ctx.currentTime + at, volume = ctx.createGain();
     const frequency = 440 * Math.pow(2, (pitch - 69) / 12);
     volume.gain.setValueAtTime(0.0001, t);
     volume.gain.exponentialRampToValueAtTime(pitch < 55 ? 0.16 : 0.22, t + 0.012);
     volume.gain.exponentialRampToValueAtTime(0.0001, t + length + 0.5);
     volume.connect(out);
-    [[1, 'triangle', 1], [2, 'sine', 0.25]].forEach(([multiple, type, level]) => {
+    sound.forEach(([multiple, type, level]) => {
       const tone = ctx.createOscillator(), gain = ctx.createGain();
       tone.type = type;
       tone.frequency.value = frequency * multiple;
@@ -52,7 +56,7 @@
       bus = ctx.createGain();
       bus.connect(ctx.destination);
       parts.forEach((part, n) => part.forEach(([pitch, start, length]) =>
-        note(pitch, (n * song.beatsPerPart + start) * beat + 0.05, length * beat, bus)));
+        note(pitch, (n * song.beatsPerPart + start) * beat + 0.05, length * beat, bus, pitch < 55 ? PIANO : BELLS)));
       playing = button;
       button.textContent = 'Stop';
       timer = setTimeout(stop, parts.length * song.beatsPerPart * beat * 1000 + 200);
@@ -77,7 +81,7 @@
   document.querySelector('[data-finish]').addEventListener('click', () => {
     if (!audio()) return;
     stop();
-    song.lastNote.forEach((pitch, i) => note(pitch, i * 0.05, 1.8, ctx.destination));
+    song.lastNote.forEach((pitch, i) => note(pitch, i * 0.05, 1.8, ctx.destination, pitch < 55 ? PIANO : BELLS));
     document.querySelector('[data-ending]').textContent = 'Sounds good. Let’s talk.';
   });
 
