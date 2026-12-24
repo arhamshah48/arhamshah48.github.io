@@ -263,6 +263,15 @@
 </div>
 <p style="margin: 0">This was an authorized academic engagement, completed in a team of four at York University. It was not a commercial penetration test. The client’s name is withheld under a non-disclosure agreement.</p>
 </header>
+<section class="glance" aria-labelledby="glance"><h2 id="glance">At a Glance</h2>
+<dl>
+<div><dt><a href="#scope">Scope</a></dt><dd>The code and settings of a Next.js and Supabase app before launch: sign-in, server actions, database rules, functions and file storage. There was no live system to test.</dd></div>
+<div><dt><a href="#methodology">Tools and techniques</a></dt><dd>STRIDE threat modelling, the OWASP Top 10, a review of the Supabase dashboard and its database warnings, and static code review.</dd></div>
+<div><dt><a href="#contribution">My role</a></dt><dd>One of a team of four, and the team’s representative on the final report.</dd></div>
+<div><dt><a href="#findings">What we found</a></dt><dd>12 weaknesses: 1 critical, 5 high, 5 medium and 1 low. The critical one was tables with Row Level Security switched on and no access policies.</dd></div>
+<div><dt><a href="#remediation">What we recommended</a></dt><dd>Policies for every table, sign-in protections switched on, a fixed <code>search_path</code> in every function, and checks to repeat before each release.</dd></div>
+<div><dt><a href="#learned">What I learned</a></dt><dd>A security feature that nobody switched on is just decoration. Check the settings and the policies behind them.</dd></div>
+</dl></section>
 </div>
 <section class="replay" id="replay" aria-label="Replay of the assessment">
 <h2>Watch how we did it</h2>
@@ -276,7 +285,7 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Wri
 </section>
 <div class="container">
 <div class="content">
-<h2>Assessment Scope</h2>
+<h2 id="scope">Assessment Scope</h2>
 <p>The application was still in development, so the team reviewed its code and configuration. We did not test a live system, and proof-of-concept scenarios were theoretical.</p>
 <ul>
 <li>Next.js client application and server actions, including sign-up and login</li>
@@ -285,21 +294,36 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Wri
 <li>Supabase Storage buckets and access to uploaded media</li>
 <li>Application logic for posts, profiles and media uploads</li>
 </ul>
-<h2>Methodology</h2>
+<h2 id="methodology">Methodology</h2>
 <p>The work moved through reconnaissance, threat modelling, vulnerability assessment, proof-of-concept development and reporting. Three references guided it:</p>
 <ul>
 <li><strong>OWASP Top 10</strong> for common web application risks</li>
 <li><strong>STRIDE</strong> for threat modelling across authentication, database and storage</li>
 <li><strong>Supabase security guidance</strong> for configuration review, alongside static code review</li>
 </ul>
-<h2>Key Security Findings</h2>
+<p>The test plan also named Burp Suite, Hydra and Postman for checking sign-in and access rules. They were not run against the app, because it was not live yet.</p>
+<h2 id="findings">Key Security Findings</h2>
 <div class="sev-tally">
 <div class="crit"><div class="num">1</div><div class="lbl">Critical</div></div>
 <div class="high"><div class="num">5</div><div class="lbl">High</div></div>
 <div class="med"><div class="num">5</div><div class="lbl">Medium</div></div>
 <div class="low"><div class="num">1</div><div class="lbl">Low</div></div>
 </div>
-<table class="ratings"><thead><tr><th scope="col">Finding</th><th scope="col">Severity</th></tr></thead><tbody><tr><td>Row Level Security on, with no policies</td><td>Critical</td></tr><tr><td>Function with no fixed search_path</td><td>High</td></tr><tr><td>Bot protection turned off</td><td>High</td></tr><tr><td>Leaked-password check turned off</td><td>High</td></tr><tr><td>No rate limits on sign-in</td><td>High</td></tr><tr><td>Outdated PostgreSQL version</td><td>High</td></tr><tr><td>Login errors reveal real accounts</td><td>Medium</td></tr><tr><td>Storage buckets not hardened</td><td>Medium</td></tr><tr><td>Environment file committed to the repository</td><td>Medium</td></tr><tr><td>Weak input validation</td><td>Medium</td></tr><tr><td>No MFA for administrators</td><td>Medium</td></tr><tr><td>Source maps in the build</td><td>Low</td></tr></tbody></table>
+<table class="ratings full"><thead><tr><th scope="col">Finding</th><th scope="col">Evidence and risk</th><th scope="col">Recommended fix</th></tr></thead><tbody>
+<tr><th scope="row">Row Level Security on, with no policies<span class="sev crit">Critical</span><span class="kind">Broken access control</span></th><td data-label="Evidence and risk">The database dashboard warned that several tables had no policies. Access to user data depended on rules that did not exist yet.</td><td data-label="Recommended fix">Write SELECT, INSERT, UPDATE and DELETE policies for every table, tied to <code>auth.uid()</code>.</td></tr>
+<tr><th scope="row">Function with no fixed <code>search_path</code><span class="sev high">High</span><span class="kind">Injection</span></th><td data-label="Evidence and risk">A trigger function had a mutable search path. An attacker could make it run their own objects, leading to privilege escalation or changed data.</td><td data-label="Recommended fix">Set <code>search_path</code> in every function definition.</td></tr>
+<tr><th scope="row">Bot protection turned off<span class="sev high">High</span><span class="kind">Authentication failures</span></th><td data-label="Evidence and risk">Nothing slowed automated logins or sign-ups, which invites credential stuffing and floods of fake accounts.</td><td data-label="Recommended fix">Turn on bot protection, and add CAPTCHA to sign-up and password reset.</td></tr>
+<tr><th scope="row">Leaked-password check turned off<span class="sev high">High</span><span class="kind">Authentication failures</span></th><td data-label="Evidence and risk">People could sign up with passwords already exposed in known breaches.</td><td data-label="Recommended fix">Turn on the leaked-password check and set a strong password policy.</td></tr>
+<tr><th scope="row">No rate limits on sign-in<span class="sev high">High</span><span class="kind">Insecure design</span></th><td data-label="Evidence and risk">Login, sign-up and password reset had no enforced limits, so they could be guessed at or flooded.</td><td data-label="Recommended fix">Set rate limits on all three.</td></tr>
+<tr><th scope="row">Outdated PostgreSQL version<span class="sev high">High</span><span class="kind">Security misconfiguration</span></th><td data-label="Evidence and risk">The database version had outstanding security patches, which leaves known weaknesses open.</td><td data-label="Recommended fix">Apply the outstanding patches.*</td></tr>
+<tr><th scope="row">Login errors reveal real accounts<span class="sev med">Medium</span><span class="kind">Authentication failures</span></th><td data-label="Evidence and risk">An unknown email and a wrong password gave different messages, so an attacker could list real accounts.</td><td data-label="Recommended fix">Return one generic error, and log the details on the server only.</td></tr>
+<tr><th scope="row">Storage buckets not hardened<span class="sev med">Medium</span><span class="kind">Broken access control</span></th><td data-label="Evidence and risk">Private access and signed links were not confirmed, so uploaded media could leak.</td><td data-label="Recommended fix">Make private buckets refuse anonymous reads, and retest the permissions every quarter.</td></tr>
+<tr><th scope="row">Environment file committed to the repository<span class="sev med">Medium</span><span class="kind">Security misconfiguration</span></th><td data-label="Evidence and risk">An <code>.env</code> file held the project address and its public key. The key is meant to be public, but the habit can leak real secrets.</td><td data-label="Recommended fix">Keep secrets out of the repository, and check before each release.</td></tr>
+<tr><th scope="row">Weak input validation<span class="sev med">Medium</span><span class="kind">Security misconfiguration</span></th><td data-label="Evidence and risk">The login and sign-up server actions did not strictly check what they received.</td><td data-label="Recommended fix">Validate every input on the server.</td></tr>
+<tr><th scope="row">No MFA for administrators<span class="sev med">Medium</span><span class="kind">Authentication failures</span></th><td data-label="Evidence and risk">One stolen password would be enough to take over a high-privilege account.</td><td data-label="Recommended fix">Require MFA for administrators.*</td></tr>
+<tr><th scope="row">Source maps in the build<span class="sev low">Low</span><span class="kind">Security misconfiguration</span></th><td data-label="Evidence and risk">The <code>.map</code> files can reveal the full structure of the source code if they are deployed.</td><td data-label="Recommended fix">Leave source maps out of production builds.*</td></tr>
+</tbody></table>
+<p class="fine">* The report flags these three without a separate instruction. The fix shown is the direct remedy.</p>
 <h3>Critical: Row Level Security enabled without policies</h3>
 <p>Several PostgreSQL tables had RLS enabled, but no access policies had been defined. The team rated this critical because access to user data depended on rules that did not yet exist.</p>
 <p>A note on how PostgreSQL behaves: with no policies, it refuses ordinary users by default. The danger is what comes next, because a rushed fix often switches security off or allows everything. The <a href="../demos/access-lab.html">Access Control Lab</a> shows each case on a real database.</p>
@@ -312,18 +336,18 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Wri
 <h3>Recommended Configuration Change</h3>
 <p>Set the path explicitly in the function definition:</p>
 <pre><code>SET search_path = public, pg_catalog;</code></pre>
-<h2>Remediation Recommendations</h2>
+<h2 id="remediation">Beyond the Individual Fixes</h2>
+<p>The report also gave the developers rules to build by:</p>
 <ul>
-<li><strong>Database:</strong> define explicit SELECT, INSERT, UPDATE and DELETE policies for every table, tied to <code>auth.uid()</code>, and remove unnecessary privileges from the <code>anon</code> role.</li>
-<li><strong>Authentication:</strong> enable bot protection, leaked-password checks, CAPTCHA and rate limits, and return one generic error for failed logins.</li>
-<li><strong>SQL functions:</strong> set <code>search_path</code> in every function definition.</li>
+<li><strong>Database:</strong> remove direct table privileges from the <code>anon</code> role, so that every request goes through a policy.</li>
 <li><strong>Server actions:</strong> derive identity from the verified JWT, and never trust a role or user ID supplied by the client.</li>
 <li><strong>Monitoring:</strong> enable authentication, database and storage logs, with alerts for failed-login bursts and mass sign-ups.</li>
+<li><strong>Every quarter:</strong> retest access policies, storage permissions, bot protection, password checks and rate limits.</li>
+<li><strong>Before each release:</strong> review new server actions and tables, scan dependencies and check for committed secrets.</li>
 </ul>
-<p>The team delivered a final report and a handoff guide covering quarterly retesting and pre-release security checks.</p>
-<h2>My Contribution</h2>
+<h2 id="contribution">My Contribution</h2>
 <p>I was one of four team members, and the team’s representative on the final report. The findings, methodology and recommendations are the team’s shared work, not mine alone.</p>
-<h2>Key Takeaways</h2>
+<h2 id="learned">What I Learned</h2>
 <ul>
 <li>A security feature that nobody switched on is just decoration. Check the settings and the policies behind them.</li>
 <li>STRIDE works best alongside real knowledge of the platform.</li>

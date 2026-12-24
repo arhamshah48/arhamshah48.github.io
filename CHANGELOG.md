@@ -5,6 +5,15 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.12.0] — 2026-12-24
+
+### Added
+- Both case studies open with short answers on scope, tools, my role, findings, recommendations and lessons
+- Every finding lists its evidence, its risk and the recommended fix
+
+### Changed
+- More precise project descriptions and a simpler contact message on the homepage
+
 ## [2.11.0] — 2026-12-24
 
 ### Changed
