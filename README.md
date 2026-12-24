@@ -8,10 +8,10 @@
 
 ## About
 
-This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills with an illustrated, musical story, plus two academic security assessments and a few small security tools. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
+This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills in six short illustrated sections, plus two academic security assessments and a few small security tools. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
 
 The site itself is a skill demonstration:
-- An illustrated story with a piano you can play (sound is made in the browser)
+- Illustrated, animated sections and a piano you can play (sound is made in the browser)
 - Fully responsive, accessible markup
 - Zero external JS dependencies on the homepage
 - A real working tool (HeaderHound) that scans HTTP security headers

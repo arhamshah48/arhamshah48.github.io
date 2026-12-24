@@ -1,6 +1,6 @@
 // The music on the homepage: an original tune. Change it here and nothing else needs to change.
 // Each note is [pitch, start beat, length in beats]. Pitch 60 is middle C, 61 is C sharp, and so on.
-// There is one part for each scene. Every part is 8 beats long.
+// There is one part for each homepage section. Every part is 8 beats long.
 window.SONG = {
   secondsPerBeat: 0.44,
   beatsPerPart: 8,

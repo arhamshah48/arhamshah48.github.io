@@ -45,9 +45,9 @@
   }
 
   // Browsers block sound until a visitor taps something, so one button turns the music on.
-  // After that it plays while the page moves, half a part at a time. Each scene has its own part.
+  // After that it plays while the page moves, half a part at a time. Each section has its own part.
   // When the page stops, the music finishes its phrase and waits.
-  const scenes = [...document.querySelectorAll('.scene')].slice(0, song.parts.length);
+  const scenes = [...document.querySelectorAll('main > section')].slice(0, song.parts.length);
   const switches = [...document.querySelectorAll('[data-music]')];
   const corner = document.getElementById('music');
   let music = false, musicBus, clock, scrolledAt = 0, nextAt = 0, scene = -1, half = 0;
@@ -91,6 +91,7 @@
       musicBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
     }
     corner.classList.toggle('on', on);
+    placeCorner();
     switches.forEach((button) => {
       button.textContent = on ? 'Turn music off' : 'Turn music on';
     });
@@ -98,9 +99,10 @@
   switches.forEach((button) => button.addEventListener('click', () => setMusic(!music)));
   addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) setMusic(false); });
-  // The corner button shows during the story, once the first one has scrolled away.
+  // The corner button shows on the first and last sections, and anywhere while the music is on.
   function placeCorner() {
-    corner.hidden = switches[0].getBoundingClientRect().bottom > 0 || sceneNow() < 0;
+    const now = sceneNow();
+    corner.hidden = !music && now > 0 && now < scenes.length - 1;
   }
   addEventListener('scroll', placeCorner, { passive: true });
   addEventListener('resize', placeCorner);
@@ -195,7 +197,7 @@
   // Scenes only move while they are on the screen.
   const watcher = new IntersectionObserver((entries) => entries.forEach((entry) =>
     entry.target.classList.toggle('away', !entry.isIntersecting)));
-  document.querySelectorAll('.scene, .clip').forEach((section) => watcher.observe(section));
+  document.querySelectorAll('.scene, .strip, .clip').forEach((section) => watcher.observe(section));
 
   // The opening screen. The curtain parts, and the music starts if the visitor asked for it.
   const page = document.documentElement, curtain = document.getElementById('curtain');
