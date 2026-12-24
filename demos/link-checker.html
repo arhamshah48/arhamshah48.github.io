@@ -15,22 +15,22 @@
 <nav class="topbar"><a href="../index.html#projects">Back to projects</a><a href="../index.html#facts">Arham Shah</a></nav>
 <main class="wrap">
 <h1>Link and QR Code Checker</h1>
-<p class="intro">Check a link or QR code for common phishing signs, with a plain explanation of each one. The check runs on your device, and the link is never opened or sent anywhere.</p>
+<p class="intro">Check a link or QR code for common phishing signs, or see who a payment code would pay. The check runs on your device, and nothing is opened, paid or sent anywhere.</p>
 <section class="panel">
 <form id="form">
-<label for="link">Link to check</label>
+<label for="link">Link or UPI ID to check</label>
 <div class="row"><input type="text" id="link" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="example.com/page"><button class="main">Check link</button></div>
 </form>
 <div class="row"><label class="file">Check a QR code image<input type="file" id="qr" accept="image/*"></label><button type="button" id="sample-qr">Try a sample QR code</button></div>
 <p><strong>Try a sample link</strong></p>
 <div class="row" id="samples"></div>
-<p class="small">The samples use reserved addresses that don’t lead to real websites.</p>
+<p class="small">The samples are made up and don’t lead to real websites or accounts.</p>
 <p id="message" role="alert" hidden></p>
 </section>
 <section class="panel" id="result" tabindex="-1" aria-live="polite" hidden></section>
 <div class="about">
-<section><h2>How it works</h2><p>The checker breaks a link into its parts and applies a set of rules: look-alike names, hidden destinations, link shorteners, redirects, risky file types and more. Each rule adds to a score that sets the result.</p></section>
-<section><h2>Limits</h2><p>It reads the link itself. It doesn’t visit the page, check a reputation service or look up the domain’s age, so a clean result is not proof that a link is safe. Imitation checks cover a small sample of brands.</p></section>
+<section><h2>How it works</h2><p>The checker breaks a link into its parts and applies a set of rules: look-alike names, hidden destinations, link shorteners, redirects, risky file types and more. Each rule adds to a score that sets the result. For UPI and shop payment codes, it shows the payee, the amount and any scam wording.</p></section>
+<section><h2>Limits</h2><p>It reads the link itself. It doesn’t visit the page, check a reputation service or look up the domain’s age, so a clean result is not proof that a link is safe. It can’t confirm who owns a UPI ID. Imitation checks cover a small sample of brands.</p></section>
 <section><h2>Skills demonstrated</h2><ul><li>Phishing and URL analysis</li><li>Rule-based detection and risk scoring</li><li>Safe handling of untrusted input</li></ul></section>
 <section><h2>About this demo</h2><p>This is an independent practice project, separate from my academic engagements. QR codes are read with the open-source <a href="vendor/jsQR-LICENSE.txt">jsQR library</a>.</p></section>
 </div>

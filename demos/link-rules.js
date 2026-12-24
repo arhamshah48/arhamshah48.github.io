@@ -44,9 +44,79 @@
   }
   const defang = s => s.replace(/^http/i, 'hxxp').replace(/\./g, '[.]');
 
+  // Payment codes. A UPI ID looks like name@bank, with no dot after the @ sign.
+  const UPI_ID = /^[a-z0-9._-]{2,256}@[a-z][a-z0-9]{1,64}$/i;
+  const UPI_APPS = /^(upi|gpay|tez|phonepe|paytmmp|paytm|bhim|credpay):/i;
+  const LURES = ['refund', 'cashback', 'prize', 'lottery', 'reward', 'winner', 'kyc', 'customercare', 'helpdesk', 'helpline', 'support', 'verification', 'verify'];
+  const CURRENCY = { 356: 'INR', 124: 'CAD', 840: 'USD', 978: 'EUR', 826: 'GBP', 702: 'SGD', 784: 'AED' };
+
+  // Shop QR codes follow the EMV standard: a two-digit tag, a two-digit length, then the value.
+  function readTags(s) {
+    const tags = {};
+    for (let i = 0; i < s.length;) {
+      const m = /^(\d\d)(\d\d)/.exec(s.slice(i, i + 4));
+      if (!m || i + 4 + Number(m[2]) > s.length) return null;
+      tags[m[1]] = s.slice(i + 4, i + 4 + Number(m[2]));
+      i += 4 + Number(m[2]);
+    }
+    return tags;
+  }
+  function checksum(s) {
+    let c = 0xffff;
+    for (const ch of s) { c ^= ch.charCodeAt(0) << 8; for (let i = 0; i < 8; i++) c = (c & 0x8000 ? (c << 1) ^ 0x1021 : c << 1) & 0xffff; }
+    return c.toString(16).toUpperCase().padStart(4, '0');
+  }
+  function payment({ upi, id, name, amount, currency, note, repeat, missing, broken }) {
+    const checks = [];
+    const add = (state, title, why) => checks.push({ state, name: title, why });
+    const words = [id, name, note].join(' ').toLowerCase(), joined = words.replace(/[^a-z@]+/g, '');
+    // Match the start of words, so a shop called "Enterprizes" is not flagged for "prize".
+    const lures = LURES.filter(w => words.split(/[^a-z]+/).some(x => x.startsWith(w)) || (/^(customer|help)/.test(w) && joined.includes(w)));
+    const brand = Object.keys(BRANDS).find(b => words.split(/[^a-z0-9]+/).some(w => w === b || unmask(w) === b));
+    const value = Number(amount), priced = amount !== '' && value > 0;
+    add('care', 'Money leaves your account', upi
+      ? 'Scanning this code and entering your UPI PIN sends money. You never need to scan a code or enter your PIN to receive money.'
+      : 'This code is for paying someone. You don’t need to approve a payment to receive money.');
+    if (lures.length) add('risk', 'Refund or support wording', `The code mentions ${lures.map(w => `"${w}"`).join(', ')}. Scammers use payment codes labelled as refunds, prizes or support to make you pay them.`);
+    if (missing) add('risk', 'No valid payee', upi ? 'The code does not contain a valid UPI ID, so it isn’t clear who would be paid.' : 'The code does not say who would be paid.');
+    if (broken) add('risk', 'Checksum does not match', 'The code’s built-in error check failed. It may be damaged, misread or altered.');
+    if (repeat) add('care', 'Repeating payment', 'This code sets up an automatic payment that can be taken more than once.');
+    if (brand) add('care', 'Well-known name', `The code mentions "${brand}". Anyone can put any name in a code, so confirm it with the company first.`);
+    if (amount !== '' && !priced) add('care', 'Unclear amount', 'The amount in the code is not a normal number. Check it in your payment app.');
+    else if (priced) add('care', 'Amount already set', `The code asks for ${currency} ${amount}. Make sure this is what you agreed to pay.`);
+    else add('ok', 'Amount', 'No amount is set, so you would enter it yourself.');
+    add('care', 'Name is not verified', 'The name in a code can be anything. Before you pay, compare it with the name your payment app shows.');
+    const high = checks.some(c => c.state === 'risk');
+    checks.sort((a, b) => ['risk', 'care', 'ok'].indexOf(a.state) - ['risk', 'care', 'ok'].indexOf(b.state));
+    const details = [['Pays', id || 'Not given'], ['Name in the code', name || 'Not given'], ['Amount', priced ? `${currency} ${amount}` : amount || 'You choose']];
+    if (note) details.push(['Note', note]);
+    return { kind: 'payment', verdict: high ? 'high' : 'care', checks, details,
+      title: high ? 'High risk payment code' : 'This is a payment code',
+      summary: high ? 'Do not pay until you have confirmed it with the person or business another way.' : 'It sends money and does not receive it. Check the payee before you pay.' };
+  }
+  function readPayment(text) {
+    if (UPI_ID.test(text)) return payment({ upi: true, id: text, name: '', amount: '', currency: 'INR', note: '' });
+    if (UPI_APPS.test(text) || /^intent:.*[;?&]scheme=(upi|gpay|tez|phonepe|paytmmp)\b/i.test(text)) {
+      const q = text.indexOf('?'), values = {};
+      if (q > 0) new URLSearchParams(text.slice(q + 1).split('#')[0]).forEach((v, k) => { if (!(k.toLowerCase() in values)) values[k.toLowerCase()] = v.trim(); });
+      if (!/^upi:/i.test(text) && !values.pa) return null; // Opens a payment app, but asks for no payment.
+      const id = values.pa || '';
+      return payment({ upi: true, id, name: values.pn || '', amount: values.am || values.mam || '', currency: values.cu || 'INR', note: values.tn || '', repeat: /^[a-z]+:\/*mandate/i.test(text), missing: !UPI_ID.test(id) });
+    }
+    if (/^0002\d\d/.test(text)) {
+      const tags = readTags(text);
+      if (!tags || !tags['59']) return null;
+      let id = '';
+      for (let t = 26; t <= 51 && !id; t++) id = Object.values(readTags(tags[t] || '') || {}).find(v => UPI_ID.test(v)) || '';
+      const sum = tags['63'], plain = /^[\x20-\x7e]*$/.test(text);
+      return payment({ upi: !!id, id: id || tags['59'], name: [tags['59'], tags['60']].filter(Boolean).join(', '), amount: tags['54'] || '', currency: CURRENCY[tags['53']] || 'Currency ' + (tags['53'] || 'not given'), note: '', broken: plain && !!sum && checksum(text.slice(0, -4)) !== sum.toUpperCase() });
+    }
+    return null;
+  }
+
   function check(raw) {
     let text = String(raw || '').trim();
-    if (!text) return { error: 'Enter a link to check.' };
+    if (!text) return { error: 'Enter a link or UPI ID to check.' };
     text = text.replace(/^hxxp/i, 'http').replace(/\[\.\]/g, '.');
     const wifi = /^WIFI:/i.test(text);
     if (wifi) {
@@ -55,6 +125,8 @@
       return { kind: 'wifi', verdict: open || weak ? 'care' : 'info', title: 'This code joins a Wi-Fi network',
         summary: `Network name: ${get('S') || 'not given'}. ` + (open ? 'It has no password, so anyone nearby can join. Avoid signing in to important accounts on it.' : weak ? 'It uses WEP, which is outdated and easy to break.' : 'Only join if you trust the place that displays the code. A network name can be copied.'), checks: [] };
     }
+    const pay = readPayment(text);
+    if (pay) return pay;
     const scheme = (text.match(/^([a-z][a-z0-9+.-]*):/i) || [])[1];
     const hostPort = /^[^\s/:]+\.[^\s/:]+:\d+/.test(text) || /^localhost:\d+/i.test(text);
     if (scheme && !hostPort && !/^https?$/i.test(scheme)) {
