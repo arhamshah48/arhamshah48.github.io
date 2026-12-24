@@ -5,6 +5,14 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.2] — 2026-12-24
+
+### Changed
+- The menu is a plain bar that appears after the first section, so it no longer sits under the big keyboard
+
+### Fixed
+- The opening skyline now fills wide screens
+
 ## [2.5.1] — 2026-12-24
 
 ### Changed

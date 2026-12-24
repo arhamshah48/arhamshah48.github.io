@@ -51,7 +51,7 @@ The site itself is a skill demonstration:
 │   ├── song.js                         # The tune. Change the music here
 │   ├── story.js                        # Plays the music and draws the cable
 │   ├── game.js                         # Crack the Code, the homepage game
-│   ├── nav.js                          # The piano key menu
+│   ├── nav.js                          # The menu
 │   ├── flight.js                       # The plane on the experience page
 │   ├── scenes.css                      # The drawings and their movement
 │   └── arham-shah.jpg                  # Portrait
