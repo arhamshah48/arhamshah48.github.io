@@ -240,6 +240,7 @@
   a { color: var(--magenta); }
   a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
 </style>
+<link rel="stylesheet" href="replay.css">
 </head>
 <body>
 <nav class="topbar">
@@ -253,15 +254,27 @@
 <div class="container">
 <header>
 <h1>Web Application Security Assessment | Next.js &amp; Supabase</h1>
-<p style="font-size: 20px; margin: 0">Conducted a pre-production security assessment of a web application built with Next.js and Supabase. Identified 12 security findings across authentication, database access controls, and application security, including one critical-severity finding. Delivered documented findings and prioritized remediation recommendations.</p>
+<p style="font-size: 20px; margin: 0">The best time to find a security problem is before launch day. The team reviewed an app built with Next.js and Supabase while it was still in development, documented 12 findings, one of them critical, and handed the developers a ranked list of fixes.</p>
 <div class="article-meta">
 <div class="meta-item"><div class="lbl">Client</div><div class="val">Children’s media startup</div></div>
-<div class="meta-item"><div class="lbl">Duration</div><div class="val">4 weeks</div></div>
+<div class="meta-item"><div class="lbl">Duration</div><div class="val">4 weeks, November to December 2025</div></div>
 <div class="meta-item"><div class="lbl">Technology</div><div class="val">Next.js, Supabase, PostgreSQL</div></div>
 <div class="meta-item"><div class="lbl">Result</div><div class="val">12 findings, 1 critical</div></div>
 </div>
 <p style="margin: 0">This was an authorized academic engagement, completed in a team of four at York University. It was not a commercial penetration test. The client’s name is withheld under a non-disclosure agreement.</p>
 </header>
+</div>
+<section class="replay" id="replay" aria-label="Replay of the assessment">
+<h2>Watch how we did it</h2>
+<p>Four weeks in nine steps, following the order in our final report. Press play, or choose any step.</p>
+<div class="stagebox"><ol class="steps"><li data-note="0 of 12 findings. The review is just starting."><p class="week">Week 1</p><h3>Get the keys, briefly</h3><p>The team spoke with the client and received temporary access to the database project and the code repository. The app was still being built, so there was no live system to test.</p><div class="screen paper"><div><span>Database project</span><span class="tag done">Temporary access</span></div><div><span>Code repository</span><span class="tag done">Temporary access</span></div><div><span>Live attack</span><span class="tag ">Not possible yet</span></div></div></li><li data-note="0 of 12 findings. Now we know where to look."><p class="week">Week 1</p><h3>Draw the map</h3><p>You can’t protect what you can’t picture. The team listed each part of the app and what it trusts.</p><div class="screen paper"><div><span>Next.js 14 app and server actions</span><span class="tag ">What users see</span></div><div><span>Supabase Authentication</span><span class="tag ">Who you are</span></div><div><span>PostgreSQL database</span><span class="tag ">What you may read</span></div><div><span>Supabase Storage</span><span class="tag ">Uploaded media</span></div></div></li><li data-note="0 of 12 findings, and a clear list of suspects."><p class="week">Week 2</p><h3>Ask what could go wrong</h3><p>STRIDE turns “be careful” into specific questions. The team rated each threat before looking for proof.</p><div class="screen paper"><div><span>Spoofing: guessing passwords with a robot</span><span class="tag high">High</span></div><div><span>Tampering: writing to someone else’s data</span><span class="tag critical">Critical</span></div><div><span>Information disclosure: data leaking through access gaps</span><span class="tag high">High</span></div><div><span>Denial of service: flooding password resets</span><span class="tag high">High</span></div><div><span>Elevation of privilege: users acting like admins</span><span class="tag critical">Critical</span></div></div></li><li data-note="0 of 12 findings. The plan is ready."><p class="week">Week 2</p><h3>Plan the tests</h3><p>Each question became a test with a tool and an expected result.</p><div class="screen paper"><div><span>Can a normal user read other people’s rows?</span><span class="tag ">Postman, Supabase client</span></div><div><span>Does sign-in slow down repeated guesses?</span><span class="tag ">Burp Suite, Hydra</span></div><div><span>Are common leaked passwords refused?</span><span class="tag ">Wordlist</span></div><div><span>Do private files stay private?</span><span class="tag ">Direct links</span></div></div></li><li data-note="5 of 12 findings."><p class="week">Week 3</p><h3>Check the sign-in settings</h3><p>The first surprises were switches. Good protections came with the platform, and nobody had turned them on yet. The login page also gave different errors for a wrong email and a wrong password.</p><div class="screen paper"><div><span>Bot and abuse protection</span><span class="tag off">Off</span></div><div><span>Leaked-password check</span><span class="tag off">Off</span></div><div><span>Rate limits for sign-in, sign-up and reset</span><span class="tag off">Not enforced</span></div><div><span>Multi-factor sign-in for administrators</span><span class="tag off">Not enforced</span></div><div><span>Login error message</span><span class="tag medium">Says too much</span></div></div></li><li data-note="9 of 12 findings, including the critical one."><p class="week">Week 3</p><h3>Read the database warnings</h3><p>The database dashboard was already waving a flag. Several tables had Row Level Security switched on with no policies, and one function could be tricked into using the wrong code.</p><div class="screen"><p class="bad">WARNING  RLS is enabled, but no policies exist for this table</p><p class="bad">WARNING  Function has a mutable search_path</p><p class="bad">WARNING  PostgreSQL version has outstanding security patches</p><p class="out">Storage: private access and signed links not confirmed</p></div></li><li data-note="12 of 12 findings."><p class="week">Week 3</p><h3>Read the code</h3><p>A static review of the repository found the quieter problems.</p><div class="screen"><p class="out">.env                 committed, with the project address and public key</p><p class="out">sign-in actions      no strict input validation</p><p class="out">build output         source maps included</p><p class="ok">None of these is dramatic. All of them are easy to fix early.</p></div></li><li data-note="12 of 12 findings, 4 theoretical proofs of concept."><p class="week">Week 3</p><h3>Prove it on paper</h3><p>The app wasn’t live, so nothing was attacked. The team wrote theoretical proofs of concept that show what an attacker might send.</p><div class="screen"><p class="out">GET /rest/v1/&lt;table&gt;?select=*
+Authorization: Bearer &lt;public key&gt;</p><p class="out">POST /auth/v1/token
+email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Written down, never sent.</p></div></li><li data-note="12 findings: 1 critical, 5 high, 5 medium and 1 low."><p class="week">Week 4</p><h3>Hand over a to-do list</h3><p>A report is only useful if someone can act on it. The team delivered ranked findings, developer guidance and a handoff guide for the next security team.</p><div class="screen paper"><div><span>Final report and presentation</span><span class="tag done">Delivered</span></div><div><span>Fixes for authentication, database and code</span><span class="tag done">Delivered</span></div><div><span>Checks to repeat every quarter and before each release</span><span class="tag done">Delivered</span></div></div></li></ol>
+<div class="board"><p aria-live="polite">0 of 12 findings.</p><div class="finds"><span class="critical" data-at="6"><b></b>Row Level Security on, with no policies</span><span class="high" data-at="6"><b></b>Function with no fixed search_path</span><span class="high" data-at="5"><b></b>Bot protection turned off</span><span class="high" data-at="5"><b></b>Leaked-password check turned off</span><span class="high" data-at="5"><b></b>No rate limits on sign-in</span><span class="high" data-at="6"><b></b>Outdated PostgreSQL version</span><span class="medium" data-at="5"><b></b>Login errors reveal real accounts</span><span class="medium" data-at="6"><b></b>Storage buckets not hardened</span><span class="medium" data-at="7"><b></b>Environment file committed to the repository</span><span class="medium" data-at="7"><b></b>Weak input validation</span><span class="medium" data-at="5"><b></b>No MFA for administrators</span><span class="low" data-at="7"><b></b>Source maps in the build</span></div></div></div>
+<p class="fine">This is a reconstruction. The steps and findings match the report. Names, screens and wording are simplified, and client details are removed.</p>
+<div class="pyrun"><h3>Try the critical finding yourself</h3><p>I built a small lab with a real PostgreSQL database and an invented app. Switch the protections on and off, and watch what a stranger can read.</p><p><a href="../demos/access-lab.html"><strong>Open the Access Control Lab</strong></a></p></div>
+</section>
+<div class="container">
 <div class="content">
 <h2>Assessment Scope</h2>
 <p>The application was still in development, so the team reviewed its code and configuration. We did not test a live system, and proof-of-concept scenarios were theoretical.</p>
@@ -286,8 +299,10 @@
 <div class="med"><div class="num">5</div><div class="lbl">Medium</div></div>
 <div class="low"><div class="num">1</div><div class="lbl">Low</div></div>
 </div>
+<table class="ratings"><thead><tr><th scope="col">Finding</th><th scope="col">Severity</th></tr></thead><tbody><tr><td>Row Level Security on, with no policies</td><td>Critical</td></tr><tr><td>Function with no fixed search_path</td><td>High</td></tr><tr><td>Bot protection turned off</td><td>High</td></tr><tr><td>Leaked-password check turned off</td><td>High</td></tr><tr><td>No rate limits on sign-in</td><td>High</td></tr><tr><td>Outdated PostgreSQL version</td><td>High</td></tr><tr><td>Login errors reveal real accounts</td><td>Medium</td></tr><tr><td>Storage buckets not hardened</td><td>Medium</td></tr><tr><td>Environment file committed to the repository</td><td>Medium</td></tr><tr><td>Weak input validation</td><td>Medium</td></tr><tr><td>No MFA for administrators</td><td>Medium</td></tr><tr><td>Source maps in the build</td><td>Low</td></tr></tbody></table>
 <h3>Critical: Row Level Security enabled without policies</h3>
 <p>Several PostgreSQL tables had RLS enabled, but no access policies had been defined. The team rated this critical because access to user data depended on rules that did not yet exist.</p>
+<p>A note on how PostgreSQL behaves: with no policies, it refuses ordinary users by default. The danger is what comes next, because a rushed fix often switches security off or allows everything. The <a href="../demos/access-lab.html">Access Control Lab</a> shows each case on a real database.</p>
 <h3>Authentication Security Weaknesses</h3>
 <p>Bot protection, leaked-password checks and rate limiting were turned off in Supabase Authentication. This increased the risk of brute-force attempts, credential stuffing and password-reset flooding.</p>
 <p>The login endpoint returned different messages for an unknown user and an incorrect password, which could reveal registered accounts.</p>
@@ -307,12 +322,12 @@
 </ul>
 <p>The team delivered a final report and a handoff guide covering quarterly retesting and pre-release security checks.</p>
 <h2>My Contribution</h2>
-<p>I completed this assessment as one of four team members. We developed the findings, methodology and recommendations together. The findings and recommendations on this page are the team’s shared work, not mine alone.</p>
+<p>I was one of four team members, and the team’s representative on the final report. The findings, methodology and recommendations are the team’s shared work, not mine alone.</p>
 <h2>Key Takeaways</h2>
 <ul>
-<li>Platform security features only help when they are configured. RLS policies deserve a check on every Supabase project.</li>
-<li>STRIDE is most useful when paired with knowledge of the specific platform.</li>
-<li>A useful report helps developers prioritize and start fixing.</li>
+<li>A security feature that nobody switched on is just decoration. Check the settings and the policies behind them.</li>
+<li>STRIDE works best alongside real knowledge of the platform.</li>
+<li>Developers don’t need a scary report. They need a short list and a good first step.</li>
 </ul>
 </div>
 </div>
@@ -321,5 +336,6 @@
 <footer>
   <div class="footer-inner"><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a>, <a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a>, <a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></div>
 </footer>
+<script src="replay.js"></script>
 </body>
 </html>

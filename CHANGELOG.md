@@ -5,6 +5,25 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.5.0] — 2026-12-24
+
+### Added
+- Threat Hunter and Email Forensics, two live demos written in Python
+- Access Control Lab, a live demo on a real PostgreSQL database
+- Step-by-step replays of both client assessments
+- An Education page, separate from Experience
+- A piano key menu that shows the current section
+- Unit tests for the Python tools
+- Live demos on the resume
+
+### Changed
+- The homepage has separate sections for Experience, Education, Projects and Demos
+- Clearer, livelier wording across the site
+- A new resume design with clickable links
+
+### Removed
+- Four test images that were added to the repository by mistake
+
 ## [2.4.2] — 2026-12-24
 
 ### Changed

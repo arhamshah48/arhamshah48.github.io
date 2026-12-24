@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Threat Hunter, a Python detection engine | Arham Shah</title>
+<meta name="description" content="Hunt for attacks in a day of sign-in logs. A Python detection engine that runs in your browser, with rules you can tune or write yourself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="hunter">
+<nav class="topbar"><a href="../index.html#demos">Back to demos</a><a href="../index.html#facts">Arham Shah</a></nav>
+<main class="wrap">
+<p class="tags"><span>Python</span><span>Detection engineering</span></p>
+<h1>Threat Hunter</h1>
+<p class="intro">Four attacks are hiding in one day of sign-in logs. The default rules miss one and complain about innocent people. Tune them until you catch all four without a single false alarm.</p>
+<p class="engine" id="status" role="status">Starting…</p>
+<noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py">Python code</a> is on GitHub.</p></noscript>
+
+<section class="panel" id="game" aria-busy="true">
+<div class="scoreline"><h2 id="score" aria-live="polite">Reading the logs…</h2><p id="counts" class="small"></p></div>
+<ul class="hidden-attacks" id="attacks" aria-label="Hidden attacks"></ul>
+<form class="knobs" id="knobs">
+<label>Failed sign-ins for one account<output id="o1">8</output><input type="range" name="fail_limit" min="3" max="20" value="8"></label>
+<label>Accounts tried from one address<output id="o2">12</output><input type="range" name="spray_accounts" min="3" max="18" value="12"></label>
+<label>Minutes to look back<output id="o3">10</output><input type="range" name="window_minutes" min="2" max="40" value="10"></label>
+<label>Rejected MFA prompts<output id="o4">4</output><input type="range" name="mfa_prompts" min="2" max="12" value="4"></label>
+<label class="tick"><input type="checkbox" name="vpn"> Trust the company VPN address, 192.0.2.77</label>
+</form>
+<div class="row"><button type="button" class="main" id="fresh">Give me a new day</button><button type="button" id="reset">Reset the rules</button><button type="button" id="hint">Give me a hint</button></div>
+<p id="tip" role="status"></p>
+</section>
+
+<section class="panel"><h2>The day at a glance</h2><p class="small">Sign-in events in each half hour. Numbers mark where each incident starts.</p><div id="chart"></div>
+<details><summary>See the chart as a table</summary><div id="chart-table"></div></details></section>
+
+<section class="panel"><h2 id="found">Incidents</h2><p>Alerts that share an account or an unusual address become one incident, so an analyst reads one story and not ten alerts.</p><div id="incidents"></div></section>
+
+<section class="panel"><h2>Write your own rule</h2>
+<p>This is real Python. Change it, run it, and your rule joins the others. A mistake only shows an error message, so experiment freely.</p>
+<label for="code">my_rule.py</label>
+<textarea id="code" rows="11" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+<div class="row"><button type="button" class="main" id="run">Run my rule</button><button type="button" id="remove" hidden>Remove my rule</button></div>
+<p id="code-says" role="status"></p></section>
+
+<section class="panel"><h2>Use your own log</h2>
+<p>Open a Linux <code>auth.log</code> or a JSON lines file. It is read on this device and never uploaded.</p>
+<div class="row"><label class="file">Open a log file<input type="file" id="file" accept=".log,.txt,.json,.jsonl"></label><button type="button" id="save">Download this practice log</button><button type="button" id="back" hidden>Return to the practice day</button></div>
+<p id="file-says" role="status"></p></section>
+
+<div class="about">
+<section><h2>How it works</h2><p>Five Python rules use a sliding time window, great-circle distance and event order. A union-find step joins related alerts, and each incident gets a score, matching MITRE ATT&amp;CK techniques and first response steps.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py">Read the Python code</a></p></section>
+<section><h2>Run it on your computer</h2><pre>python threat_hunter.py auth.log</pre><p>It needs Python 3.10 or later and nothing else.</p></section>
+<section><h2>Limits</h2><p>The people, addresses and attacks are invented. A real detection platform handles far more data, and its rules need testing against an organization’s own habits.</p></section>
+<section><h2>Skills demonstrated</h2><ul><li>Detection logic in Python</li><li>Reducing false positives</li><li>Alert correlation and triage</li><li>MITRE ATT&amp;CK mapping</li></ul></section>
+</div>
+<p class="small">This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
+</main>
+<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
+<script type="module" src="threat-hunter.js"></script>
+</body>
+</html>

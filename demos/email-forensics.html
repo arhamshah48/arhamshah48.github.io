@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Email Forensics, a Python phishing analyzer | Arham Shah</title>
+<meta name="description" content="Open a raw email and see who really sent it. A Python phishing analyzer that runs in your browser and never uploads your message.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body class="letters">
+<nav class="topbar"><a href="../index.html#demos">Back to demos</a><a href="../index.html#facts">Arham Shah</a></nav>
+<main class="wrap">
+<p class="tags"><span>Python</span><span>Phishing analysis</span></p>
+<h1>Email Forensics</h1>
+<p class="intro">Every email carries its travel history. This tool reads the parts an inbox hides, then explains in plain words why a message looks genuine or suspicious.</p>
+<p class="engine" id="status" role="status">Starting…</p>
+<noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py">Python code</a> is on GitHub.</p></noscript>
+
+<section class="panel">
+<h2>Choose an email</h2>
+<div class="row" id="samples" role="group" aria-label="Practice emails"></div>
+<div class="row"><label class="file">Open your own .eml file<input type="file" id="file" accept=".eml,.txt,message/rfc822"></label></div>
+<p class="small">Your email is read on this device and never uploaded. Links are not opened, and attachments are not run.</p>
+<label for="company">Your organization’s domain, to spot imitations</label>
+<div class="row"><input type="text" id="company" value="maplebridge.example" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
+<details><summary>See or edit the raw message</summary><label for="raw">Raw message</label><textarea id="raw" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></details>
+<div class="row"><button type="button" class="main" id="go">Examine this email</button></div>
+</section>
+
+<section class="panel" id="report" tabindex="-1" aria-live="polite"><p>Reading the first email…</p></section>
+
+<div class="about">
+<section><h2>How it works</h2><p>The Python code rebuilds the delivery route, reads the SPF, DKIM and DMARC results, and compares names with known brands using edit distance. It also checks where links really go and what attachments really are, from their first bytes.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py">Read the Python code</a></p></section>
+<section><h2>Run it on your computer</h2><pre>python email_forensics.py message.eml</pre><p>In most mail apps you can save a message as an .eml file, or choose “Show original” or “View source”.</p></section>
+<section><h2>Limits</h2><p>It trusts the check results recorded by the receiving server and doesn’t look anything up online. A low score means no warning signs were found, not that the email is safe.</p></section>
+<section><h2>Skills demonstrated</h2><ul><li>Email header analysis</li><li>SPF, DKIM and DMARC</li><li>Safe handling of hostile files</li><li>Reporting for non-technical readers</li></ul></section>
+</div>
+<p class="small">The practice emails are invented. This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
+</main>
+<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
+<script type="module" src="email-forensics.js"></script>
+</body>
+</html>
