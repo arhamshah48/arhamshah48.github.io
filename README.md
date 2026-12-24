@@ -54,6 +54,7 @@ The site itself is a skill demonstration:
 │   ├── nav.js                          # The menu: a control room with the red cable
 │   ├── flight.js                       # The plane on the experience page
 │   ├── scenes.css                      # The drawings and their movement
+│   ├── badge.jpg                       # Portrait on the security pass in the first screen
 │   ├── arham-shah.webp                 # Portrait cut-out used in the homepage drawing
 │   └── arham-shah.jpg                  # Finished portrait, also the browser tab icon
 ├── .well-known/
