@@ -1,8 +1,8 @@
-// The menu is a patch panel: the red cable plugs into the section on the screen.
-// The small monitor on it opens the control room, a wall with a picture of every section.
+// The menu button opens the control room, a wall with a picture of every section.
+// Beside it, the red cable plugs into the socket of the section on the screen.
 (() => {
   const menu = document.getElementById('menu'), wall = document.getElementById('wall');
-  const plug = document.getElementById('plug'), rope = document.getElementById('rope'), label = menu.querySelector('.here');
+  const plug = document.getElementById('plug'), rope = document.getElementById('rope');
   const links = [...menu.querySelectorAll('a')];
   const sections = links.map((link) => document.querySelector(link.hash));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -15,14 +15,18 @@
     before = time;
     if (now < 0) return false;
     const link = links[now], tall = menu.offsetHeight > menu.offsetWidth;
-    const goal = [link.offsetLeft + link.offsetWidth / 2, link.offsetTop + parseFloat(getComputedStyle(link, '::before').top) + 13];
+    const socket = getComputedStyle(link, '::before'), size = (name) => parseFloat(socket[name]);
+    const goal = [link.offsetLeft + link.offsetWidth / 2, link.offsetTop + size('top') + size('borderTopWidth') + size('height') / 2];
     if (!at || still.matches) at = goal;
     at = at.map((n, i) => (Math.abs(goal[i] - n) < 0.4 ? goal[i] : n + (goal[i] - n) * step));
-    const [x, y] = at, desk = menu.querySelector('button'), mid = desk.offsetLeft + desk.offsetWidth / 2;
-    const from = desk.offsetTop + (tall ? 24 : 14);
-    rope.setAttribute('d', tall
-      ? `M${mid - 18} ${from}C-6 ${from} -6 ${from + 8} -6 ${from + 32}V${Math.max(from + 32, y - 40)}C-6 ${y + 6} 4 ${y + 20} ${x} ${y}`
-      : `M${mid} ${from}C${mid} 0 ${mid + 6} 2 ${mid + 26} 2H${Math.max(mid + 26, x - 34)}C${x - 12} 2 ${x - 4} 6 ${x} ${y}`);
+    const [x, y] = at, desk = menu.querySelector('button'), from = desk.offsetTop + desk.offsetHeight / 2;
+    if (tall) {
+      const down = from + 30;
+      rope.setAttribute('d', `M${desk.offsetLeft} ${from}C-6 ${from} -6 ${from + 6} -6 ${down}V${Math.max(down, y - 34)}C-6 ${y + 6} 4 ${y + 18} ${x} ${y}`);
+    } else {
+      const right = desk.offsetLeft + desk.offsetWidth, up = links[0].offsetLeft + 2;
+      rope.setAttribute('d', `M${right} ${from}C${up} ${from} ${right} 2 ${up} 2H${Math.max(up, x - 34)}C${x - 12} 2 ${x - 4} 6 ${x} ${y}`);
+    }
     plug.setAttribute('transform', `translate(${x} ${y})`);
     return at[0] !== goal[0] || at[1] !== goal[1];
   }
@@ -37,22 +41,17 @@
     if (next !== now) {
       now = next;
       if (now < 0) at = null;
-      links.forEach((link, i) => { if (i === now) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); });
-      place();
+      links.forEach((link, i) => {
+        link.classList.toggle('past', i < now);
+        if (i === now) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+      });
     }
     if (draw(time)) queue();
   }
-  // On a phone only the marked section has room for its name.
-  function place() {
-    if (now < 0) return;
-    label.textContent = links[now].textContent;
-    const middle = links[now].offsetLeft + links[now].offsetWidth / 2, width = label.offsetWidth;
-    label.style.left = `${Math.max(6, Math.min(menu.offsetWidth - width - 6, middle - width / 2))}px`;
-  }
   function queue() { if (!frame) frame = requestAnimationFrame(update); }
   addEventListener('scroll', queue, { passive: true });
-  addEventListener('resize', () => { at = null; place(); queue(); });
-  if (document.fonts) document.fonts.ready.then(place);
+  addEventListener('resize', () => { at = null; queue(); });
+  if (document.fonts) document.fonts.ready.then(() => { at = null; queue(); });
   update();
 
   // The pictures are copies of drawings already on the page, made the first time the wall opens.

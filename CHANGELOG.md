@@ -5,6 +5,14 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.6.1] — 2026-12-24
+
+### Changed
+- One clear Menu button opens the control room, and the panel names only the section on the screen
+
+### Fixed
+- The music button stays on the screen in every section
+
 ## [2.6.0] — 2026-12-24
 
 ### Added

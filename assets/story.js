@@ -88,7 +88,6 @@
       musicBus.gain.setTargetAtTime(0.0001, ctx.currentTime, 0.05);
     }
     corner.classList.toggle('on', on);
-    placeCorner();
     switches.forEach((button) => {
       button.textContent = on ? 'Turn music off' : 'Turn music on';
     });
@@ -96,15 +95,6 @@
   switches.forEach((button) => button.addEventListener('click', () => setMusic(!music)));
   addEventListener('scroll', () => { scrolledAt = performance.now(); }, { passive: true });
   document.addEventListener('visibilitychange', () => { if (document.hidden) setMusic(false); });
-  // The corner button shows on the first and last sections, and anywhere while the music is on.
-  function placeCorner() {
-    const now = sceneNow();
-    corner.hidden = !music && now > 0 && now < scenes.length - 1;
-  }
-  addEventListener('scroll', placeCorner, { passive: true });
-  addEventListener('resize', placeCorner);
-  placeCorner();
-
   // The game borrows the piano, and stops anything else that is playing.
   window.PIANO = {
     play(pitch, length = 0.4) { if (audio()) note(pitch, 0, length, ctx.destination); },
