@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 - The opening screen now shows a security workstation, with the music keyboard smaller
+- The first section pairs the keyboard player with a security dashboard
 
 ## [2.4.1] — 2026-12-24
 
