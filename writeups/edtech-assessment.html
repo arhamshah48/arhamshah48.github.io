@@ -288,12 +288,14 @@
 </div>
 <h3>Critical: Row Level Security enabled without policies</h3>
 <p>Several PostgreSQL tables had RLS enabled, but no access policies had been defined. The team rated this critical because access to user data depended on rules that did not yet exist.</p>
-<h3>Authentication protections disabled</h3>
+<h3>Authentication Security Weaknesses</h3>
 <p>Bot protection, leaked-password checks and rate limiting were turned off in Supabase Authentication. This increased the risk of brute-force attempts, credential stuffing and password-reset flooding.</p>
-<h3>User enumeration through login errors</h3>
 <p>The login endpoint returned different messages for an unknown user and an incorrect password, which could reveal registered accounts.</p>
-<h3>Mutable search path in a SQL function</h3>
-<p>A database trigger function had no fixed <code>search_path</code>. An attacker able to create objects in another schema could potentially influence which objects the function used. The recommended fix was to set the path explicitly in the function definition:</p>
+<p>In the team’s threat model, credential stuffing and password-reset flooding were rated high impact, and user enumeration was rated medium.</p>
+<h3>Database Function Security</h3>
+<p>A PostgreSQL trigger function had no fixed <code>search_path</code>, which is known as a mutable search path. An attacker able to create objects in another schema could potentially influence which objects the function used.</p>
+<h3>Recommended Configuration Change</h3>
+<p>Set the path explicitly in the function definition:</p>
 <pre><code>SET search_path = public, pg_catalog;</code></pre>
 <h2>Remediation Recommendations</h2>
 <ul>
@@ -304,6 +306,8 @@
 <li><strong>Monitoring:</strong> enable authentication, database and storage logs, with alerts for failed-login bursts and mass sign-ups.</li>
 </ul>
 <p>The team delivered a final report and a handoff guide covering quarterly retesting and pre-release security checks.</p>
+<h2>My Contribution</h2>
+<p>I completed this assessment as one of four team members. We developed the findings, methodology and recommendations together. The findings and recommendations on this page are the team’s shared work, not mine alone.</p>
 <h2>Key Takeaways</h2>
 <ul>
 <li>Platform security features only help when they are configured. RLS policies deserve a check on every Supabase project.</li>

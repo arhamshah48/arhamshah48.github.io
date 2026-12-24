@@ -8,14 +8,14 @@
 
 ## About
 
-This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills with an illustrated, musical story, plus two academic security assessments and a small security tool. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
+This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills with an illustrated, musical story, plus two academic security assessments and a few small security tools. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
 
 The site itself is a skill demonstration:
 - An illustrated story with a piano you can play (sound is made in the browser)
 - Fully responsive, accessible markup
 - Zero external JS dependencies on the homepage
 - A real working tool (HeaderHound) that scans HTTP security headers
-- Security-conscious by default — proper headers, no tracking, no analytics
+- No tracking and no analytics, with a Content Security Policy on the demo pages
 
 ## Repository Structure
 
@@ -57,12 +57,12 @@ The site itself is a skill demonstration:
 | File | Description |
 |---|---|
 | **Web Application Security Assessment** | Pre-production academic assessment of a Next.js and Supabase web application. 12 security findings documented, including one critical. |
-| **External Network Security Assessment** | Authorized academic assessment of 22 public IP addresses. No externally reachable services were confirmed within the tested scope. |
+| **External Network Security Assessment** | Authorized academic assessment of 22 public IP addresses. No externally reachable services were identified within the assessed scope. |
 | **Link and QR Code Checker** | Live demo. Checks links and QR codes for phishing signs, on the visitor's device. |
 | **Mobile Alert Triage Simulation** | Live demo. Six simulated mobile security alerts to review and respond to. |
 | **HeaderHound** | Interactive HTTP security header scanner with letter-grade scoring. |
 
-> Both were team-based academic engagements conducted under NDA, not paid consulting. Client identities are protected; methodology and lessons learned are shared at a level that preserves confidentiality.
+> Both assessments were team-based academic engagements conducted under NDA, not paid consulting. Client identities are protected; methodology and lessons learned are shared at a level that preserves confidentiality.
 
 ## Local Development
 
