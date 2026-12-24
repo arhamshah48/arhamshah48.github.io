@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 - The link and QR checker now reads payment codes: UPI codes, plain UPI IDs and EMV shop codes
+- Payee names are read from loosely formatted codes, and the result says when a code has no name
 
 ## [2.4.0] — 2026-12-24
 

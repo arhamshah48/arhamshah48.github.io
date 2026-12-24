@@ -50,6 +50,24 @@
   const LURES = ['refund', 'cashback', 'prize', 'lottery', 'reward', 'winner', 'kyc', 'customercare', 'helpdesk', 'helpline', 'support', 'verification', 'verify'];
   const CURRENCY = { 356: 'INR', 124: 'CAD', 840: 'USD', 978: 'EUR', 826: 'GBP', 702: 'SGD', 784: 'AED' };
 
+  // Some apps put a label here in place of the real name.
+  const GENERIC = /^(phonepe|paytm|google ?pay|gpay|bharatpe|amazon ?pay|bhim|upi|verified)?[\s_-]*(verified )?(merchant|user|customer|payee|na|n\/a|null|undefined)$/i;
+
+  // Payment apps are loose about formatting, so decode twice if needed and allow a plain & inside a name.
+  function decode(v) {
+    v = v.replace(/\+/g, ' ');
+    for (let i = 0; i < 2 && /%[0-9a-f]{2}/i.test(v); i++) { try { v = decodeURIComponent(v); } catch (e) { v = v.replace(/%20/g, ' ').replace(/%26/g, '&'); break; } }
+    return v.trim();
+  }
+  function fields(query) {
+    const values = {};
+    query.replace(/#Intent;.*$/i, '').replace(/&amp;/gi, '&').split(/&(?=[a-z_]{2,15}=)/i).forEach(part => {
+      const at = part.indexOf('='), key = part.slice(0, at).toLowerCase();
+      if (at > 0 && !(key in values)) values[key] = decode(part.slice(at + 1));
+    });
+    return values;
+  }
+
   // Shop QR codes follow the EMV standard: a two-digit tag, a two-digit length, then the value.
   function readTags(s) {
     const tags = {};
@@ -85,20 +103,22 @@
     if (amount !== '' && !priced) add('care', 'Unclear amount', 'The amount in the code is not a normal number. Check it in your payment app.');
     else if (priced) add('care', 'Amount already set', `The code asks for ${currency} ${amount}. Make sure this is what you agreed to pay.`);
     else add('ok', 'Amount', 'No amount is set, so you would enter it yourself.');
-    add('care', 'Name is not verified', 'The name in a code can be anything. Before you pay, compare it with the name your payment app shows.');
+    const label = GENERIC.test(name), named = name && !label;
+    if (named) add('care', 'Name is not verified', 'The name in a code can be anything. Before you pay, compare it with the name your payment app shows.');
+    else add('care', 'No name in this code', (label ? `The code only says "${name}", which is a general label. ` : 'The code contains no name for the payee. ') + 'To see the registered name, open the code in your payment app. It shows the name before you enter your PIN.');
     const high = checks.some(c => c.state === 'risk');
     checks.sort((a, b) => ['risk', 'care', 'ok'].indexOf(a.state) - ['risk', 'care', 'ok'].indexOf(b.state));
-    const details = [['Pays', id || 'Not given'], ['Name in the code', name || 'Not given'], ['Amount', priced ? `${currency} ${amount}` : amount || 'You choose']];
+    const details = [['Name', named ? name : 'Not included in this code'], ['UPI ID', id || 'Not given'], ['Amount', priced ? `${currency} ${amount}` : amount || 'You choose']];
     if (note) details.push(['Note', note]);
     return { kind: 'payment', verdict: high ? 'high' : 'care', checks, details,
-      title: high ? 'High risk payment code' : 'This is a payment code',
+      title: high ? 'High risk payment code' : named ? `Payment code for ${name.slice(0, 80)}` : 'Payment code with no name',
       summary: high ? 'Do not pay until you have confirmed it with the person or business another way.' : 'It sends money and does not receive it. Check the payee before you pay.' };
   }
   function readPayment(text) {
+    if (/^[a-z]+%3a(%2f|\/)/i.test(text)) { try { text = decodeURIComponent(text); } catch (e) { /* Read it as it is. */ } }
     if (UPI_ID.test(text)) return payment({ upi: true, id: text, name: '', amount: '', currency: 'INR', note: '' });
     if (UPI_APPS.test(text) || /^intent:.*[;?&]scheme=(upi|gpay|tez|phonepe|paytmmp)\b/i.test(text)) {
-      const q = text.indexOf('?'), values = {};
-      if (q > 0) new URLSearchParams(text.slice(q + 1).split('#')[0]).forEach((v, k) => { if (!(k.toLowerCase() in values)) values[k.toLowerCase()] = v.trim(); });
+      const q = text.indexOf('?'), values = q > 0 ? fields(text.slice(q + 1)) : {};
       if (!/^upi:/i.test(text) && !values.pa) return null; // Opens a payment app, but asks for no payment.
       const id = values.pa || '';
       return payment({ upi: true, id, name: values.pn || '', amount: values.am || values.mam || '', currency: values.cu || 'INR', note: values.tn || '', repeat: /^[a-z]+:\/*mandate/i.test(text), missing: !UPI_ID.test(id) });
@@ -109,7 +129,7 @@
       let id = '';
       for (let t = 26; t <= 51 && !id; t++) id = Object.values(readTags(tags[t] || '') || {}).find(v => UPI_ID.test(v)) || '';
       const sum = tags['63'], plain = /^[\x20-\x7e]*$/.test(text);
-      return payment({ upi: !!id, id: id || tags['59'], name: [tags['59'], tags['60']].filter(Boolean).join(', '), amount: tags['54'] || '', currency: CURRENCY[tags['53']] || 'Currency ' + (tags['53'] || 'not given'), note: '', broken: plain && !!sum && checksum(text.slice(0, -4)) !== sum.toUpperCase() });
+      return payment({ upi: !!id, id: id || 'No UPI ID in this code', name: [tags['59'], tags['60']].filter(Boolean).join(', '), amount: tags['54'] || '', currency: CURRENCY[tags['53']] || 'Currency ' + (tags['53'] || 'not given'), note: '', broken: plain && !!sum && checksum(text.slice(0, -4)) !== sum.toUpperCase() });
     }
     return null;
   }
