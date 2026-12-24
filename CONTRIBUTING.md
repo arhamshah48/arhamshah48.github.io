@@ -1,41 +1,19 @@
 # Contributing
 
-This is a personal portfolio repository, so contributions in the traditional sense aren't expected — but a few notes for anyone landing here:
+This is a personal portfolio, so I don't expect contributions. Bug reports are welcome as GitHub issues. Please report security problems by email, as described in [SECURITY.md](SECURITY.md).
 
-## If You've Found a Bug
+## Using this as a template
 
-Open an issue or email me directly. See [SECURITY.md](SECURITY.md) for security-specific reports.
+The code is under the [MIT License](LICENSE). Before you publish your own version, replace my name, photo, resume, contact details and written content, which are not covered by that license.
 
-## If You Want to Use This as a Template
+## Conventions
 
-Feel free. The code is MIT licensed (see [LICENSE](LICENSE)). Just please:
-- Replace all of my personal content (name, bio, case files, contact info) before publishing
-- Don't claim my writeups or case files as your own work — those are © Arham Shah
-- I'd love to see what you build — drop me a line if you fork it
+- **HTML:** Semantic elements first. No inline event handlers. Every page works with a keyboard and at a width of 360 pixels.
+- **CSS:** One rule per line, with custom properties for the colours of a page. Animations stop when the visitor asks for reduced motion.
+- **JavaScript:** Plain JavaScript without a framework. Demos are ES modules and build the page with `el()` from `demos/ui.js`, never with `innerHTML`.
+- **Python:** Standard library only, Python 3.10 or later, lines up to 120 characters.
+- **Names:** `kebab-case` for web files and `snake_case` for Python files.
+- **Comments:** They explain why something is done, not what the next line does.
+- **Commits:** A short summary in the imperative, such as "Add IPv6 support to the scan consolidator".
 
-## If You're a Recruiter or Hiring Manager
-
-You're probably not contributing — you're evaluating. Welcome 👋
-
-The code is intentionally readable and well-commented. The site is intentionally distinctive. Both reflect how I approach professional work: with clarity, attention to detail, and a bit of personality.
-
-If you'd like to discuss the technical decisions in the case files (or anything else on this site), reach out via [email](mailto:shah.arhamm@gmail.com) or [LinkedIn](https://linkedin.com/in/arham-m-shah).
-
-## Style Conventions
-
-For my own future reference and anyone forking:
-
-- **HTML:** Semantic tags first, then accessibility attributes, then styling hooks. No inline JS handlers.
-- **CSS:** Custom properties at `:root`. BEM-ish class names. Mobile breakpoint at 800px.
-- **Naming:** kebab-case for files, hyphen-separated CSS classes, descriptive over clever.
-- **Commits:** Imperative present tense ("Add X" not "Added X" or "Adding X").
-
-## Local Development
-
-```bash
-git clone https://github.com/arhamshah48/arhamshah48.github.io.git
-cd arhamshah48.github.io
-python3 -m http.server 8000
-```
-
-Visit `http://localhost:8000`.
+Run both test commands in the [README](README.md#tests) before pushing. The same tests run before each deployment.

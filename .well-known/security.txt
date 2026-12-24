@@ -1,13 +1,7 @@
-# RFC 9116 — Security Researcher Contact
-# This file lets security researchers know how to report vulnerabilities.
-# More info: https://securitytxt.org/
-
+# How to report a security problem with this website (RFC 9116)
 Contact: mailto:shah.arhamm@gmail.com
 Contact: https://linkedin.com/in/arham-m-shah
 Expires: 2027-12-31T23:59:59.000Z
 Preferred-Languages: en
 Canonical: https://arhamshah48.github.io/.well-known/security.txt
-Policy: https://arhamshah48.github.io/SECURITY.md
-
-# Researchers: please see SECURITY.md for full disclosure policy.
-# Acknowledgements: I'm happy to credit responsible disclosures in CHANGELOG.md.
+Policy: https://github.com/arhamshah48/arhamshah48.github.io/blob/main/SECURITY.md
