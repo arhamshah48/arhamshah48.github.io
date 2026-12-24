@@ -13,7 +13,7 @@ The site is static: plain HTML, CSS and JavaScript, with no framework and no bui
 | Access Control Lab | Tests Row Level Security policies on a PostgreSQL database with 13 access checks. | [`demos/access-worker.js`](demos/access-worker.js) |
 | Link and QR Code Checker | Looks for phishing signs in links, QR codes and UPI payment codes. It never opens the link. | [`demos/link-rules.js`](demos/link-rules.js) |
 | Mobile Alert Triage | Six simulated alerts to classify and respond to, with a shift report at the end. | [`demos/alert-triage.js`](demos/alert-triage.js) |
-| HeaderHound | Scores a website's HTTP security headers. See [Limits](#limits). | [`tools/header-rules.js`](tools/header-rules.js) |
+| HeaderHound | Scores the HTTP security headers of a website, pasted from a terminal or browser. | [`tools/header-rules.js`](tools/header-rules.js) |
 | Web application assessment | Case study of a pre-production Next.js and Supabase application, with 12 documented findings. | [`writeups/edtech-assessment.html`](writeups/edtech-assessment.html) |
 | External network assessment | Case study of 22 public IP addresses. No externally reachable service was found within the scope. | [`writeups/restaurant-chain-pentest.html`](writeups/restaurant-chain-pentest.html) |
 
@@ -40,8 +40,8 @@ writeups/    Case studies and their step-by-step replays
 
 ## Security
 
-- **Nothing is uploaded.** The five demos process logs, emails, links and images on the visitor's device.
-- **Content Security Policy.** Every page has one. The demo pages allow only this site's own scripts and can't send requests. A page's policy doesn't cover its workers, so the Python worker also switches off its network functions once it has loaded. GitHub Pages can't send custom headers, so each policy is a `<meta>` tag, which can't include `frame-ancestors`.
+- **Nothing is uploaded.** The demos and HeaderHound process logs, emails, links, images and headers on the visitor's device.
+- **Content Security Policy.** Every page has one. The demo pages and HeaderHound allow only this site's own scripts and can't send requests. A page's policy doesn't cover its workers, so the Python worker also switches off its network functions once it has loaded. GitHub Pages can't send custom headers, so each policy is a `<meta>` tag, which can't include `frame-ancestors`.
 - **No code from other websites.** Pyodide, PGlite and jsQR are stored in [`demos/vendor`](demos/vendor). Only the font comes from another host, Google Fonts.
 - **Input is treated as text.** Values from logs, emails and headers are added to the page as text, never as HTML.
 - **Visitor-written rules.** Threat Hunter runs a visitor's own Python rule with `exec`. This is acceptable only because it happens in that visitor's browser, in a worker with its network functions switched off. It must never be moved to a server.
@@ -51,7 +51,7 @@ Please report problems as described in [SECURITY.md](SECURITY.md).
 
 ## Limits
 
-- HeaderHound sends the address to corsproxy.io, because a browser can't read another site's headers directly. The service can change or hide headers, so the grade is a rough guide.
+- HeaderHound can't fetch a website's headers itself, because browsers don't let one site read another's. Its grade covers headers only.
 - The link checker uses fixed rules and a short list of brands. A clean result does not prove that a link is safe.
 - The sign-in logs, emails, alerts and people in the demos are fictional.
 

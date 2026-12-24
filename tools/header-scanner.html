@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src https://corsproxy.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="HeaderHound checks which security headers a website sends and explains each one.">
 <title>HeaderHound, a security header checker | Arham Shah</title>
 <link rel="icon" type="image/jpeg" href="../assets/arham-shah.jpg">
@@ -21,32 +21,32 @@
 </div></header>
 <div class="scanner container">
 <form class="scan-form" id="form">
-<label for="address">Website address</label>
-<div class="row"><input type="text" id="address" value="https://github.com" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required><button type="submit" class="main" id="scan">Check it</button></div>
-<div class="samples" id="samples"><span>Or try:</span>
-<button type="button" data-url="https://github.com">github.com</button>
-<button type="button" data-url="https://mozilla.org">mozilla.org</button>
-<button type="button" data-url="https://wikipedia.org">wikipedia.org</button>
-<button type="button" data-url="https://example.com">example.com</button></div>
+<label for="headers">Response headers</label>
+<textarea id="headers" rows="8" placeholder="HTTP/2 200&#10;content-type: text/html&#10;x-frame-options: DENY" autocomplete="off" autocapitalize="off" spellcheck="false" required></textarea>
+<div class="samples" id="samples"><button type="submit" class="main">Check them</button><span>Or try:</span>
+<button type="button" data-example="strong">a strong example</button>
+<button type="button" data-example="weak">a weak example</button></div>
 <div class="message" id="message" role="alert" hidden></div>
 </form>
-<p class="loading" id="loading" role="status" hidden>Checking the website</p>
-<section id="results" aria-label="Results" hidden>
+<section id="results" aria-label="Results" tabindex="-1" hidden>
 <div class="summary">
 <div class="grade"><b id="grade"></b><span id="score"></span></div>
-<div class="counts">Website<p id="checked"></p>
+<div class="counts"><p id="checked"></p>
 <dl><div><dt>Good</dt><dd class="pass" id="pass"></dd></div><div><dt>Could be better</dt><dd class="warn" id="warn"></dd></div><div><dt>Missing</dt><dd class="fail" id="fail"></dd></div></dl></div>
 </div>
 <ul class="checks" id="checks"></ul>
 </section>
 <section class="about">
+<h2>How to copy a website’s headers</h2>
+<p>In a terminal, run this command with the address you want to check, then paste the result above:</p>
+<pre><code>curl -sIL https://example.com</code></pre>
+<p>In a browser, open the developer tools, choose Network, reload the page, select the first request and copy its response headers.</p>
 <h2>How it works</h2>
-<p>A browser can’t read another website’s headers directly. The address you enter goes to corsproxy.io, a public helper service that loads the page. This page then scores the headers it passes on.</p>
-<p>Treat the grade as a rough guide. The helper service can change or hide headers, so the result may not match the real website. If it hides them all, no grade is given.</p>
+<p>Nine rules score the headers in your browser. Nothing you paste is sent anywhere. The grade covers headers only, so a good grade doesn’t mean a website has no other weaknesses.</p>
 </section>
 </div>
 </main>
-<footer><div class="container"><div>Made by Arham Shah</div><div>This site doesn’t save what you check</div></div></footer>
+<footer><div class="container"><div>Made by Arham Shah</div><div>Your headers stay on this device</div></div></footer>
 <script type="module" src="header-scanner.js"></script>
 </body>
 </html>

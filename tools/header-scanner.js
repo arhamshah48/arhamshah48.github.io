@@ -1,23 +1,41 @@
-// HeaderHound: asks a helper service for a website and shows a grade for its security headers.
+// HeaderHound: reads the response headers a visitor pastes and shows a grade. Nothing leaves the page.
 import { $, el } from '../demos/ui.js';
-import { grade, headersWereHidden } from './header-rules.js';
+import { grade, parseHeaders } from './header-rules.js';
 
-// A browser can't read another site's headers directly, so this public service fetches the page and passes them on.
-const HELPER = 'https://corsproxy.io/?';
 const STATES = { pass: 'Good', warn: 'Could be better', fail: 'Missing' };
+// Two made-up websites, so visitors can try the tool without a terminal.
+const EXAMPLES = {
+  strong: `HTTP/2 200
+content-type: text/html; charset=utf-8
+strict-transport-security: max-age=63072000; includeSubDomains; preload
+content-security-policy: default-src 'self'; object-src 'none'; frame-ancestors 'none'
+x-content-type-options: nosniff
+referrer-policy: strict-origin-when-cross-origin
+permissions-policy: camera=(), microphone=(), geolocation=()
+cross-origin-opener-policy: same-origin`,
+  weak: `HTTP/1.1 200 OK
+Content-Type: text/html
+Server: Apache/2.4.1
+Strict-Transport-Security: max-age=300
+Content-Security-Policy: script-src * 'unsafe-inline' 'unsafe-eval'
+X-XSS-Protection: 1; mode=block`
+};
 
 function say(title, text) {
+  $('results').hidden = true;
   $('message').replaceChildren(el('strong', {}, title), text);
   $('message').hidden = false;
 }
 
-function show(address, { score, letter, results }) {
-  const count = (state) => String(results.filter((result) => result.state === state).length);
+function show({ score, letter, results }, status, count) {
+  const number = (state) => String(results.filter((result) => result.state === state).length);
+  $('message').hidden = true;
   $('grade').textContent = letter;
   $('grade').className = letter;
   $('score').textContent = `${score} / 100`;
-  $('checked').textContent = address;
-  Object.keys(STATES).forEach((state) => { $(state).textContent = count(state); });
+  $('checked').textContent = `${count} header${count === 1 ? '' : 's'} read` + (status >= 300 && status < 400
+    ? '. This reply only sends visitors to another address, so check that address too.' : '');
+  Object.keys(STATES).forEach((state) => { $(state).textContent = number(state); });
   $('checks').replaceChildren(...results.map(({ name, why, value, state, tip }) =>
     el('li', { class: state },
       el('div', { class: 'top' }, el('h2', {}, name), el('span', { class: 'state' }, STATES[state])),
@@ -25,46 +43,24 @@ function show(address, { score, letter, results }) {
       el('p', { class: value ? 'value' : 'value none' }, value || 'Not found'),
       el('p', { class: 'tip' }, tip))));
   $('results').hidden = false;
+  $('results').focus({ preventScroll: true });
+  $('results').scrollIntoView({ block: 'start' });
 }
 
-async function scan(input) {
-  $('message').hidden = true;
-  $('results').hidden = true;
-  let address;
-  try {
-    address = new URL(/^https?:\/\//i.test(input) ? input : `https://${input}`).href;
-  } catch {
-    say('That address can’t be read', 'Try something like https://example.com.');
-    return;
-  }
-
-  $('loading').hidden = false;
-  $('scan').disabled = true;
-  try {
-    const response = await fetch(HELPER + encodeURIComponent(address));
-    if (!response.ok) throw new Error(`The answer was ${response.status}`); // These headers may be the helper's own.
-    const headers = Object.fromEntries(response.headers);
-    if (headersWereHidden(headers)) {
-      say('No grade this time', 'The helper service didn’t pass on this website’s security headers, so a grade would be a guess. ' +
-        'To see them yourself, run curl -I with the address, or open the Network tab in your browser’s developer tools.');
-    } else {
-      show(address, grade(headers));
-    }
-  } catch {
-    say('That website couldn’t be checked', 'The helper service may be down, or it may not be allowed to fetch this address.');
-  } finally {
-    $('loading').hidden = true;
-    $('scan').disabled = false;
-  }
+function check() {
+  const { status, headers } = parseHeaders($('headers').value);
+  const count = Object.keys(headers).length;
+  if (count) show(grade(headers), status, count);
+  else say('No headers found', 'Paste lines such as “x-frame-options: DENY”. The steps below show how to copy them from a website.');
 }
 
 $('form').addEventListener('submit', (event) => {
   event.preventDefault();
-  scan($('address').value.trim());
+  check();
 });
 $('samples').addEventListener('click', (event) => {
-  const { url } = event.target.dataset;
-  if (!url) return;
-  $('address').value = url;
-  scan(url);
+  const { example } = event.target.dataset;
+  if (!example) return;
+  $('headers').value = EXAMPLES[example];
+  check();
 });

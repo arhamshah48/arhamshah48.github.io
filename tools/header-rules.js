@@ -84,9 +84,30 @@ export const RULES = [
   }
 ];
 
-// Scripts can always read these headers. Any other header is only visible if the helper service allows it.
-const ALWAYS_VISIBLE = ['cache-control', 'content-language', 'content-length', 'content-type', 'expires', 'last-modified', 'pragma'];
-export const headersWereHidden = (headers) => Object.keys(headers).every((name) => ALWAYS_VISIBLE.includes(name));
+// Reads headers copied from a terminal or from a browser's developer tools. After a redirect, curl prints one block for
+// each reply, and only the last one counts. Returns the status code, if there is one, and the headers by lower-case name.
+export function parseHeaders(text) {
+  let status = null, headers = {}, waiting = null;
+  const add = (name, value) => { headers[name] = headers[name] ? `${headers[name]}, ${value}` : value; };
+  for (const line of text.split(/\r?\n/).map((part) => part.trim())) {
+    const reply = /^HTTP\/[\d.]+ (\d{3})/i.exec(line);
+    const header = /^([a-z0-9][a-z0-9-]*):(?!\/\/)\s*(.*)$/i.exec(line);
+    if (reply) {
+      status = Number(reply[1]);
+      headers = {};
+      waiting = null;
+    } else if (header && header[2]) {
+      add(header[1].toLowerCase(), header[2]);
+      waiting = null;
+    } else if (header) {
+      waiting = header[1].toLowerCase(); // Some browsers copy the value onto the next line.
+    } else if (line && waiting) {
+      add(waiting, line);
+      waiting = null;
+    }
+  }
+  return { status, headers };
+}
 
 function letter(score) {
   if (score >= 90) return 'A';

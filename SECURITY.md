@@ -21,7 +21,7 @@ I aim to reply within 72 hours and to give you an assessment within 7 days. Plea
 
 ## Out of scope
 
-- Services run by others: GitHub Pages, Google Fonts and corsproxy.io
+- Services run by others: GitHub Pages and Google Fonts
 - Code that a visitor writes in Threat Hunter or the Access Control Lab and that only affects their own browser
 - Missing HTTP response headers, because GitHub Pages doesn't allow custom ones
 - Flaws in the third-party code in `demos/vendor`, unless they can be exploited through this site. Please report the rest to those projects.

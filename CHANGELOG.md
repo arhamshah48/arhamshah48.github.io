@@ -2,6 +2,14 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 2.16.1 (2026-12-24)
+
+### Changed
+- HeaderHound grades headers that visitors paste, and no longer sends anything to another service
+
+### Fixed
+- HeaderHound could not check any website, because the free service it relied on stopped accepting requests without a paid key
+
 ## 2.16.0 (2026-12-24)
 
 An engineering review of the whole repository. The design is unchanged.
