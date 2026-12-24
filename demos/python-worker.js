@@ -21,7 +21,7 @@ def call(module, name, payload):
   call = python.globals.get('call');
   // Nothing needs the network from here on, so it is switched off.
   for (const name of ['fetch', 'XMLHttpRequest', 'WebSocket', 'EventSource', 'importScripts']) {
-    try { self[name] = undefined; } catch (e) { /* Some browsers keep these fixed. */ }
+    try { self[name] = undefined; } catch { /* Some browsers keep these fixed. */ }
   }
   postMessage({ ready: python.runPython('sys.version.split()[0]') });
 })();

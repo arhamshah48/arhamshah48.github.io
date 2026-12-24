@@ -1,0 +1,55 @@
+/* The layout of both case studies. replay.css adds the replay, the summary at the top and the findings table. */
+:root{--ink:#2b1d52;--text:#3b2f5c;--soft:#5a4d7d;--red:#c01733;--orange:#9c3f0c;--amber:#7d5200;--green:#17614b;--purple:#4a3789}
+.web-app{--bg:#e4f5f0;--top:#8fd6c4;--line:#a9d9cd;--deep:#cfece4}
+.network{--bg:#fff3d3;--top:#ffd667;--line:#e8c878;--deep:#ffe7ab}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{position:relative;min-height:100vh;overflow-x:hidden;background:var(--bg);color:var(--text);font:18px/1.7 'Rethink Sans',system-ui,sans-serif}
+a{color:var(--red)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.container{max-width:880px;margin:0 auto;padding:0 24px}
+.topbar{position:sticky;top:0;z-index:50;padding:16px 0;background:var(--top);border-bottom:1px solid var(--line)}
+.topbar-inner,.footer-inner{max-width:1100px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between}
+.topbar-inner{align-items:center}
+.topbar a{color:var(--ink);font-size:15px;font-weight:700;text-decoration:none}
+.topbar .name{font-size:16px}
+article header{padding:80px 0 60px;margin-bottom:60px;border-bottom:1px solid var(--line)}
+article h1{margin-bottom:24px;color:var(--ink);font-size:clamp(2rem,4.6vw,3.2rem);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.lead{font-size:20px}
+/* Client, duration, scope and result */
+.article-meta{display:flex;flex-wrap:wrap;gap:24px;margin:32px 0;padding:20px 0;border:dashed var(--line);border-width:1px 0}
+.meta-item{font-size:15px}
+.meta-item .lbl{margin-bottom:4px;color:var(--soft)}
+.meta-item .val{color:var(--ink)}
+.content{padding-bottom:100px}
+.content h2{margin:60px 0 20px;color:var(--ink);font-size:30px;letter-spacing:-.02em}
+.content h3{margin:36px 0 14px;color:var(--ink);font-size:19px}
+.content p{margin-bottom:18px}
+.content p strong{color:var(--ink)}
+.content ul,.content ol{margin:0 0 20px 20px}
+.content li{margin-bottom:8px}
+pre,code{font-family:ui-monospace,Menlo,Consolas,monospace}
+pre{margin:20px 0;padding:18px 22px;overflow-x:auto;background:var(--deep);border:1px solid var(--line);border-left:3px solid var(--purple);font-size:15px}
+p code,li code{padding:1px 6px;background:var(--deep);border:1px solid var(--line);color:var(--purple);font-size:15px}
+/* Large numbers in a row: findings by severity, or the result of the scan */
+.numbers{display:grid;grid-template-columns:repeat(var(--columns),1fr);background:#fff;border:1px solid var(--line);text-align:center}
+.numbers>div{border-right:1px solid var(--line)}
+.numbers>div:last-child{border-right:0}
+.numbers .num{line-height:1}
+.numbers .lbl{margin-top:6px;color:var(--soft);font-size:15px}
+.severity{--columns:4;margin:24px 0}
+.severity>div{padding:20px}
+.severity .num{font-size:44px}
+.severity .crit .num{color:var(--red)}.severity .high .num{color:var(--orange)}.severity .med .num{color:var(--amber)}.severity .low .num{color:var(--green)}
+.outcome{--columns:3;margin:30px 0}
+.outcome>div{padding:24px 20px}
+.outcome .num{color:var(--purple);font-size:50px}
+.outcome>div:nth-child(2) .num{color:var(--red)}.outcome>div:nth-child(3) .num{color:var(--green)}
+footer{padding:30px 0;border-top:1px solid var(--line);color:var(--soft);font-size:15px}
+@media (max-width:700px){
+.content h2{font-size:24px}
+.severity{--columns:2}
+.severity>div:nth-child(2){border-right:0}.severity>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+.outcome{--columns:1}
+.outcome>div{border-right:0;border-bottom:1px solid var(--line)}.outcome>div:last-child{border-bottom:0}
+}

@@ -185,7 +185,7 @@
     curtain.focus();
     const enter = (loud) => {
       if (page.classList.contains('parting')) return;
-      try { sessionStorage.setItem('seen', 'yes'); } catch (e) { /* Private windows may refuse. */ }
+      try { sessionStorage.setItem('seen', 'yes'); } catch { /* Private windows may refuse. */ }
       if (loud) setMusic(true);
       page.classList.add('parting');
       behind.forEach((el) => { el.inert = false; });

@@ -6,6 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Threat Hunter, a Python detection engine | Arham Shah</title>
 <meta name="description" content="Hunt for attacks in a day of sign-in logs. A Python detection engine that runs in your browser, with rules you can tune or write yourself.">
+<link rel="icon" type="image/jpeg" href="../assets/arham-shah.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -24,10 +25,10 @@
 <div class="scoreline"><h2 id="score" aria-live="polite">Reading the logs…</h2><p id="counts" class="small"></p></div>
 <ul class="hidden-attacks" id="attacks" aria-label="Hidden attacks"></ul>
 <form class="knobs" id="knobs">
-<label>Failed sign-ins for one account<output id="o1">8</output><input type="range" name="fail_limit" min="3" max="20" value="8"></label>
-<label>Accounts tried from one address<output id="o2">12</output><input type="range" name="spray_accounts" min="3" max="18" value="12"></label>
-<label>Minutes to look back<output id="o3">10</output><input type="range" name="window_minutes" min="2" max="40" value="10"></label>
-<label>Rejected MFA prompts<output id="o4">4</output><input type="range" name="mfa_prompts" min="2" max="12" value="4"></label>
+<label for="fail_limit">Failed sign-ins for one account<output for="fail_limit">8</output><input type="range" id="fail_limit" name="fail_limit" min="3" max="20" value="8"></label>
+<label for="spray_accounts">Accounts tried from one address<output for="spray_accounts">12</output><input type="range" id="spray_accounts" name="spray_accounts" min="3" max="18" value="12"></label>
+<label for="window_minutes">Minutes to look back<output for="window_minutes">10</output><input type="range" id="window_minutes" name="window_minutes" min="2" max="40" value="10"></label>
+<label for="mfa_prompts">Rejected MFA prompts<output for="mfa_prompts">4</output><input type="range" id="mfa_prompts" name="mfa_prompts" min="2" max="12" value="4"></label>
 <label class="tick"><input type="checkbox" name="vpn"> Trust the company VPN address, 192.0.2.77</label>
 </form>
 <div class="row"><button type="button" class="main" id="fresh">Give me a new day</button><button type="button" id="reset">Reset the rules</button><button type="button" id="hint">Give me a hint</button></div>

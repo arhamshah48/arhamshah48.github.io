@@ -1,252 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A pre-production academic security assessment of a Next.js and Supabase web application, with 12 documented findings.">
 <title>Web Application Security Assessment | Arham Shah</title>
-
+<link rel="icon" type="image/jpeg" href="../assets/arham-shah.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 
-<style>
-  :root {
-    --bg: #e4f5f0; --bg-deep: #cfece4; --panel: #ffffff; --panel-2: #ffffff;
-    --border: #a9d9cd; --border-bright: #a9d9cd;
-    --text: #3b2f5c; --text-dim: #5a4d7d; --text-bright: #2b1d52;
-    --magenta: #c01733; --cyan: #4a3789; --amber: #7d5200;
-    --lime: #17614b; --red: #c01733; --orange: #9c3f0c;
-    --mono: 'Rethink Sans', system-ui, sans-serif; --code: ui-monospace, Menlo, Consolas, monospace; --display: 'Rethink Sans', system-ui, sans-serif;
-    --condensed: 'Rethink Sans', system-ui, sans-serif;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--bg); color: var(--text);
-    font-family: var(--mono); font-size: 18px; line-height: 1.7;
-    min-height: 100vh; position: relative; overflow-x: hidden;
-  }
-  .container { max-width: 880px; margin: 0 auto; padding: 0 24px; }
-  .topbar {
-    border-bottom: 1px solid var(--border);
-    background: #8fd6c4; backdrop-filter: blur(12px);
-    padding: 16px 0; position: sticky; top: 0; z-index: 50;
-  }
-  .topbar-inner {
-    display: flex; justify-content: space-between; align-items: center;
-    flex-wrap: wrap; gap: 12px; max-width: 1100px; margin: 0 auto; padding: 0 24px;
-  }
-  .back-link {
-    color: var(--text-dim); text-decoration: none; font-size: 15px; transition: color 0.2s;
-  }
-  .back-link:hover { color: var(--magenta); }
-  .topbar-brand {
-    font-family: var(--display); font-weight: 700; font-size: 16px;
-    color: var(--text-bright);
-  }
-  article header {
-    padding: 80px 0 60px; border-bottom: 1px solid var(--border);
-    margin-bottom: 60px;
-  }
-  .article-tag {
-    display: inline-flex; gap: 12px; align-items: center;
-    font-size: 15px; color: var(--cyan); margin-bottom: 24px;
-  }
-  .article-tag::before { content: ''; width: 30px; height: 1px; background: var(--cyan); }
-  article h1 {
-    font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.2rem); text-wrap: balance;
-    color: var(--text-bright); line-height: 1; margin-bottom: 24px;
-    letter-spacing: -0.03em; font-weight: 700;
-  }
-  article h1 em { font-style: italic; color: var(--magenta); font-weight: 500; }
-
-  /* NDA badge */
-  .nda-banner {
-    display: inline-flex; align-items: center; gap: 10px;
-    background: var(--panel); border: 1px solid var(--amber);
-    padding: 8px 14px; margin-bottom: 24px;
-    font-size: 15px; color: var(--amber); font-weight: 600;
-  }
-  .nda-banner::before {
-    content: none; font-size: 14px;
-  }
-
-  .article-meta {
-    display: flex; gap: 24px; flex-wrap: wrap;
-    padding: 20px 0; border-top: 1px dashed var(--border-bright);
-    border-bottom: 1px dashed var(--border-bright); margin: 32px 0;
-  }
-  .meta-item .lbl {
-    font-size: 15px; color: var(--text-dim); margin-bottom: 4px;
-  }
-  .meta-item .val { color: var(--text-bright); font-size: 15px; }
-  .difficulty-easy { color: var(--lime) !important; }
-  .difficulty-med { color: var(--amber) !important; }
-  .difficulty-hard { color: var(--red) !important; }
-  .summary-box {
-    background: var(--panel); border-left: 3px solid var(--magenta);
-    padding: 20px 24px; margin-top: 24px;
-  }
-  .summary-box .summary-label {
-    font-size: 15px; color: var(--magenta); margin-bottom: 8px;
-  }
-  .content { padding-bottom: 100px; }
-  .content h2 {
-    font-family: var(--display); font-size: 30px; color: var(--text-bright);
-    font-weight: 700; margin: 60px 0 20px; letter-spacing: -0.02em;
-    display: flex; align-items: baseline; gap: 16px;
-  }
-  .content h3 {
-    font-family: var(--display); font-size: 19px; color: var(--text-bright);
-    font-weight: 700; margin: 36px 0 14px;
-  }
-  .content p { margin-bottom: 18px; color: var(--text); font-size: 18px; }
-  .content p strong { color: var(--text-bright); }
-  .content p em { color: var(--cyan); font-style: normal; background: transparent; padding: 1px 6px; }
-  .content ul, .content ol { margin: 0 0 20px 20px; color: var(--text); font-size: 18px; }
-  .content li { margin-bottom: 8px; }
-
-  pre {
-    background: var(--bg-deep); border: 1px solid var(--border);
-    border-left: 3px solid var(--cyan);
-    padding: 18px 22px; margin: 20px 0;
-    overflow-x: auto; font-size: 15px; line-height: 1.7;
-    color: var(--text); position: relative;
-  }
-  pre::before {
-    content: attr(data-lang); position: absolute; top: 8px; right: 14px;
-    font-size: 15px; color: var(--text-dim);
-  }
-  code, pre { font-family: var(--code); }
-  p code, li code {
-    background: var(--bg-deep); border: 1px solid var(--border);
-    padding: 1px 6px; font-size: 15px; color: var(--cyan);
-  }
-  pre code .c { color: var(--text-dim); font-style: italic; }
-  pre code .k { color: var(--magenta); }
-  pre code .s { color: var(--lime); }
-  pre code .n { color: var(--amber); }
-
-  .callout {
-    background: var(--panel); border: 1px solid var(--border);
-    padding: 18px 22px; margin: 24px 0;
-    border-left: 3px solid var(--amber);
-  }
-  .callout.tip { border-left-color: var(--lime); }
-  .callout.warn { border-left-color: var(--red); }
-  .callout.nda { border-left-color: var(--cyan); }
-  .callout-label {
-    font-size: 15px; color: var(--amber); font-weight: 700; margin-bottom: 8px;
-  }
-  .callout.tip .callout-label { color: var(--lime); }
-  .callout.warn .callout-label { color: var(--red); }
-  .callout.nda .callout-label { color: var(--cyan); }
-  .callout p:last-child { margin-bottom: 0; }
-
-  .vuln-table {
-    margin: 24px 0; border: 1px solid var(--border);
-    background: var(--panel); overflow-x: auto;
-  }
-  .vuln-table table { width: 100%; border-collapse: collapse; min-width: 600px; }
-  .vuln-table th, .vuln-table td {
-    padding: 12px 14px; text-align: left;
-    border-bottom: 1px solid var(--border); font-size: 15px;
-  }
-  .vuln-table th {
-    background: var(--bg-deep); color: var(--text-dim);
-    font-size: 15px;
-    font-weight: 600;
-  }
-  .vuln-table td { color: var(--text); }
-  .vuln-table td:first-child { color: var(--text-bright); font-weight: 500; }
-  .vuln-table tr:last-child td { border-bottom: none; }
-  .sev {
-    display: inline-block; padding: 2px 8px; font-size: 15px; font-weight: 700;
-  }
-  .sev-crit { color: var(--red); border: 1px solid var(--red); }
-  .sev-high { color: var(--orange); border: 1px solid var(--orange); }
-  .sev-med { color: var(--amber); border: 1px solid var(--amber); }
-  .sev-low { color: var(--lime); border: 1px solid var(--lime); }
-
-  .sev-tally {
-    display: grid; grid-template-columns: repeat(4, 1fr);
-    gap: 0; border: 1px solid var(--border); margin: 24px 0;
-  }
-  .sev-tally > div {
-    padding: 20px; text-align: center;
-    border-right: 1px solid var(--border); background: var(--panel);
-  }
-  .sev-tally > div:last-child { border-right: none; }
-  .sev-tally .num { font-family: var(--condensed); font-size: 44px; line-height: 1; }
-  .sev-tally .lbl {
-    font-size: 15px; color: var(--text-dim); margin-top: 6px;
-  }
-  .sev-tally .crit .num { color: var(--red); }
-  .sev-tally .high .num { color: var(--orange); }
-  .sev-tally .med .num { color: var(--amber); }
-  .sev-tally .low .num { color: var(--lime); }
-
-  .takeaways {
-    margin-top: 50px; padding: 30px;
-    background: var(--panel); border: 1px solid var(--border-bright);
-    position: relative;
-  }
-  .takeaways::before {
-    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-    background: linear-gradient(90deg, var(--magenta), var(--cyan));
-  }
-  .takeaways h3 {
-    font-family: var(--display); color: var(--text-bright);
-    font-size: 22px; font-weight: 700; margin-bottom: 20px;
-  }
-  .takeaways ul { list-style: none; margin: 0; }
-  .takeaways li {
-    padding: 10px 0; padding-left: 24px; position: relative;
-    border-bottom: 1px dotted var(--border); font-size: 14px;
-  }
-  .takeaways li:last-child { border-bottom: none; }
-  .takeaways li::before {
-    content: '→'; position: absolute; left: 0; top: 10px; color: var(--magenta);
-  }
-
-  .team-block {
-    margin: 30px 0; padding: 20px 24px;
-    background: var(--bg-deep); border: 1px dashed var(--border-bright);
-    font-size: 15px;
-  }
-  .team-block .lbl {
-    font-size: 15px; color: var(--cyan); margin-bottom: 6px;
-  }
-
-  footer {
-    border-top: 1px solid var(--border); padding: 30px 0;
-    color: var(--text-dim); font-size: 15px;
-  }
-  .footer-inner {
-    max-width: 1100px; margin: 0 auto; padding: 0 24px;
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
-  }
-
-  @media (max-width: 700px) {
-    .content h2 { font-size: 24px; flex-wrap: wrap; }
-    .sev-tally { grid-template-columns: repeat(2, 1fr); }
-    .sev-tally > div:nth-child(2) { border-right: none; }
-    .sev-tally > div:nth-child(1), .sev-tally > div:nth-child(2) {
-      border-bottom: 1px solid var(--border);
-    }
-  }
-  .topbar .back-link, .topbar-brand { color: var(--text-bright); font-weight: 700; }
-  a { color: var(--magenta); }
-  a:focus-visible, button:focus-visible, input:focus-visible { outline: 3px solid var(--magenta); outline-offset: 3px; }
-</style>
+<link rel="stylesheet" href="case-study.css">
 <link rel="stylesheet" href="replay.css">
 </head>
-<body>
+<body class="web-app">
 <nav class="topbar">
   <div class="topbar-inner">
-    <a href="../index.html#projects" class="back-link">Back to projects</a>
-    <a href="../index.html#facts" class="back-link topbar-brand">Arham Shah</a>
+    <a href="../index.html#projects">Back to projects</a>
+    <a href="../index.html#facts" class="name">Arham Shah</a>
   </div>
 </nav>
 <main>
@@ -254,14 +26,14 @@
 <div class="container">
 <header>
 <h1>Web Application Security Assessment | Next.js &amp; Supabase</h1>
-<p style="font-size: 20px; margin: 0">The best time to find a security problem is before launch day. The team reviewed an app built with Next.js and Supabase while it was still in development, documented 12 findings, one of them critical, and handed the developers a ranked list of fixes.</p>
+<p class="lead">The best time to find a security problem is before launch day. The team reviewed an app built with Next.js and Supabase while it was still in development, documented 12 findings, one of them critical, and handed the developers a ranked list of fixes.</p>
 <div class="article-meta">
 <div class="meta-item"><div class="lbl">Client</div><div class="val">Children’s media startup</div></div>
 <div class="meta-item"><div class="lbl">Duration</div><div class="val">4 weeks, November to December 2025</div></div>
 <div class="meta-item"><div class="lbl">Technology</div><div class="val">Next.js, Supabase, PostgreSQL</div></div>
 <div class="meta-item"><div class="lbl">Result</div><div class="val">12 findings, 1 critical</div></div>
 </div>
-<p style="margin: 0">This was an authorized academic engagement, completed in a team of four at York University. It was not a commercial penetration test. The client’s name is withheld under a non-disclosure agreement.</p>
+<p>This was an authorized academic engagement, completed in a team of four at York University. It was not a commercial penetration test. The client’s name is withheld under a non-disclosure agreement.</p>
 </header>
 <section class="glance" aria-labelledby="glance"><h2 id="glance">At a Glance</h2>
 <dl>
@@ -303,7 +75,7 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Wri
 </ul>
 <p>The test plan also named Burp Suite, Hydra and Postman for checking sign-in and access rules. They were not run against the app, because it was not live yet.</p>
 <h2 id="findings">Key Security Findings</h2>
-<div class="sev-tally">
+<div class="numbers severity">
 <div class="crit"><div class="num">1</div><div class="lbl">Critical</div></div>
 <div class="high"><div class="num">5</div><div class="lbl">High</div></div>
 <div class="med"><div class="num">5</div><div class="lbl">Medium</div></div>
@@ -335,7 +107,7 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Wri
 <p>A PostgreSQL trigger function had no fixed <code>search_path</code>, which is known as a mutable search path. An attacker able to create objects in another schema could potentially influence which objects the function used.</p>
 <h3>Recommended Configuration Change</h3>
 <p>Set the path explicitly in the function definition:</p>
-<pre><code>SET search_path = public, pg_catalog;</code></pre>
+<pre tabindex="0"><code>SET search_path = public, pg_catalog;</code></pre>
 <h2 id="remediation">Beyond the Individual Fixes</h2>
 <p>The report also gave the developers rules to build by:</p>
 <ul>

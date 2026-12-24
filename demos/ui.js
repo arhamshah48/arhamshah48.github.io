@@ -22,13 +22,14 @@ export function table(headings, rows, label) {
 export const copy = async (button, text) => {
   const label = button.textContent;
   try { await navigator.clipboard.writeText(text); button.textContent = 'Copied'; }
-  catch (e) { button.textContent = 'Copying is blocked here'; }
+  catch { button.textContent = 'Copying is blocked here'; }
   setTimeout(() => { button.textContent = label; }, 1800);
 };
 
 // Starts a worker, shows its progress and restarts it when a request runs for too long.
 export function engine(url, status, { name, size }) {
-  let worker, waiting = new Map(), next = 0, began, resolveReady;
+  const waiting = new Map();
+  let worker, next = 0, began, resolveReady;
   let ready = new Promise((r) => { resolveReady = r; });
   const say = (text, state) => { status.textContent = text; status.dataset.state = state; };
 

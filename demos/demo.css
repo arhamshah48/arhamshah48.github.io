@@ -31,12 +31,12 @@ pre{background:var(--deep);border-radius:6px;padding:14px 16px;margin:0 0 14px;w
 [hidden]{display:none!important}
 /* Link checker */
 .verdict{border-radius:8px;padding:18px 20px;color:#fff;margin-bottom:20px}
-.verdict h2{color:#fff;margin:0 0 4px}.verdict p{margin:0}
+.verdict h2{color:#fff;margin:0 0 4px;overflow-wrap:anywhere}.verdict p{margin:0}
 .verdict.high{background:var(--red)}.verdict.care{background:var(--amber)}.verdict.low{background:var(--green)}.verdict.info{background:var(--purple)}
 .address{overflow-wrap:anywhere}.address b{background:#ffe27a;color:var(--ink);padding:1px 3px;border-radius:3px}
 /* Payment details */
 .details{margin:0}.details div{display:grid;grid-template-columns:160px 1fr;gap:4px 16px;padding:6px 0}
-.details div:first-child dd{font-weight:700}.verdict h2{overflow-wrap:anywhere}
+.details div:first-child dd{font-weight:700}
 .details dt{font-weight:700}.details dd{margin:0;overflow-wrap:anywhere}
 @media(max-width:480px){.details div{grid-template-columns:1fr;gap:0}}
 .checks{list-style:none;margin:20px 0;padding:0}
