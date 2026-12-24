@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 - Live demos: Link and QR Code Checker, and Mobile Alert Triage Simulation
+- Animated illustrations on the project cards
+- The name at the top of each project page links to the About me section
 - Diploma, Spring Boot, Oracle SQL, Git and CIS Controls on the resume
 
 ## [2.1.0] — 2026-12-24

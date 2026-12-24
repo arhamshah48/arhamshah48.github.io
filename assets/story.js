@@ -189,10 +189,13 @@
   still.addEventListener('change', queue);
   draw();
 
+  // Links within the page glide. Arriving from another page goes straight to the right section.
+  addEventListener('load', () => setTimeout(() => document.documentElement.classList.add('glide'), 400));
+
   // Scenes only move while they are on the screen.
   const watcher = new IntersectionObserver((entries) => entries.forEach((entry) =>
     entry.target.classList.toggle('away', !entry.isIntersecting)));
-  document.querySelectorAll('.scene').forEach((section) => watcher.observe(section));
+  document.querySelectorAll('.scene, .clip').forEach((section) => watcher.observe(section));
 
   // The opening screen. The curtain parts, and the music starts if the visitor asked for it.
   const page = document.documentElement, curtain = document.getElementById('curtain');
