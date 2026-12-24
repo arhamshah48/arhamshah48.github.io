@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 2.16.2 (2026-12-24)
+
+### Removed
+- The sample walkthrough of an invented machine, and a picture that no page used
+
 ## 2.16.1 (2026-12-24)
 
 ### Changed
