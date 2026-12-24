@@ -3,8 +3,8 @@
 It uses only the Python standard library. On the website it runs in the browser.
 From a terminal:
 
-    python threat_hunter.py signins.jsonl
-    python threat_hunter.py /var/log/auth.log
+    python3 threat_hunter.py signins.jsonl
+    python3 threat_hunter.py /var/log/auth.log
 """
 from __future__ import annotations
 
@@ -14,9 +14,9 @@ import random
 import re
 import sys
 from collections import Counter, defaultdict
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
-from statistics import median
 
 UTC = timezone.utc
 SEVERITY = {"low": 1, "medium": 2, "high": 3, "critical": 4}
@@ -56,16 +56,20 @@ class Alert:
     events: list = field(default_factory=list)
 
     @property
-    def start(self): return self.events[0].time
+    def start(self) -> datetime:
+        return self.events[0].time
 
     @property
-    def end(self): return self.events[-1].time
+    def end(self) -> datetime:
+        return self.events[-1].time
 
     @property
-    def users(self): return {e.user for e in self.events}
+    def users(self) -> set[str]:
+        return {e.user for e in self.events}
 
     @property
-    def ips(self): return {e.ip for e in self.events if e.ip}
+    def ips(self) -> set[str]:
+        return {e.ip for e in self.events if e.ip}
 
 
 # ---------------------------------------------------------------- reading logs
@@ -75,8 +79,12 @@ SSH = re.compile(
     r"(?P<verb>Failed|Accepted) \w+ for (?:invalid user )?(?P<user>\S+) from (?P<ip>\S+)")
 
 
-def parse(text: str, year: int = 2026) -> tuple[list[Event], int]:
-    """Read JSON lines or Linux SSH logs. Returns the events and the number of skipped lines."""
+def parse(text: str, year: int | None = None) -> tuple[list[Event], int]:
+    """Read JSON lines or Linux SSH logs. Returns the events and the number of skipped lines.
+
+    SSH logs leave out the year, so the current one is assumed unless `year` is given.
+    """
+    year = year or datetime.now(UTC).year
     events, skipped = [], 0
     for line in text.splitlines():
         line = line.strip()
@@ -108,7 +116,7 @@ def _parse_line(line: str, year: int) -> Event:
 
 # ------------------------------------------------------------- detection rules
 
-RULES = []
+RULES: list[Callable] = []
 
 
 def rule(func):
@@ -296,22 +304,6 @@ def correlate(alerts, ignore=frozenset()):
     return sorted(incidents, key=lambda i: (-i["score"], i["alerts"][0].start))
 
 
-def unusual_hours(events):
-    """Find hours with far more failures than normal, using the median so attacks don't hide themselves."""
-    if not events:
-        return []
-    first = events[0].time.replace(minute=0, second=0, microsecond=0)
-    hours = int((events[-1].time - first).total_seconds() // 3600) + 1
-    if hours > 24 * 60:
-        return []
-    counts = Counter(int((e.time - first).total_seconds() // 3600) for e in sign_ins(events, "failure"))
-    series = [counts[h] for h in range(hours)]
-    middle = median(series)
-    spread = median(abs(n - middle) for n in series) or 1
-    return [(first + timedelta(hours=h)).isoformat() for h, n in enumerate(series)
-            if 0.6745 * (n - middle) / spread > 6]
-
-
 # ------------------------------------------------------ practice logs with answers
 
 PEOPLE = [f"{a}.{b}" for a, b in zip(
@@ -369,7 +361,8 @@ def make_shift(seed: int = 7):
         add(when + timedelta(seconds=31 * i), user, "sign_in", "failure", ip, "Lisbon")
     done = when + timedelta(seconds=31 * count)
     add(done, user, "sign_in", "success", ip, "Lisbon")
-    add(done + timedelta(minutes=6), user, "mail_rule", "success", ip, "Lisbon", "forwards invoices outside the company")
+    add(done + timedelta(minutes=6), user, "mail_rule", "success", ip, "Lisbon",
+        "forwards invoices outside the company")
     hide("Password guessing", [user], ip, when, done + timedelta(minutes=6))
 
     # Attack 2: one careful guess against many accounts.
@@ -414,7 +407,11 @@ def score(alerts, answers):
 # ------------------------------------------------------------------ public API
 
 def load_custom_rule(source: str):
-    """Turn a visitor's code into a rule. It must define my_rule(events) and yield (events, message)."""
+    """Turn a visitor's code into a rule. It must define my_rule(events) and yield (events, message).
+
+    This runs whatever it is given. On the website that is safe, because visitors run their own code in their
+    own browser, in a worker without network access. Never call it on a server or with somebody else's code.
+    """
     space = {"Event": Event, "timedelta": timedelta, "bursts": bursts, "group": group,
              "sign_ins": sign_ins, "distance_km": distance_km}
     exec(compile(source, "my_rule.py", "exec"), space)
@@ -447,13 +444,13 @@ def hunt(text, settings=None, answers=None, custom=None):
                 "start": a.start.isoformat(), "end": a.end.isoformat(), "count": len(a.events),
                 "events": [show_event(e) for e in (a.events if len(a.events) <= 8 else a.events[:4] + a.events[-4:])]}
 
-    incidents = [{**i, "alerts": [show_alert(a) for a in i["alerts"]]} for i in correlate(alerts, shared_places(events))]
+    incidents = [{**incident, "alerts": [show_alert(a) for a in incident["alerts"]]}
+                 for incident in correlate(alerts, shared_places(events))]
     chart = Counter((e.time.replace(minute=e.time.minute // 30 * 30, second=0, microsecond=0).isoformat(),
                      "bad" if e.result in ("failure", "denied") else "good") for e in events)
     return {"events": len(events), "skipped": skipped, "accounts": len({e.user for e in events}),
             "addresses": len({e.ip for e in events if e.ip}), "alerts": len(alerts), "incidents": incidents,
             "chart": [{"time": t, "kind": k, "count": n} for (t, k), n in sorted(chart.items())],
-            "unusual_hours": unusual_hours(events),
             "score": score(alerts, answers) if answers else None}
 
 

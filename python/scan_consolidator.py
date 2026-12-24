@@ -1,10 +1,12 @@
 """Scan Consolidator: turns many Nmap XML reports into one answer.
 
-It compares scans of the same addresses from two networks, checks who owns each address and
-separates real exposure from false positives. From a terminal:
+consolidate() compares scans of the same addresses from two networks, checks who owns each address
+and separates real exposure from false positives. practice_run() shows it on made-up data.
+
+From a terminal it lists what each report found, or runs the practice data if no file is given:
 
     nmap -Pn -oX site-01.xml 192.0.2.1
-    python scan_consolidator.py site-*.xml
+    python3 scan_consolidator.py site-*.xml
 """
 from __future__ import annotations
 
@@ -13,13 +15,14 @@ import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass, field
+from ipaddress import ip_address
 
 
 @dataclass
 class Host:
     address: str
     up: bool = True
-    open_ports: dict = field(default_factory=dict)   # port number -> service name
+    open_ports: dict[int, str] = field(default_factory=dict)   # port number -> service name
     filtered: int = 0
     closed: int = 0
 
@@ -33,19 +36,30 @@ def read_scan(xml: str) -> list[Host]:
         address = next((a.get("addr") for a in node.iter("address") if a.get("addrtype") in ("ipv4", "ipv6")), None)
         if not address:
             continue
-        status = node.find("status")
-        host = Host(address, up=status is None or status.get("state") == "up")
+        # Nmap lists the interesting ports one by one and only counts the rest.
+        counts: Counter = Counter()
         for extra in node.iter("extraports"):
-            if extra.get("state") in ("filtered", "closed"):
-                setattr(host, extra.get("state"), getattr(host, extra.get("state")) + int(extra.get("count", 0)))
+            counts[extra.get("state")] += int(extra.get("count", "0"))
+        open_ports = {}
         for port in node.iter("port"):
-            state, service = port.find("state").get("state"), port.find("service")
+            found, service = port.find("state"), port.find("service")
+            state = found.get("state") if found is not None else None
             if state == "open":
-                host.open_ports[int(port.get("portid"))] = service.get("name", "unknown") if service is not None else "unknown"
-            elif state in ("filtered", "closed"):
-                setattr(host, state, getattr(host, state) + 1)
+                name = service.get("name", "unknown") if service is not None else "unknown"
+                open_ports[int(port.get("portid", "0"))] = name
+            else:
+                counts[state] += 1
+        status = node.find("status")
+        host = Host(address, up=status is None or status.get("state") == "up", open_ports=open_ports,
+                    filtered=counts["filtered"], closed=counts["closed"])
         hosts.append(host)
     return hosts
+
+
+def address_order(host: Host):
+    """Sort addresses as numbers, IPv4 before IPv6. As text, 192.0.2.10 would come before 192.0.2.9."""
+    address = ip_address(host.address)
+    return address.version, address
 
 
 def consolidate(first: list[Host], second: list[Host], owners: dict, client: str, probes: dict) -> dict:
@@ -56,7 +70,7 @@ def consolidate(first: list[Host], second: list[Host], owners: dict, client: str
     """
     again = {h.address: h for h in second}
     rows = []
-    for host in sorted(first, key=lambda h: [int(p) for p in h.address.split(".")]):
+    for host in sorted(first, key=address_order):
         other = again.get(host.address)
         ports = sorted(host.open_ports)
         answered = [p for p in ports if probes.get((host.address, p))]
@@ -78,6 +92,7 @@ def consolidate(first: list[Host], second: list[Host], owners: dict, client: str
 
 
 def report(result: dict) -> str:
+    """Summarize a consolidated scan in five lines."""
     totals = result["totals"]
     lines = [f"Addresses on the working list: {len(result['rows'])}",
              f"Confirmed as the client's:      {result['in_scope']}",
