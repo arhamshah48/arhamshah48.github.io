@@ -53,10 +53,10 @@ select give_star(1);</pre>
 </section>
 
 <div class="about">
+<section><h2>What this demonstrates</h2><p>Row Level Security lets the database itself decide which rows each person can read or change. One missing or careless policy can block everyone or expose everything, so each rule has to be tested as each kind of user.</p><ul><li>PostgreSQL Row Level Security</li><li>Writing and testing access policies</li><li>Finding and fixing search_path problems</li><li>Explaining technical risk clearly</li></ul></section>
 <section><h2>Why I built this</h2><p>My team’s <a href="../writeups/edtech-assessment.html">web application assessment</a> reported missing access policies and an unfixed <code>search_path</code>. This lab lets you see both ideas in action, with an invented app and invented data.</p></section>
 <section><h2>How it works</h2><p>PostgreSQL itself is compiled to WebAssembly and runs on your device. Each check switches to the visitor’s or student’s database role, runs the query and rolls it back. Sign-in is simulated with the same kind of <code>auth.uid()</code> function that Supabase provides.</p></section>
 <section><h2>Limits</h2><p>Thirteen checks cover one table. A real review also covers storage, server code, keys and every other table.</p></section>
-<section><h2>Skills demonstrated</h2><ul><li>PostgreSQL Row Level Security</li><li>Writing and testing access policies</li><li>Finding and fixing search_path problems</li><li>Explaining technical risk clearly</li></ul></section>
 </div>
 <p class="small">This is an independent practice project, separate from the assessment itself and from my work in corporate security.</p>
 </main>

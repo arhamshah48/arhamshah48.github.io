@@ -34,10 +34,10 @@
 <section class="panel" id="report" tabindex="-1" aria-live="polite"><p>Reading the first email…</p></section>
 
 <div class="about">
+<section><h2>What this demonstrates</h2><p>The sender name in an inbox is easy to fake. The hidden headers record which servers handled a message and whether it passed SPF, DKIM and DMARC, so that is where a phishing investigation starts.</p><ul><li>Email header analysis</li><li>SPF, DKIM and DMARC</li><li>Safe handling of hostile files</li><li>Reporting for non-technical readers</li></ul></section>
 <section><h2>How it works</h2><p>The Python code rebuilds the delivery route, reads the SPF, DKIM and DMARC results, and compares names with known brands using edit distance. It also checks where links really go and what attachments really are, from their first bytes.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py">Read the Python code</a></p></section>
 <section><h2>Run it on your computer</h2><pre>python email_forensics.py message.eml</pre><p>In most mail apps you can save a message as an .eml file, or choose “Show original” or “View source”.</p></section>
 <section><h2>Limits</h2><p>It trusts the check results recorded by the receiving server and doesn’t look anything up online. A low score means no warning signs were found, not that the email is safe.</p></section>
-<section><h2>Skills demonstrated</h2><ul><li>Email header analysis</li><li>SPF, DKIM and DMARC</li><li>Safe handling of hostile files</li><li>Reporting for non-technical readers</li></ul></section>
 </div>
 <p class="small">The practice emails are invented. This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
 </main>

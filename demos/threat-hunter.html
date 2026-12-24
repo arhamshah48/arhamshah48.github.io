@@ -52,10 +52,10 @@
 <p id="file-says" role="status"></p></section>
 
 <div class="about">
+<section><h2>What this demonstrates</h2><p>Detection engineering is a balance. Rules that are too strict miss attacks, and rules that are too sensitive bury analysts in false alarms. This demo works through that balance with four common attacks on sign-in systems.</p><ul><li>Detection logic in Python</li><li>Reducing false positives</li><li>Alert correlation and triage</li><li>MITRE ATT&amp;CK mapping</li></ul></section>
 <section><h2>How it works</h2><p>Five Python rules use a sliding time window, great-circle distance and event order. A union-find step joins related alerts, and each incident gets a score, matching MITRE ATT&amp;CK techniques and first response steps.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py">Read the Python code</a></p></section>
 <section><h2>Run it on your computer</h2><pre>python threat_hunter.py auth.log</pre><p>It needs Python 3.10 or later and nothing else.</p></section>
 <section><h2>Limits</h2><p>The people, addresses and attacks are invented. A real detection platform handles far more data, and its rules need testing against an organization’s own habits.</p></section>
-<section><h2>Skills demonstrated</h2><ul><li>Detection logic in Python</li><li>Reducing false positives</li><li>Alert correlation and triage</li><li>MITRE ATT&amp;CK mapping</li></ul></section>
 </div>
 <p class="small">This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
 </main>
