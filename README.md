@@ -1,6 +1,6 @@
 # Arham Shah — Cybersecurity Portfolio
 
-> Personal portfolio website showcasing my cybersecurity work, case files, and tooling.
+> Personal portfolio website covering my cybersecurity projects, experience and qualifications.
 
 🌐 **Live site:** [arhamshah48.github.io](https://arhamshah48.github.io)
 
@@ -8,7 +8,7 @@
 
 ## About
 
-This is the source for my cybersecurity portfolio — a homepage that tells my story as a song, plus two client projects and a small security tool. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
+This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills with an illustrated, musical story, plus two academic security assessments and a small security tool. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
 
 The site itself is a skill demonstration:
 - An illustrated story with a piano you can play (sound is made in the browser)
@@ -26,8 +26,8 @@ The site itself is a skill demonstration:
 ├── tools/
 │   └── header-scanner.html             # HeaderHound — interactive HTTP header auditor
 ├── writeups/
-│   ├── edtech-assessment.html          # Case File 0001 — EdTech security assessment (NDA)
-│   ├── restaurant-chain-pentest.html   # Case File 0002 — Restaurant chain pentest (NDA)
+│   ├── edtech-assessment.html          # Web application security assessment (NDA)
+│   ├── restaurant-chain-pentest.html   # External network security assessment (NDA)
 │   └── htb-walkthrough.html            # Sample HTB-style walkthrough writeup
 ├── assets/
 │   ├── song.js                         # The tune. Change the music here
@@ -51,11 +51,11 @@ The site itself is a skill demonstration:
 
 | File | Description |
 |---|---|
-| **EdTech Platform Assessment** | 4-week security assessment of a Next.js + Supabase web platform. 12 vulnerabilities documented (1 critical, 5 high). |
-| **Restaurant Chain External Pentest** | External perimeter pentest across 22 IPs. Pivoted to OSINT and identity-based threat modeling when the network perimeter held. |
+| **Web Application Security Assessment** | Pre-production academic assessment of a Next.js and Supabase web application. 12 security findings documented, including one critical. |
+| **External Network Security Assessment** | Authorized academic assessment of 22 public IP addresses. No externally reachable services were confirmed within the tested scope. |
 | **HeaderHound** | Interactive HTTP security header scanner with letter-grade scoring. |
 
-> Both client engagements were conducted under NDA. Client identities are protected; methodology and lessons learned are shared at a level that preserves confidentiality.
+> Both were team-based academic engagements conducted under NDA, not paid consulting. Client identities are protected; methodology and lessons learned are shared at a level that preserves confidentiality.
 
 ## Local Development
 

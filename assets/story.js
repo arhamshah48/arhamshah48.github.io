@@ -47,7 +47,7 @@
   // Browsers block sound until a visitor taps something, so one button turns the music on.
   // After that it plays while the page moves, half a part at a time. Each scene has its own part.
   // When the page stops, the music finishes its phrase and waits.
-  const scenes = [...document.querySelectorAll('section')].slice(0, song.parts.length);
+  const scenes = [...document.querySelectorAll('.scene')].slice(0, song.parts.length);
   const switches = [...document.querySelectorAll('[data-music]')];
   const corner = document.getElementById('music');
   let music = false, musicBus, clock, scrolledAt = 0, nextAt = 0, scene = -1, half = 0;
@@ -146,7 +146,7 @@
     stop();
     setMusic(false);
     song.lastNote.forEach((pitch, i) => note(pitch, i * 0.05, 1.8, ctx.destination, pitch < 55 ? PIANO : BELLS));
-    document.querySelector('[data-ending]').textContent = 'That sounded good. Let’s talk.';
+    document.querySelector('[data-ending]').textContent = 'That sounded good. Let’s connect.';
   });
 
   // The cable draws itself as the page scrolls, and the plane flies along its own piece of it.
@@ -192,7 +192,7 @@
   // Scenes only move while they are on the screen.
   const watcher = new IntersectionObserver((entries) => entries.forEach((entry) =>
     entry.target.classList.toggle('away', !entry.isIntersecting)));
-  document.querySelectorAll('section').forEach((section) => watcher.observe(section));
+  document.querySelectorAll('.scene').forEach((section) => watcher.observe(section));
 
   // The opening screen. The curtain parts, and the music starts if the visitor asked for it.
   const page = document.documentElement, curtain = document.getElementById('curtain');

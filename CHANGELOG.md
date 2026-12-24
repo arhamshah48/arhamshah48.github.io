@@ -5,6 +5,16 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] — 2026-12-24
+
+### Added
+- Projects, education and technical skills sections on the homepage
+- Opening screen, scroll-driven music and animated scenes that fit phones
+
+### Changed
+- Professional wording across the homepage and both project pages
+- Project pages again include scope, methodology and limitations
+
 ## [2.0.0] — 2026-12-23
 
 ### Changed

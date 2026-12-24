@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<meta name="description" content="How a team of four found 12 security problems in a startup’s website before launch.">
-<title>Checking a startup’s website, by Arham Shah</title>
+<meta name="description" content="A pre-production academic security assessment of a Next.js and Supabase web application, with 12 documented findings.">
+<title>Web Application Security Assessment | Arham Shah</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -55,7 +55,7 @@
   }
   .article-tag::before { content: ''; width: 30px; height: 1px; background: var(--cyan); }
   article h1 {
-    font-family: var(--display); font-size: clamp(2.3rem, 5.5vw, 4rem);
+    font-family: var(--display); font-size: clamp(2rem, 4.6vw, 3.2rem); text-wrap: balance;
     color: var(--text-bright); line-height: 1; margin-bottom: 24px;
     letter-spacing: -0.03em; font-weight: 700;
   }
@@ -244,7 +244,7 @@
 <body>
 <nav class="topbar">
   <div class="topbar-inner">
-    <a href="../index.html" class="back-link">Back to home</a>
+    <a href="../index.html#projects" class="back-link">Back to projects</a>
     <div class="topbar-brand">Arham Shah</div>
   </div>
 </nav>
@@ -252,61 +252,70 @@
 <article>
 <div class="container">
 <header>
-<h1>Checking a startup’s website before launch</h1>
-<p style="font-size: 21px; margin: 0">We found 12 security problems while the website was still being built, when they’re cheapest to fix, and gave the team a clear plan.</p>
+<h1>Web Application Security Assessment | Next.js &amp; Supabase</h1>
+<p style="font-size: 20px; margin: 0">Conducted a pre-production security assessment of a web application built with Next.js and Supabase. Identified 12 security findings across authentication, database access controls, and application security, including one critical-severity finding. Delivered documented findings and prioritized remediation recommendations.</p>
 <div class="article-meta">
-<div class="meta-item"><div class="lbl">Client</div><div class="val">A children’s media startup</div></div>
-<div class="meta-item"><div class="lbl">Time</div><div class="val">4 weeks</div></div>
-<div class="meta-item"><div class="lbl">Built with</div><div class="val">Next.js, Supabase, PostgreSQL</div></div>
-<div class="meta-item"><div class="lbl">Found</div><div class="val">12 problems, 1 critical</div></div>
+<div class="meta-item"><div class="lbl">Client</div><div class="val">Children’s media startup</div></div>
+<div class="meta-item"><div class="lbl">Duration</div><div class="val">4 weeks</div></div>
+<div class="meta-item"><div class="lbl">Technology</div><div class="val">Next.js, Supabase, PostgreSQL</div></div>
+<div class="meta-item"><div class="lbl">Result</div><div class="val">12 findings, 1 critical</div></div>
 </div>
-<p style="margin: 0">I did this in a team of four, as part of my course at York University. The client is real, but a non-disclosure agreement keeps their name private.</p>
+<p style="margin: 0">This was an authorized academic engagement, completed in a team of four at York University. It was not a commercial penetration test. The client’s name is withheld under a non-disclosure agreement.</p>
 </header>
 <div class="content">
-<h2>What we checked</h2>
-<p>Since the website wasn’t live yet, we worked from the inside, reviewing its code and settings instead of attacking it.</p>
+<h2>Assessment Scope</h2>
+<p>The application was still in development, so the team reviewed its code and configuration. We did not test a live system, and proof-of-concept scenarios were theoretical.</p>
 <ul>
-<li>Sign-up and login</li>
-<li>The database and who can read it</li>
-<li>File storage and uploads</li>
-<li>Posts and profiles</li>
+<li>Next.js client application and server actions, including sign-up and login</li>
+<li>Supabase Authentication settings: bot protection, rate limits and password policies</li>
+<li>PostgreSQL schema, Row Level Security (RLS) policies and SQL functions</li>
+<li>Supabase Storage buckets and access to uploaded media</li>
+<li>Application logic for posts, profiles and media uploads</li>
 </ul>
-<p>We used the OWASP Top 10, STRIDE threat modelling and Supabase’s own security advice as our guides.</p>
-<h2>What we found</h2>
+<h2>Methodology</h2>
+<p>The work moved through reconnaissance, threat modelling, vulnerability assessment, proof-of-concept development and reporting. Three references guided it:</p>
+<ul>
+<li><strong>OWASP Top 10</strong> for common web application risks</li>
+<li><strong>STRIDE</strong> for threat modelling across authentication, database and storage</li>
+<li><strong>Supabase security guidance</strong> for configuration review, alongside static code review</li>
+</ul>
+<h2>Key Security Findings</h2>
 <div class="sev-tally">
 <div class="crit"><div class="num">1</div><div class="lbl">Critical</div></div>
 <div class="high"><div class="num">5</div><div class="lbl">High</div></div>
 <div class="med"><div class="num">5</div><div class="lbl">Medium</div></div>
 <div class="low"><div class="num">1</div><div class="lbl">Low</div></div>
 </div>
-<h3>The critical one: missing database rules</h3>
-<p>Supabase uses row-level security to decide who can see which data. Several tables had it switched on, but the rules themselves were never written. We rated this critical because one mistake here could expose user data.</p>
-<h3>Login was too easy to attack</h3>
-<p>Bot protection, leaked-password checks and rate limits were all off, so an attacker could keep guessing passwords. The error messages even gave away which emails had an account.</p>
-<h3>A database function could be tricked</h3>
-<p>One function never said exactly where to look for its tables, so an attacker might point it at their own. The fix takes one line:</p>
-<pre data-lang="sql"><code>SET search_path = public, pg_catalog;</code></pre>
-<h2>What we told them to do</h2>
+<h3>Critical: Row Level Security enabled without policies</h3>
+<p>Several PostgreSQL tables had RLS enabled, but no access policies had been defined. The team rated this critical because access to user data depended on rules that did not yet exist.</p>
+<h3>Authentication protections disabled</h3>
+<p>Bot protection, leaked-password checks and rate limiting were turned off in Supabase Authentication. This increased the risk of brute-force attempts, credential stuffing and password-reset flooding.</p>
+<h3>User enumeration through login errors</h3>
+<p>The login endpoint returned different messages for an unknown user and an incorrect password, which could reveal registered accounts.</p>
+<h3>Mutable search path in a SQL function</h3>
+<p>A database trigger function had no fixed <code>search_path</code>. An attacker able to create objects in another schema could potentially influence which objects the function used. The recommended fix was to set the path explicitly in the function definition:</p>
+<pre><code>SET search_path = public, pg_catalog;</code></pre>
+<h2>Remediation Recommendations</h2>
 <ul>
-<li>Write clear access rules for every table.</li>
-<li>Turn on bot protection, rate limits and leaked-password checks.</li>
-<li>Show the same error message for every failed login.</li>
-<li>Never trust a role or user ID sent by the browser.</li>
-<li>Turn on logs, and send alerts for unusual logins.</li>
+<li><strong>Database:</strong> define explicit SELECT, INSERT, UPDATE and DELETE policies for every table, tied to <code>auth.uid()</code>, and remove unnecessary privileges from the <code>anon</code> role.</li>
+<li><strong>Authentication:</strong> enable bot protection, leaked-password checks, CAPTCHA and rate limits, and return one generic error for failed logins.</li>
+<li><strong>SQL functions:</strong> set <code>search_path</code> in every function definition.</li>
+<li><strong>Server actions:</strong> derive identity from the verified JWT, and never trust a role or user ID supplied by the client.</li>
+<li><strong>Monitoring:</strong> enable authentication, database and storage logs, with alerts for failed-login bursts and mass sign-ups.</li>
 </ul>
-<p>We also left a handoff guide, so whoever looks after security next knows what to test and when.</p>
-<h2>What I learned</h2>
+<p>The team delivered a final report and a handoff guide covering quarterly retesting and pre-release security checks.</p>
+<h2>Key Takeaways</h2>
 <ul>
-<li>Even safe tools are only as safe as their settings.</li>
-<li>The best time to fix a problem is before launch.</li>
-<li>A good report doesn’t just list problems. It tells people what to do next.</li>
+<li>Platform security features only help when they are configured. RLS policies deserve a check on every Supabase project.</li>
+<li>STRIDE is most useful when paired with knowledge of the specific platform.</li>
+<li>A useful report helps developers prioritize and start fixing.</li>
 </ul>
 </div>
 </div>
 </article>
 </main>
 <footer>
-  <div class="footer-inner"><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email me</a></div></div>
+  <div class="footer-inner"><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a>, <a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a>, <a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></div>
 </footer>
 </body>
 </html>
