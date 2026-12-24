@@ -5,6 +5,20 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.8.0] — 2026-12-24
+
+### Added
+- Each project card links straight to its case study and to its step-by-step replay
+- Every role on the homepage has a one-line description of the work
+
+### Changed
+- The Professional Snapshot tells the career story once, in three short parts: software engineering, corporate security operations and offensive cybersecurity
+- Homepage skills are tags, in the same two groups
+- Shorter project and demo descriptions, smaller card pictures and tighter spacing
+
+### Removed
+- Career introductions that were repeated in the first screen, Experience and Education
+
 ## [2.7.0] — 2026-12-24
 
 ### Changed
