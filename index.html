@@ -26,13 +26,16 @@ section{position:relative;overflow:hidden;overflow:clip}
 .cable.bright{background:#ff5268}
 .words{position:relative;pointer-events:none;max-width:1160px;margin:0 auto;box-sizing:border-box;padding:clamp(36px,5vw,64px) clamp(20px,4vw,40px) 420px}
 .piano{position:absolute;left:0;right:0;bottom:0;height:140px}
-/* The menu and music buttons keep one size and one place all the way down the page. */
+/* The menu and music buttons keep one size and one place all the way down the page. The arrow joins them after the first screen. */
 #music,#menu{position:fixed;right:16px;z-index:5;box-sizing:border-box;height:51px;font:700 18px/1 'Rethink Sans',system-ui,sans-serif;color:#2b1d52;border:2px solid #2b1d52;border-radius:6px;padding:0;cursor:pointer}
 #music{bottom:16px;width:164px;background:#fff}
+#up{position:fixed;right:16px;bottom:77px;z-index:5;box-sizing:border-box;width:51px;height:51px;display:grid;place-items:center;color:#2b1d52;background:#fff;border:2px solid #2b1d52;border-radius:6px;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+#up.on{visibility:visible;opacity:1}
+#up svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #menu{top:16px;display:flex;align-items:center;gap:10px;padding:0 17px 0 11px;background:#ffe27a}
 #menu[hidden]{display:none}
 #menu svg{width:36px;height:31px}
-@media (hover:hover){#menu:hover{background:#fff}}
+@media (hover:hover){#menu:hover{background:#fff}#up:hover{background:#ffe27a}}
 @media (max-width:620px){
 .scene{min-height:0}
 .cable{left:calc(50% + 46.77vw - 2px);bottom:calc(125.81vw - 1px);width:4px}
@@ -40,6 +43,7 @@ section{position:relative;overflow:hidden;overflow:clip}
 .piano{height:22.6vw!important}
 .piano [data-key][style*="absolute"]{height:12.6vw!important}
 #menu{top:auto;bottom:12px;right:70px;height:48px;padding:0 15px 0 10px;border-radius:24px}#menu svg{width:32px;height:28px}
+#up{width:48px;height:48px;right:195px;bottom:12px;border-radius:50%}
 #music{width:48px;height:48px;border-radius:50%;font-size:0;right:12px;bottom:12px;background:#fff url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232b1d52%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017V5l10-2v12%22/%3E%3Cellipse%20cx%3D%226.5%22%20cy%3D%2217%22%20rx%3D%222.5%22%20ry%3D%222%22%20fill%3D%22%232b1d52%22/%3E%3Cellipse%20cx%3D%2216.5%22%20cy%3D%2215%22%20rx%3D%222.5%22%20ry%3D%222%22%20fill%3D%22%232b1d52%22/%3E%3Cpath%20d%3D%22M3%203l18%2018%22/%3E%3C/svg%3E') center/26px no-repeat}
 #music.on{background-image:url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%232b1d52%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M9%2017V5l10-2v12%22/%3E%3Cellipse%20cx%3D%226.5%22%20cy%3D%2217%22%20rx%3D%222.5%22%20ry%3D%222%22%20fill%3D%22%232b1d52%22/%3E%3Cellipse%20cx%3D%2216.5%22%20cy%3D%2215%22%20rx%3D%222.5%22%20ry%3D%222%22%20fill%3D%22%232b1d52%22/%3E%3C/svg%3E')}
 }
@@ -157,7 +161,7 @@ a.card,.case{transition:transform .2s}a.card:hover,.case:hover{transform:transla
 .case{position:relative}.links{display:flex;flex-wrap:wrap;gap:4px 26px;margin-top:auto;padding-top:4px}
 .links a{position:relative;font-weight:700;text-underline-offset:3px;padding:3px 0}.links a:first-child{position:static}.links a:first-child:after{content:'';position:absolute;inset:0;border-radius:10px}
 .links a:first-child:focus-visible{outline:0}.links a:first-child:focus-visible:after{outline:4px solid #ffe27a;outline-offset:-4px}
-/* The menu opens the control room: a wall of screens, one for each section. The red cable plugs into the one you pick. */
+/* The menu opens the control room: a wall of screens, one for each section. Sound bars play on the one you came from. */
 #wall{font-family:'Rethink Sans',system-ui,sans-serif}
 html:has(#wall[open]){overflow:hidden}
 #wall{box-sizing:border-box;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d1440;color:#fff;overflow:hidden auto}
@@ -165,29 +169,37 @@ html:has(#wall[open]){overflow:hidden}
 #wall .room{position:relative;box-sizing:border-box;min-height:100%;max-width:min(1180px,max(712px,135vh));margin:0 auto;padding:26px 24px 0;display:flex;flex-direction:column}
 #wall .top{display:flex;align-items:center;gap:8px 20px;margin-bottom:22px}
 #wall h2{margin:0 auto 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.03em}
-#wall .top a{font-weight:700;line-height:44px;white-space:nowrap}
-#wall button{font:700 17px/1 'Rethink Sans',system-ui,sans-serif;color:#2b1d52;background:#ffe27a;border:0;border-radius:6px;min-height:44px;padding:0 18px;cursor:pointer}
+#wall .top a,#wall button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 17px 0 14px;font:700 17px/1 'Rethink Sans',system-ui,sans-serif;color:#2b1d52;background:#ffe27a;border:2px solid #ffe27a;border-radius:6px;text-decoration:none;cursor:pointer}
+#wall .top a{color:#fff;background:none;border-color:#b8a6ee}
+#wall .top svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 #wall ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-#wall li a{display:block;padding:8px 8px 0;border-radius:10px;background:#0f0826;font-size:18px;font-weight:700;text-decoration:none;transition:background .2s,color .2s}
+#wall li a{display:block;padding:8px 8px 0;border-radius:10px;background:#0f0826;font-size:18px;font-weight:700;text-decoration:none;transition:box-shadow .15s}
 #wall li a:focus-visible{outline:3px solid #ffe27a;outline-offset:3px}
 #wall .shot{display:block;position:relative;aspect-ratio:16/10;border-radius:5px;overflow:hidden;background:#4a3789}
 #wall .shot>*{position:absolute;inset:0;width:100%;height:100%;margin:0;object-fit:cover;object-position:50% 18%}
 #wall .name{display:flex;align-items:center;gap:9px;padding:9px 4px 11px;line-height:22px}
-#wall .name i{flex:none;box-sizing:border-box;width:22px;height:22px;border:6px solid #b8a6ee;border-radius:50%;background:#0f0826}
+#wall .name i{flex:none;display:flex;align-items:flex-end;gap:2px;width:22px;height:18px}
+#wall i b{flex:1;height:100%;border-radius:1px;background:#b8a6ee;transform:scaleY(var(--h));transform-origin:bottom}
+#wall i b:nth-child(1){--h:.4;--d:.52s}#wall i b:nth-child(2){--h:.75;--d:.38s}#wall i b:nth-child(3){--h:.5;--d:.61s}#wall i b:nth-child(4){--h:.25;--d:.45s}
+#wall [aria-current]{background:#ffe27a;color:#2b1d52}#wall [aria-current] i b{background:#c01733}
+#wall [aria-current] .shot:after{content:'You are here';position:absolute;left:0;top:0;padding:3px 11px 6px 5px;background:#ffe27a;border-radius:0 0 9px;font-size:15px;line-height:1.2}
 #wall li:first-child .shot{background:#b8a6ee}
-#wall .wire{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-@media (min-width:1000px) and (min-height:760px){#wall [aria-current] .name:after{content:'You are here';margin-left:auto;font-size:15px;font-weight:500}}
 #wall .guard{display:block;flex:none;width:100%;height:170px;margin-top:auto;padding-top:14px;overflow:visible}
-@media (hover:hover){#wall li a:hover{background:#ffe27a;color:#2b1d52}}
+@media (hover:hover){#wall li a:hover{box-shadow:0 0 0 3px #b8a6ee}#wall .top a:hover{background:#4a3789}#wall button:hover{background:#fff;border-color:#fff}}
 @media (max-width:760px){
-#wall .room{padding:14px 14px 0}#wall .top{margin-bottom:12px;gap:14px}#wall h2{font-size:23px}
+#wall .room{padding:14px 14px 0}#wall .top{margin-bottom:12px;gap:8px}#wall h2{font-size:min(23px,6.2vw)}#wall button{width:46px;padding:0}#wall button span{display:none}
 #wall ul{grid-template-columns:1fr 1fr;gap:10px}#wall li a{padding:6px 6px 0;font-size:16px}#wall .shot{aspect-ratio:16/9}#wall .name{padding:5px 3px 7px}
 #wall .guard{height:100px}
 }
+@media (min-width:761px) and (max-width:1000px) and (max-aspect-ratio:4/5){#wall ul{grid-template-columns:1fr 1fr}#wall .shot{aspect-ratio:2}#wall .guard{display:none}}
+@media (max-width:480px) and (min-height:700px){#wall .shot{aspect-ratio:3/2}}
 @media (max-width:760px) and (max-height:760px){#wall .guard{display:none}#wall .room{padding-bottom:14px}}
+@keyframes beat{0%{transform:scaleY(.2)}100%{transform:none}}
 @keyframes warm{0%{opacity:0;transform:scaleY(.02)}45%{opacity:1;transform:scaleY(.02)}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:no-preference){
 #wall .shot>*{animation:warm .5s both}
+#wall [aria-current] i b,#wall li a:focus-visible i b{animation:beat var(--d) ease-in-out infinite alternate}
+@media (hover:hover){#wall li a:hover i b{animation:beat var(--d) ease-in-out infinite alternate}}
 #wall li:nth-child(4n+2) .shot>*{animation-delay:.08s}#wall li:nth-child(4n+3) .shot>*{animation-delay:.16s}#wall li:nth-child(4n) .shot>*{animation-delay:.24s}
 }
 /* The game */
@@ -224,7 +236,7 @@ html:has(#wall[open]){overflow:hidden}
 .copy .lead{font-size:18px}
 }
 @media (max-width:480px){#phrase{font-size:min(42px,10.6vw)}}
-@media (prefers-reduced-motion:reduce){.door,.wheel,.card,#wall li a{transition:none}a.card:hover,.case:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){#up,.door,.wheel,.card,#wall li a{transition:none}a.card:hover,.case:hover{transform:none}}
 @media (prefers-reduced-motion:no-preference){html.glide{scroll-behavior:smooth}}
 </style>
 <script>
@@ -332,10 +344,10 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) document.documentEl
 </section>
 </main>
 </div>
+<a href="#intro" id="up" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
 <button type="button" id="menu" aria-haspopup="dialog" hidden><svg viewBox="0 0 36 31" aria-hidden="true"><path d="M3 0h30a3 3 0 0 1 3 3v19a3 3 0 0 1-3 3H22v3h5v3H9v-3h5v-3H3a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3z" fill="#2b1d52"/><path class="blink1" d="M4 4h13v8H4z" fill="#8fd6c4"/><path class="blink0" d="M19 4h13v8H19z" fill="#ff5268"/><path class="blink2" d="M4 14h13v7H4z" fill="#ffe27a"/><path class="blink1" d="M19 14h13v7H19z" fill="#b8a6ee"/></svg>Menu</button>
-<dialog id="wall" aria-labelledby="next"><div class="room"><div class="top"><h2 id="next">Where to next?</h2><a href="#intro">Back to start</a><button type="button">Close</button></div><nav aria-label="Sections"><ul><li><a href="#facts"><span class="shot"></span><span class="name"><i></i>Snapshot</span></a></li><li><a href="#experience"><span class="shot"></span><span class="name"><i></i>Experience</span></a></li><li><a href="#education"><span class="shot"></span><span class="name"><i></i>Education</span></a></li><li><a href="#skills"><span class="shot"></span><span class="name"><i></i>Skills</span></a></li><li><a href="#projects"><span class="shot"></span><span class="name"><i></i>Projects</span></a></li><li><a href="#demos"><span class="shot"></span><span class="name"><i></i>Demos</span></a></li><li><a href="#game"><span class="shot"></span><span class="name"><i></i>Game</span></a></li><li><a href="#contact"><span class="shot"></span><span class="name"><i></i>Contact</span></a></li></ul></nav>
-<svg class="guard" viewBox="0 0 1180 156" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-900 104h2980v52H-900z" fill="#0f0826"/><path d="M-900 104h2980v8H-900z" fill="#4a3789"/><path d="M200 78h120l12 26H188zM860 78h120l12 26H848z" fill="#4a3789"/><path d="M505 156v-32c0-26 28-44 85-44s85 18 85 44v32z" fill="#6c4fc4"/><circle cx="590" cy="48" r="34" fill="#ffe27a"/><path id="band" d="M552 52a38 38 0 0 1 76 0" fill="none" stroke="#e3203f" stroke-width="9"/><rect x="542" y="42" width="18" height="30" rx="8" fill="#e3203f"/><rect x="620" y="42" width="18" height="30" rx="8" fill="#e3203f"/></svg>
-<svg class="wire" aria-hidden="true"><path id="rope" fill="none" stroke="#e3203f" stroke-width="6" stroke-linecap="round"/><g id="plug"><circle r="13" fill="#c01733"/><circle r="8.5" fill="#e3203f"/><circle r="4" fill="#ffe27a"/></g></svg></div></dialog>
+<dialog id="wall" aria-labelledby="next"><div class="room"><div class="top"><h2 id="next">Where to next?</h2><a href="#intro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5M5.5 9.7V20h13V9.7"/></svg>Home</a><button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg><span>Close</span></button></div><nav aria-label="Sections"><ul><li><a href="#facts"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Snapshot</span></a></li><li><a href="#experience"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Experience</span></a></li><li><a href="#education"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Education</span></a></li><li><a href="#skills"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Skills</span></a></li><li><a href="#projects"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Projects</span></a></li><li><a href="#demos"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Demos</span></a></li><li><a href="#game"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Game</span></a></li><li><a href="#contact"><span class="shot"></span><span class="name"><i><b></b><b></b><b></b><b></b></i>Contact</span></a></li></ul></nav>
+<svg class="guard" viewBox="0 0 1180 156" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><path d="M-900 104h2980v52H-900z" fill="#0f0826"/><path d="M-900 104h2980v8H-900z" fill="#4a3789"/><path d="M200 78h120l12 26H188zM860 78h120l12 26H848z" fill="#4a3789"/><path d="M505 156v-32c0-26 28-44 85-44s85 18 85 44v32z" fill="#6c4fc4"/><circle cx="590" cy="48" r="34" fill="#ffe27a"/><path d="M552 52a38 38 0 0 1 76 0" fill="none" stroke="#e3203f" stroke-width="9"/><rect x="542" y="42" width="18" height="30" rx="8" fill="#e3203f"/><rect x="620" y="42" width="18" height="30" rx="8" fill="#e3203f"/></svg></div></dialog>
 <button type="button" data-music id="music">Turn music on</button>
 <script src="assets/song.js"></script>
 <script src="assets/story.js"></script>

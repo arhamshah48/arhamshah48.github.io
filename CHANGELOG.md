@@ -5,6 +5,15 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.10.0] — 2026-12-24
+
+### Added
+- An arrow leads back to the top from anywhere below the first screen
+
+### Changed
+- Sound bars and a yellow frame mark the section you came from in the menu, instead of the red cable
+- The menu has a Home button and a Close button that match
+
 ## [2.9.0] — 2026-12-24
 
 ### Changed
