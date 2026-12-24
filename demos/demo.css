@@ -57,3 +57,14 @@ details{margin:0 0 18px}summary{cursor:pointer;font-weight:700;color:var(--ink);
 footer{background:#1d1440;color:#fff;padding:28px 24px;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:16px}
 footer a{color:#fff;font-weight:700;margin-left:20px}footer div:first-child~div a:first-child{margin-left:0}
 @media(max-width:760px){.board,.about{grid-template-columns:1fr}.wrap{padding-top:44px}.panel{padding:20px}.checks li{grid-template-columns:1fr}}
+/* Experience and skills pages */
+body.career{--bg:#efeafc;--top:#b8a6ee;--line:#cdbff2;--deep:#ded4f8}
+body.abilities{--bg:#ffe9df;--top:#f9a477;--line:#eab49d;--deep:#ffd9c8}
+.chapter{display:grid;grid-template-columns:5fr 6fr;gap:28px 56px;margin-top:64px;scroll-margin-top:24px}
+.chapter .clip{width:100%;margin:0 0 20px;border-radius:10px}
+.job+.job{border-top:2px solid var(--line);padding-top:18px;margin-top:18px}
+.job p{margin-bottom:8px}
+.job ul,.groups ul{margin:0;padding-left:22px}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 40px;margin-top:40px}
+.groups h2{font-size:21px;border-bottom:2px solid var(--ink);padding-bottom:8px}
+@media(max-width:760px){.chapter{grid-template-columns:1fr;margin-top:48px}}

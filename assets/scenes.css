@@ -1,0 +1,119 @@
+/* The drawings and their movement, shared by the homepage and the experience page.
+   Each drawing is 1280 wide. Everything that matters sits in the middle 620, which fills a phone exactly. */
+.art{position:absolute;left:50%;bottom:0;width:1280px;height:780px;margin-left:-640px;overflow:visible;pointer-events:none}
+/* The flight from India to Canada, as a low strip */
+.strip{position:relative;height:355px;overflow:hidden;background:#8fd6c4;color:#fff}
+.strip .art{bottom:-90px}
+@media (max-width:620px){
+.art{width:206.45vw;height:125.81vw;margin-left:-103.23vw}
+.wide{display:none}
+.strip{height:57.3vw}.strip .art{bottom:-14.5vw}
+}
+/* Small animated scenes on the project cards. Without motion, each shows its finished state. */
+.clip{display:block;width:calc(100% + 52px);margin:-26px -26px 6px;height:auto}
+.clip .pop{transform-box:fill-box;transform-origin:center}
+.clip .hook{transform-origin:104px 0}.clip .late{transform-origin:416px 0}
+.lens{transform:translate(20px,82px)}.sweep{transform:translateY(40px)}
+.bad{transform:translate(190px,4px)}.fine{transform:translate(20px,4px)}
+@media (prefers-reduced-motion:no-preference){
+.lens{animation:lens 8s ease-in-out infinite}
+.f1{animation:found1 8s infinite}.f2{animation:found2 8s infinite}.f3{animation:found3 8s infinite}
+.ping{animation:ping 3s linear infinite}.p2{animation-delay:-1s}.p3{animation-delay:-2s}
+.glow{animation:dim 1s ease-in-out infinite}
+.sweep{animation:sweep 5s ease-in-out infinite}.risk{animation:risk 5s infinite}
+.hook{animation:dangle 3.6s ease-in-out infinite}.hook.late{animation-delay:-1.7s}
+.think{animation:bob 1.8s ease-in-out infinite}
+.bad{animation:tobad 6s ease-in-out infinite}.fine{animation:tofine 6s ease-in-out -3s infinite}
+}
+@keyframes lens{0%,12%{transform:translate(0,0)}26%,38%{transform:translate(20px,42px)}52%,64%{transform:translate(0,82px)}80%,90%{transform:translate(250px,40px)}100%{transform:none}}
+@keyframes found1{0%,8%{transform:scale(0)}12%,96%{transform:none}100%{transform:scale(0)}}
+@keyframes found2{0%,34%{transform:scale(0)}38%,96%{transform:none}100%{transform:scale(0)}}
+@keyframes found3{0%,60%{transform:scale(0)}64%,96%{transform:none}100%{transform:scale(0)}}
+@keyframes ping{0%{transform:translateX(var(--from,0));opacity:0}10%{opacity:1}55%{transform:translateX(var(--to,100px));opacity:1}80%,100%{transform:translateX(calc(var(--to,100px) - 50px));opacity:0}}
+.p1{--from:-14px;--to:100px}.p2{--from:-48px;--to:66px}.p3{--from:-82px;--to:32px}
+@keyframes sweep{0%,100%{transform:none}25%{transform:translateY(82px)}50%{transform:none}75%{transform:translateY(82px)}}
+@keyframes risk{0%,48%{transform:scale(0)}54%,94%{transform:none}100%{transform:scale(0)}}
+@keyframes dangle{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes tobad{0%{transform:translate(-110px,4px)}30%,50%{transform:translate(190px,4px)}72%,88%{transform:translate(388px,0);opacity:1}96%,100%{transform:translate(388px,0) ;opacity:0}}
+@keyframes tofine{0%{transform:translate(-110px,4px)}30%,50%{transform:translate(190px,4px)}72%,88%{transform:translate(388px,80px);opacity:1}96%,100%{transform:translate(388px,80px);opacity:0}}
+/* Movement. It pauses when a scene is off the screen, and stays still for people who ask for less motion. */
+@keyframes sway{50%{transform:rotate(9deg) translateY(-8px)}}
+@keyframes hover{50%{transform:translateY(-7px)}}
+@keyframes dim{50%{opacity:.3}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@keyframes tap{50%{transform:rotate(5deg)}}
+@keyframes rise{0%{transform:translate(0,30px);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(24px,-190px);opacity:0}}
+@keyframes thump{50%{transform:scale(1.14)}}
+@keyframes press{0%,12%,100%{transform:none}6%{transform:translateY(7px)}}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
+@keyframes started{0%,64%{opacity:0}66%,97%{opacity:1}100%{opacity:0}}
+@keyframes wave{0%,100%{transform:translateY(-4px)}50%{transform:translateY(4px)}}
+@keyframes drift{0%,100%{transform:translateX(-40px)}50%{transform:translateX(60px)}}
+@keyframes swell{to{transform:translateX(160px)}}
+@keyframes eq{50%{transform:scaleY(.35)}}
+@keyframes pulse{0%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+@keyframes walk{0%,100%{transform:translateX(-24px)}50%{transform:translateX(24px)}}
+@keyframes pan{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-24deg)}}
+@keyframes beam{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(12deg)}}
+@keyframes look{0%,30%,100%{transform:none}40%,70%{transform:translateX(7px)}}
+@keyframes call{0%,35%,100%{transform:rotate(22deg)}45%,85%{transform:none}}
+@keyframes pitch{0%,100%{transform:rotate(6deg)}30%{transform:rotate(-14deg)}60%{transform:rotate(-2deg)}}
+@keyframes gest{50%{transform:rotate(16deg)}}
+@keyframes hand{0%,50%,100%{transform:translateY(74px)}60%,90%{transform:none}}
+@keyframes slide1{0%,28%{opacity:1}29.5%,98.5%{opacity:0}100%{opacity:1}}
+@keyframes slide2{0%,29.5%{opacity:0}31%,63%{opacity:1}64.5%,100%{opacity:0}}
+@keyframes slide3{0%,64.5%{opacity:0}66%,97%{opacity:1}98.5%,100%{opacity:0}}
+@keyframes pop{0%,31%{transform:scale(0)}35%,97%{transform:scale(1)}100%{transform:scale(0)}}
+@keyframes latch{0%,72%{transform:translateY(-16px)}76%,100%{transform:none}}
+@keyframes march{to{stroke-dashoffset:-42}}
+.cover{transform:scaleX(0);transform-origin:right;transform-box:fill-box}
+.slide1,.slide3{opacity:0}
+.thump,.pop{transform-box:fill-box;transform-origin:center}
+.eq{transform-box:fill-box;transform-origin:bottom}
+.beam{transform-origin:880px 372px}
+.pulse{stroke-dasharray:1}
+@media (prefers-reduced-motion:no-preference){
+.kite{animation:sway 5s ease-in-out infinite}
+.sway{animation:sway 6s ease-in-out infinite}
+.plane{animation:hover 3s ease-in-out infinite}
+.glow,.blink1{animation:dim 4s ease-in-out infinite}
+.blink0{animation:dim 1.6s ease-in-out infinite}
+.blink2{animation:dim 5.5s ease-in-out -2s infinite}
+.bob{animation:bob 1.76s ease-in-out infinite}
+.tapA{animation:tap .44s ease-in-out infinite}
+.tapB{animation:tap .58s ease-in-out -.2s infinite}
+.rise{animation:rise 4.8s ease-out infinite}
+.thump{animation:thump .88s ease-in-out infinite}
+.press{animation:press 4.2s ease-in-out infinite}
+.steam{animation:steam 2.6s ease-in-out infinite}
+.started{animation:started 14s linear infinite}
+.wave{animation:wave 1.5s ease-in-out infinite}
+.drift{animation:drift 22s ease-in-out infinite}
+.swell{animation:swell 9s linear infinite}
+.eq{animation:eq 1.3s ease-in-out infinite}
+.pulse{animation:pulse 2.4s linear infinite}
+.walk{animation:walk 6s ease-in-out infinite}
+.pan{animation:pan 8s ease-in-out infinite}
+.beam{animation:beam 8s ease-in-out infinite}
+.look{animation:look 5s ease-in-out infinite}
+.call{animation:call 6s ease-in-out infinite}
+.pitch{animation:pitch 4s ease-in-out infinite}
+.gest{animation:gest 2.2s ease-in-out infinite}
+.hand{animation:hand 9s ease-in-out infinite}
+.slide1{animation:slide1 13s linear infinite}
+.slide2{animation:slide2 13s linear infinite}
+.slide3{animation:slide3 13s linear infinite}
+.pop{animation:pop 13s ease-out infinite}
+.latch{animation:latch 13s ease-out infinite}
+.march{animation:march 2.4s linear infinite}
+.invite{animation:hover 3s ease-in-out infinite}
+@keyframes type0{0%,2.14%{transform:scaleX(1);animation-timing-function:steps(15)}10.35%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type0{animation:type0 14s infinite}
+@keyframes type1{0%,10.35%{transform:scaleX(1);animation-timing-function:steps(22)}22.38%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type1{animation:type1 14s infinite}
+@keyframes type2{0%,22.38%{transform:scaleX(1);animation-timing-function:steps(23)}34.96%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type2{animation:type2 14s infinite}
+@keyframes type3{0%,34.96%{transform:scaleX(1);animation-timing-function:steps(20)}45.90%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type3{animation:type3 14s infinite}
+@keyframes type4{0%,45.90%{transform:scaleX(1);animation-timing-function:steps(27)}60.67%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type4{animation:type4 14s infinite}
+@keyframes type5{0%,60.67%{transform:scaleX(1);animation-timing-function:steps(3)}62.31%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type5{animation:type5 14s infinite}
+@keyframes type6{0%,62.31%{transform:scaleX(1);animation-timing-function:steps(1)}62.86%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type6{animation:type6 14s infinite}
+.away *{animation-play-state:paused!important}
+}
+

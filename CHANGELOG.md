@@ -5,6 +5,16 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0] — 2026-12-24
+
+### Added
+- Experience and Skills pages, so the homepage only needs short, clickable cards
+- Crack the Code, a small game about code length
+- IT, implementation and development skills
+
+### Fixed
+- The music now always plays in its written order
+
 ## [2.3.0] — 2026-12-24
 
 ### Changed

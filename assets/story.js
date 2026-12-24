@@ -45,12 +45,12 @@
   }
 
   // Browsers block sound until a visitor taps something, so one button turns the music on.
-  // After that it plays while the page moves, half a part at a time. Each section has its own part.
+  // After that it plays while the page moves, half a part at a time, always in the order it was written.
   // When the page stops, the music finishes its phrase and waits.
-  const scenes = [...document.querySelectorAll('main > section')].slice(0, song.parts.length);
+  const scenes = [...document.querySelectorAll('main > section')];
   const switches = [...document.querySelectorAll('[data-music]')];
   const corner = document.getElementById('music');
-  let music = false, musicBus, clock, scrolledAt = 0, nextAt = 0, scene = -1, half = 0;
+  let music = false, musicBus, clock, scrolledAt = 0, nextAt = 0, part = 0, half = 0;
 
   function sceneNow() {
     const middle = innerHeight * 0.55;
@@ -62,19 +62,15 @@
   function playMusic() {
     // Wait until the phrase that is playing is almost over.
     if (ctx.state !== 'running' || ctx.currentTime < nextAt - 0.15) return;
-    const now = sceneNow();
-    if (now < 0) return;
-    const changed = now !== scene;
-    const moving = performance.now() - scrolledAt < 900;
-    if (!changed && !moving && half === 0) return;
-    if (changed) { scene = now; half = 0; }
+    if (half === 0 && performance.now() - scrolledAt >= 900) return;
     const beat = song.secondsPerBeat, bar = song.beatsPerPart / 2;
     const at = Math.max(nextAt, ctx.currentTime + 0.05);
-    song.parts[scene].filter(([, start]) => Math.floor(start / bar) === half)
+    song.parts[part].filter(([, start]) => Math.floor(start / bar) === half)
       .forEach(([pitch, start, length]) => note(pitch, at - ctx.currentTime + (start - half * bar) * beat,
         length * beat, musicBus, pitch < 55 ? PIANO : BELLS));
     nextAt = at + bar * beat;
     half = 1 - half;
+    if (half === 0) part = (part + 1) % song.parts.length;
   }
   function setMusic(on) {
     if (on === music || (on && !audio())) return;
@@ -84,7 +80,8 @@
       stop();
       musicBus = ctx.createGain();
       musicBus.connect(ctx.destination);
-      scene = -1;
+      part = 0;
+      half = 0;
       nextAt = 0;
       clock = setInterval(playMusic, 50);
     } else {
@@ -107,6 +104,12 @@
   addEventListener('scroll', placeCorner, { passive: true });
   addEventListener('resize', placeCorner);
   placeCorner();
+
+  // The game borrows the piano, and stops anything else that is playing.
+  window.PIANO = {
+    play(pitch, length = 0.4) { if (audio()) note(pitch, 0, length, ctx.destination); },
+    hush() { stop(); setMusic(false); }
+  };
 
   document.querySelectorAll('[data-play]').forEach((button) => {
     button.dataset.label = button.textContent;
@@ -151,22 +154,13 @@
     document.querySelector('[data-ending]').textContent = 'That sounded good. Let’s connect.';
   });
 
-  // The cable draws itself as the page scrolls, and the plane flies along its own piece of it.
+  // The cable draws itself as the page scrolls.
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const cables = [...document.querySelectorAll('.thread')].map((path) => ({
     path, from: Number(path.dataset.from), to: Number(path.dataset.to), shown: null
   }));
-  const plane = document.getElementById('plane'), flight = document.getElementById('flight');
-  const distance = flight.getTotalLength();
   let frame;
 
-  function fly(t) {
-    const here = flight.getPointAtLength(t * distance);
-    const a = flight.getPointAtLength(Math.max(0, t * distance - 4));
-    const b = flight.getPointAtLength(Math.min(distance, t * distance + 4));
-    const tilt = Math.max(-28, Math.min(28, Math.atan2(b.y - a.y, b.x - a.x) * 28)) * Math.min(1, t * 12, (1 - t) * 12);
-    plane.setAttribute('transform', `translate(${here.x} ${here.y - 12}) rotate(${tilt})`);
-  }
   function draw() {
     frame = 0;
     let moving = false;
@@ -181,7 +175,6 @@
       cable.shown = t;
       cable.path.style.strokeDasharray = t >= 1 ? 'none' : t + ' 2';
       cable.path.style.opacity = t > 0 ? 1 : 0;
-      if (cable.path === flight) fly(t);
     });
     if (moving) queue();
   }
@@ -197,7 +190,7 @@
   // Scenes only move while they are on the screen.
   const watcher = new IntersectionObserver((entries) => entries.forEach((entry) =>
     entry.target.classList.toggle('away', !entry.isIntersecting)));
-  document.querySelectorAll('.scene, .strip, .clip').forEach((section) => watcher.observe(section));
+  document.querySelectorAll('.scene, .clip').forEach((section) => watcher.observe(section));
 
   // The opening screen. The curtain parts, and the music starts if the visitor asked for it.
   const page = document.documentElement, curtain = document.getElementById('curtain');

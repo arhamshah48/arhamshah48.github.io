@@ -8,7 +8,7 @@
 
 ## About
 
-This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills in six short illustrated sections, plus two academic security assessments and a few small security tools. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
+This is the source for my cybersecurity portfolio — a homepage that covers my experience, qualifications and skills in short illustrated sections, plus two academic security assessments and a few small security tools. Built with vanilla HTML, CSS, and JavaScript — no framework, no build step, hosted free on GitHub Pages.
 
 The site itself is a skill demonstration:
 - Illustrated, animated sections and a piano you can play (sound is made in the browser)
@@ -22,6 +22,8 @@ The site itself is a skill demonstration:
 ```
 .
 ├── index.html                          # Homepage
+├── experience.html                     # Full experience and education
+├── skills.html                         # All skills
 ├── 404.html                            # Custom not-found page
 ├── tools/
 │   └── header-scanner.html             # HeaderHound — interactive HTTP header auditor
@@ -37,6 +39,9 @@ The site itself is a skill demonstration:
 ├── assets/
 │   ├── song.js                         # The tune. Change the music here
 │   ├── story.js                        # Plays the music and draws the cable
+│   ├── game.js                         # Crack the Code, the homepage game
+│   ├── flight.js                       # The plane on the experience page
+│   ├── scenes.css                      # The drawings and their movement
 │   └── arham-shah.jpg                  # Portrait
 ├── .well-known/
 │   └── security.txt                    # RFC 9116 security researcher contact
