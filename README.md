@@ -51,10 +51,11 @@ The site itself is a skill demonstration:
 │   ├── song.js                         # The tune. Change the music here
 │   ├── story.js                        # Plays the music and draws the cable
 │   ├── game.js                         # Crack the Code, the homepage game
-│   ├── nav.js                          # The menu button, the red cable and the control room
+│   ├── nav.js                          # The menu: a control room with the red cable
 │   ├── flight.js                       # The plane on the experience page
 │   ├── scenes.css                      # The drawings and their movement
-│   └── arham-shah.jpg                  # Portrait
+│   ├── arham-shah.webp                 # Portrait cut-out used in the homepage drawing
+│   └── arham-shah.jpg                  # Finished portrait, also the browser tab icon
 ├── .well-known/
 │   └── security.txt                    # RFC 9116 security researcher contact
 ├── robots.txt                          # Crawler directives

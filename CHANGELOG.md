@@ -5,6 +5,15 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.0] — 2026-12-24
+
+### Changed
+- The portrait stands behind a keyboard in the site's own artwork, with a purple blazer and a city skyline
+- One Menu button replaces the panel of sockets, and the red cable now plugs into the screens in the control room
+
+### Fixed
+- The music button keeps the same size and place all the way down the page
+
 ## [2.6.1] — 2026-12-24
 
 ### Changed
