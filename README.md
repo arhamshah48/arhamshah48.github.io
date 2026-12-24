@@ -25,6 +25,11 @@ The site itself is a skill demonstration:
 ├── 404.html                            # Custom not-found page
 ├── tools/
 │   └── header-scanner.html             # HeaderHound — interactive HTTP header auditor
+├── demos/
+│   ├── link-checker.html               # Link and QR code checker
+│   ├── link-rules.js                   # The checker's detection rules
+│   ├── alert-triage.html               # Mobile alert triage simulation
+│   └── vendor/                         # jsQR library (Apache 2.0)
 ├── writeups/
 │   ├── edtech-assessment.html          # Web application security assessment (NDA)
 │   ├── restaurant-chain-pentest.html   # External network security assessment (NDA)
@@ -53,6 +58,8 @@ The site itself is a skill demonstration:
 |---|---|
 | **Web Application Security Assessment** | Pre-production academic assessment of a Next.js and Supabase web application. 12 security findings documented, including one critical. |
 | **External Network Security Assessment** | Authorized academic assessment of 22 public IP addresses. No externally reachable services were confirmed within the tested scope. |
+| **Link and QR Code Checker** | Live demo. Checks links and QR codes for phishing signs, on the visitor's device. |
+| **Mobile Alert Triage Simulation** | Live demo. Six simulated mobile security alerts to review and respond to. |
 | **HeaderHound** | Interactive HTTP security header scanner with letter-grade scoring. |
 
 > Both were team-based academic engagements conducted under NDA, not paid consulting. Client identities are protected; methodology and lessons learned are shared at a level that preserves confidentiality.

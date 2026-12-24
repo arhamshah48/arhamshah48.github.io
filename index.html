@@ -182,6 +182,9 @@ section{position:relative;overflow:hidden;overflow:clip}
 .cards article p{margin:0}
 .cards article a{font-weight:700;margin-top:auto;padding:4px 0}
 .mint .cards{margin-top:28px}
+.band .group{font-size:25px;margin:0 0 8px}
+#demos{margin-top:52px;scroll-margin-top:24px}
+.cards article .try{align-self:flex-start;background:#2b1d52;color:#fff;border-radius:6px;padding:9px 16px;text-decoration:none}
 .certs article{background:#ffe27a}
 .certs h3{font-size:clamp(22px,2.2vw,28px)}
 .degrees{margin-top:28px}
@@ -289,10 +292,17 @@ try { if (!location.hash && !sessionStorage.getItem('seen')) document.documentEl
 </div></section>
 <section id="projects" class="band mint"><div class="inner">
 <h2>Projects</h2>
+<h3 class="group">Client assessments</h3>
 <p class="note">Both were authorized academic engagements with real organizations, completed in a team of four at York University. Client names are withheld under non-disclosure agreements.</p>
 <div class="cards">
 <article><h3>Web Application Security Assessment | Next.js &amp; Supabase</h3><p>Conducted a pre-production security assessment of a web application built with Next.js and Supabase. Identified 12 security findings across authentication, database access controls, and application security, including one critical-severity finding. Delivered documented findings and prioritized remediation recommendations.</p><a href="writeups/edtech-assessment.html">Read the web application assessment</a></article>
 <article><h3>External Network Security Assessment | 22 Public IP Addresses</h3><p>Conducted an authorized external network security assessment covering 22 public IP addresses associated with a restaurant chain. Evaluated externally accessible services, reviewed the exposed attack surface, and investigated potential security risks. No externally reachable services were confirmed within the assessed scope.</p><a href="writeups/restaurant-chain-pentest.html">Read the network assessment</a></article>
+</div>
+<h3 class="group" id="demos">Live demos</h3>
+<p class="note">Two independent practice projects on mobile security. Both run in your browser, with nothing to install.</p>
+<div class="cards">
+<article><h3>Link and QR Code Checker</h3><p>Examines a link or QR code for common phishing signs, such as look-alike names, hidden destinations and risky downloads, and explains each one. The link is never opened or sent anywhere.</p><a class="try" href="demos/link-checker.html">Try the link checker</a></article>
+<article><h3>Mobile Alert Triage Simulation</h3><p>A short, simulated security operations shift. Review the evidence behind six mobile alerts, separate real threats from false alarms, and choose the first response. Feedback includes MITRE ATT&amp;CK references.</p><a class="try" href="demos/alert-triage.html">Start the simulation</a></article>
 </div></div></section>
 <section id="education" class="band purple"><div class="inner">
 <h2>Education</h2>
