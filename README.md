@@ -51,7 +51,7 @@ The site itself is a skill demonstration:
 │   ├── song.js                         # The tune. Change the music here
 │   ├── story.js                        # Plays the music and draws the cable
 │   ├── game.js                         # Crack the Code, the homepage game
-│   ├── nav.js                          # The menu: a control room with sound bars, and the back-to-top arrow
+│   ├── nav.js                          # The menu: a control room with sound bars, and the back-to-top arrow on wider screens
 │   ├── flight.js                       # The plane on the experience page
 │   ├── scenes.css                      # The drawings and their movement
 │   ├── badge.jpg                       # Portrait on the security pass in the first screen

@@ -5,6 +5,13 @@ All notable changes to this portfolio are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.13.0] — 2026-12-24
+
+### Changed
+- On phones, Menu and music are one joined button, so less of the text is covered
+- On phones, the way back to the top is Home in the menu and a link at the end of the page
+- The menu has more space on phones, and no button looks selected when it opens
+
 ## [2.12.0] — 2026-12-24
 
 ### Added

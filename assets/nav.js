@@ -1,5 +1,5 @@
 // The Menu button opens the control room, a wall with a picture of every section.
-// Sound bars play on the section you came from. An arrow leads back to the top after the first screen.
+// Sound bars play on the section you came from. On wider screens an arrow leads back to the top.
 (() => {
   const menu = document.getElementById('menu'), wall = document.getElementById('wall'), up = document.getElementById('up');
   const links = [...wall.querySelectorAll('li a')];
@@ -34,6 +34,7 @@
     const here = current();
     links.forEach((link, i) => { if (i === here) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); });
     wall.showModal();
+    wall.querySelector('h2').focus(); // Otherwise phones draw a ring around the first button.
     wall.scrollTop = 0;
   });
   wall.addEventListener('click', (event) => { if (event.target.closest('a, button')) wall.close(); });
