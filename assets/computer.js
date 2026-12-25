@@ -70,10 +70,7 @@ const switches = [...document.querySelectorAll('.sound')], sections = [...docume
 
 const music = createMusic({
   // The section in the middle of the screen decides which instrument plays the melody.
-  section: () => sections.findLastIndex((section) => {
-    const { top, left } = section.getBoundingClientRect();
-    return top < innerHeight / 2 && left < innerWidth / 2;
-  }),
+  section: () => sections.findLastIndex((section) => section.getBoundingClientRect().top < innerHeight / 2),
   // The keyboard plays along.
   onNote(pitch) {
     const key = pianoKeys[whiteKey(pitch) + (pitch >= 72 ? 7 : 0)];

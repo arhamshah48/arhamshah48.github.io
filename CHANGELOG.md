@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.11.0 (2026-12-25)
+
+### Changed
+- Phones scroll from section to section again. Turning pages with a sideways swipe got in the way of the Experience and Education cards, which use the same swipe.
+
 ## 3.10.0 (2026-12-25)
 
 ### Added

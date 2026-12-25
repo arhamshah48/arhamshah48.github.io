@@ -8,13 +8,6 @@
   // The section on the screen. One that the visitor chose counts while its top is in view.
   // The last one counts once the page can scroll no further.
   function current() {
-    const main = document.querySelector('main');
-    if (main.scrollWidth > main.clientWidth + 1) { // On phones the sections stand side by side.
-      const lefts = sections.map((section) => section.getBoundingClientRect().left);
-      const chosen = links.findIndex((link) => link.hash === location.hash);
-      if (Math.abs(lefts[chosen]) < innerWidth / 2) return chosen;
-      return sections.findIndex((section, i) => section.parentElement === main && Math.abs(lefts[i]) < innerWidth / 2);
-    }
     const tops = sections.map((section) => section.getBoundingClientRect().top);
     const chosen = links.findIndex((link) => link.hash === location.hash);
     if (tops[chosen] > -80 && tops[chosen] < innerHeight - 80) return chosen;

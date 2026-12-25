@@ -176,7 +176,7 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 @media (min-height:541px){
 .pin{height:100vh;height:100svh}
 }
-.totop,.onward,#steps{display:none}
+.totop{display:none}
 .totop a{font-weight:700;text-underline-offset:3px}
 
 /* The menu button and the arrow keep one place all the way down the page. */
@@ -268,24 +268,13 @@ html:has(#wall[open]){overflow:hidden}
 @media (max-width:760px){
 @media (min-height:541px){
 html,body{height:100%;overflow:hidden}
-/* The sections stand side by side, one page each. Sizes inside them use cqh, a part of main, because on some phones vh
-   counts the space behind the browser's own bars. */
-main{height:100vh;height:100dvh;container-type:size;display:flex;overflow:auto hidden;scroll-snap-type:x mandatory;overscroll-behavior:none;scrollbar-width:none}
-main>section{flex:none;width:100%;height:100%;min-height:0;scroll-snap-stop:always}
-main>section:not(#intro){overflow:hidden auto}
-.pin{height:100%;min-height:100%}
-#steps{position:fixed;inset:0 0 auto;z-index:4;display:flex;gap:5px;padding:0 20px;color:var(--ink)}
-#steps.light{color:#fff}
-#steps a{flex:1;height:24px;display:flex;align-items:center}
-#steps a:before{content:'';flex:1;height:4px;border-radius:2px;background:currentColor;opacity:.25;transition:opacity .2s}
-#steps .seen:before{opacity:1}
-#steps a:focus-visible{outline-offset:-3px}
-.panel:before{display:none}
-.onward{display:flex;align-items:center;gap:5px;margin-right:auto;font-size:16px;font-weight:700;text-decoration:none}
-.onward svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+/* Sizes inside the sections use cqh, a part of main, because on some phones vh counts the space behind the browser's
+   own bars. */
+main{height:100vh;height:100dvh;container-type:size;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:none}
+main>section,.pin{height:100%;min-height:100%}
 .film{width:max(112%,min(150%,76cqh))}
 }
-main>section>.inner{justify-content:flex-start;padding-top:26px;padding-bottom:18px}
+main>section>.inner{justify-content:flex-start;padding-top:18px;padding-bottom:18px}
 section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;padding-right:126px;font-size:clamp(23px,6.6vw,30px)}
 .heading{display:block}
 .heading h2{margin:0}
@@ -309,7 +298,7 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 #skills dt{font-size:20px}
 #skills dd{font-size:clamp(14px,2.4cqh,18px)}
 /* The first screen */
-#intro>.hero{padding-top:26px;padding-bottom:0}
+#intro>.hero{padding-top:18px;padding-bottom:0}
 .hero .copy{align-self:start;padding:0;gap:clamp(8px,1.6cqh,16px)}
 .about{gap:clamp(6px,1.2cqh,12px)}
 .badge{max-width:calc(100vw - 122px);gap:min(3vw,12px);padding:5px 12px 5px 28px;border-radius:12px}
@@ -331,7 +320,7 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 #options{gap:6px;padding:7px}
 #options button{gap:3px;font-size:clamp(11.5px,3.3vw,15px);line-height:1.1}
 #options svg{width:clamp(22px,4.4cqh,34px);height:clamp(22px,4.4cqh,34px);padding:4px}
-.open .stage{inset:calc(clamp(50px,10cqh,76px) + 48px) 14px 0;padding-bottom:16px}
+.open .stage{inset:calc(clamp(50px,10cqh,76px) + 40px) 14px 0;padding-bottom:16px}
 .topic>div{gap:4px;padding:10px 14px 12px}
 .say,.ask b{font-size:19px}
 #game{gap:9px;padding:12px 14px}
@@ -352,7 +341,7 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .totop a{font-weight:700}
 .skyline{height:170px}
 #up{display:none}
-.corner{top:26px;right:20px;gap:6px;flex-direction:row-reverse}
+.corner{top:18px;right:20px;gap:6px;flex-direction:row-reverse}
 #menu{height:46px;padding:0 13px;font-size:16px}
 #menu svg{display:none}
 .corner .sound{width:46px;height:46px}
