@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.14.0 (2026-12-25)
+
+### Changed
+- The film at the end of the homepage uses the video's own pixels and colours, without the extra sharpening, and shows the whole wave: turning round, waving, lowering the hand and smiling. 127 pictures in 4.2 seconds.
+
 ## 3.13.0 (2026-12-25)
 
 ### Changed
