@@ -24,10 +24,10 @@ export function loadingOrder() {
 function start() {
   const section = document.getElementById('contact'), film = section.querySelector('.film'), canvas = film.querySelector('canvas');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
-  // Phones get smaller pictures, which are quicker to load and use less memory.
-  const small = matchMedia('(max-width: 760px)').matches, folder = small ? 'desk/small' : 'desk';
-  if (small) { canvas.width = 1078; canvas.height = 660; }
+  // The pictures have the size of the video. Large screens get a larger canvas, and the browser enlarges them well.
+  if (matchMedia('(max-width: 760px)').matches) { canvas.width = 1176; canvas.height = 720; }
   const paper = canvas.getContext('2d'), still = film.querySelector('img'), pictures = [];
+  paper.imageSmoothingQuality = 'high';
   let here = false, ready = false, time = 0, before = 0, waiting = 0, drawn = null;
 
   // The loaded picture closest to the one that should be on the screen.
@@ -79,7 +79,7 @@ function start() {
       while (order.length) {
         const n = order.shift(), picture = new Image();
         // The version keeps a browser from mixing these with older pictures it has stored.
-        picture.src = new URL(`${folder}/${String(n).padStart(3, '0')}.webp?v=3.14`, import.meta.url).href;
+        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.15`, import.meta.url).href;
         await picture.decode().then(() => { pictures[n] = picture; if (n === 0) show(0); }, () => {}); // A missing one is skipped.
         left -= 1;
         // Every second picture is enough to start.
