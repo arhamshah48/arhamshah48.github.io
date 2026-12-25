@@ -11,7 +11,7 @@
     const tops = sections.map((section) => section.getBoundingClientRect().top);
     const chosen = links.findIndex((link) => link.hash === location.hash);
     if (tops[chosen] > -80 && tops[chosen] < innerHeight - 80) return chosen;
-    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return sections.length - 1;
+    if (sections.at(-1).getBoundingClientRect().bottom <= innerHeight + 2) return sections.length - 1;
     const line = Math.min(innerHeight * 0.4, 280);
     let found = -1;
     tops.forEach((top, i) => {
@@ -24,7 +24,7 @@
   // The pictures are copies of drawings already on the page, made the first time the wall opens.
   const pictures = [
     ['#projects .clip'], ['#demos .clip', '250 0 270 170'], ['#experience .clip'], ['#education .clip'],
-    ['#experience .card + .card .clip', '430 395 460 290', 'xMinYMid slice'], ['#contact .portrait', '0 -8 800 480', 'xMidYMin'],
+    ['#experience .card + .card .clip', '430 395 460 290', 'xMinYMid slice'], ['#contact .portrait', '60 0 680 560'],
   ];
   function build() {
     links.forEach((link, i) => {
@@ -48,6 +48,6 @@
   wall.addEventListener('click', (event) => { if (event.target.closest('a, button')) wall.close(); });
   menu.hidden = false;
 
-  new IntersectionObserver(([first]) => up.classList.toggle('on', !first.isIntersecting && scrollY > 0), { rootMargin: '-25% 0px 0px' })
+  new IntersectionObserver(([first]) => up.classList.toggle('on', !first.isIntersecting && first.boundingClientRect.top < 0), { rootMargin: '-25% 0px 0px' })
     .observe(document.getElementById('intro'));
 })();

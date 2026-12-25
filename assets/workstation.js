@@ -152,7 +152,24 @@ switches.forEach((button) => button.addEventListener('click', () => {
 }));
 document.querySelector('.panel .sound').hidden = false;
 
+// Until a key is pressed I stand in front of the screen. Closing the program brings me back.
+const intro = $('intro'), screen = $('screen');
+function close() {
+  const pressed = keys.find((key) => key.getAttribute('aria-pressed') === 'true');
+  intro.classList.remove('running');
+  screen.inert = true;
+  keys.forEach((key) => key.setAttribute('aria-pressed', 'false'));
+  open(keys[0].dataset.run);
+  pressed?.focus({ preventScroll: true });
+}
+$('close').addEventListener('click', close);
+intro.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !screen.inert) close();
+});
+
 function press(key) {
+  intro.classList.add('running');
+  screen.inert = false;
   keys.forEach((other) => other.setAttribute('aria-pressed', String(other === key)));
   if (key.dataset.run === 'game') play();
   else open(key.dataset.run);
@@ -162,12 +179,12 @@ keys.forEach((key, i) => {
   key.addEventListener('click', () => {
     music.key(i);
     press(key);
+    if (innerHeight < 541) screen.scrollIntoView({ block: 'nearest' }); // A phone on its side.
     if (!still.matches) {
       key.querySelector('.tone').animate([{ opacity: 0, transform: 'none' }, { opacity: 1, offset: 0.2 },
         { opacity: 0, transform: 'translate(14px,-90px) rotate(14deg)' }], { duration: 1100, easing: 'ease-out' });
     }
-    $('screen').scrollIntoView({ block: 'nearest' });
   });
 });
-press(keys[0]);
+close();
 result.setAttribute('aria-live', 'polite'); // Set after the first result, which nobody asked for.

@@ -2,6 +2,19 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.2.0 (2026-12-25)
+
+### Added
+- Every homepage section is exactly one screen, on phones, tablets and computers. Scrolling settles on one section at a time.
+
+### Changed
+- New first screen: I stand at a piano as wide as the page. A pressed key frees the screen behind me for its program, and closing it brings me back.
+- My portrait at the end is a video call, with my keyboard and coffee in the room
+- On phones the menu button sits at the top right, clear of the piano
+
+### Removed
+- The security pass with my name, and its picture
+
 ## 3.1.1 (2026-12-25)
 
 ### Changed
