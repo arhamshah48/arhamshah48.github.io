@@ -27,7 +27,7 @@ index.html, experience.html, education.html, skills.html, 404.html
 assets/      Homepage styles, drawings, menu and the resume
   computer.js        The homepage computer: its menu, the music and the game, Spot the scam
   scam-rounds.js     The messages in the game
-  chair.js           Me on the turning chair at the end of the homepage, drawn with WebGL
+  film.js, film/     Me at my desk at the end of the homepage, a film that moves with the scroll
   song.js, music.js  The tune, and the code that plays it without audio files
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker
@@ -87,7 +87,7 @@ python3 -m unittest discover -s python/tests
 node --test
 ```
 
-The first command tests the Python tools. The second tests the game's rounds, the turning chair, tune, link checker and HeaderHound rules, and needs Node 22 or later. Neither needs any packages.
+The first command tests the Python tools. The second tests the game's rounds, the film, tune, link checker and HeaderHound rules, and needs Node 22 or later. Neither needs any packages.
 
 ## Deployment
 

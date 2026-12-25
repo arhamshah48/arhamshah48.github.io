@@ -24,14 +24,14 @@
   // The pictures are copies of drawings already on the page, made the first time the wall opens.
   const pictures = [
     ['#projects .clip'], ['#demos .clip', '250 0 270 170'], ['#experience .clip'], ['#education .clip'],
-    ['#experience .card + .card .clip', '430 395 460 290', 'xMinYMid slice'], ['#contact .portrait', '60 60 680 470'],
+    ['#experience .card + .card .clip', '430 395 460 290', 'xMinYMid slice'], ['#contact .film img'],
   ];
   function build() {
     links.forEach((link, i) => {
       const [from, view, fit = 'xMidYMid slice'] = pictures[i], picture = document.querySelector(from).cloneNode(true);
       ['id', 'role', 'aria-label'].forEach((name) => picture.removeAttribute(name));
       picture.setAttribute('aria-hidden', 'true');
-      picture.classList.remove('away', 'portrait');
+      picture.classList.remove('away');
       if (view) { picture.setAttribute('viewBox', view); picture.setAttribute('preserveAspectRatio', fit); }
       link.querySelector('.shot').append(picture);
     });

@@ -164,19 +164,21 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 #contact .inner{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding-bottom:12vh}
 #contact h2{margin:0}
 #contact .copy p{max-width:18em}
-/* My desk, and me on the chair in front of it. chair.js draws the turning chair in place of the still picture. */
-.desk{position:relative;height:min(72vh,680px,44vw);min-height:0}
-.portrait,.desk canvas{position:absolute;inset:0;width:100%;height:100%}
-.desk canvas{visibility:hidden}
+/* The film of me at my desk. film.js draws it over the last picture. */
+.film{position:relative;box-sizing:border-box;width:100%;aspect-ratio:4/3;max-height:74vh;min-height:0;overflow:hidden;background:#8a6a48;border:3px solid var(--ink);border-radius:18px}
+.film img,.film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%}
+.film canvas{visibility:hidden}
 .live canvas{visibility:visible}
-.live .still{display:none}
-/* The section holds still on one screen while the scroll turns the chair. */
+@media (max-height:500px){
+.film img,.film canvas{object-position:42% 4%}
+}
+/* The section holds still on one screen while the scroll moves the film. */
 .pin{position:relative;flex:none;box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .pin>.inner{flex:1;width:100%}
 @media (min-height:541px){
 .pin{height:100vh;height:100svh}
-main>.turns{height:190vh;height:190svh;scroll-snap-stop:always}
-.turns .pin{position:sticky;top:0}
+main>.holds{height:190vh;height:190svh;scroll-snap-stop:always}
+.holds .pin{position:sticky;top:0}
 }
 .totop{display:none}
 .totop a{font-weight:700;text-underline-offset:3px}
@@ -270,8 +272,8 @@ html:has(#wall[open]){overflow:hidden}
 html,body{height:100%;overflow:hidden}
 main{height:100vh;height:100dvh;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:none}
 main>section,.pin{height:100%;min-height:100%}
-main>.turns{height:190%}
-.turns .pin{height:100vh;height:100dvh;min-height:0}
+main>.holds{height:190%}
+.holds .pin{height:100vh;height:100dvh;min-height:0}
 }
 main>section>.inner{justify-content:flex-start;padding-top:18px;padding-bottom:16px}
 section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;padding-right:126px;font-size:clamp(23px,6.6vw,30px)}
@@ -333,7 +335,8 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .keys{grid-template-columns:repeat(10,1fr);height:clamp(44px,9vh,90px)}
 .keys i:nth-child(n+11){display:none}
 /* The last screen */
-.desk{height:100%}
+.film{aspect-ratio:auto;height:100%;max-height:none;border-radius:14px}
+.film img,.film canvas{object-position:28% 30%}
 #contact .copy{gap:10px}
 #contact .copy h2{margin:0}
 #contact .copy p{max-width:none;font-size:16px;line-height:1.35}
