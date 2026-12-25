@@ -2,6 +2,19 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.1.0 (2026-12-25)
+
+### Added
+- The homepage keys are a piano again. Each key plays its note and runs its code.
+- A new tune, original and in a major key, with a light swing. It starts with the first key a visitor plays, changes instrument from section to section, and the piano plays along.
+- A sound switch on the piano, which follows the page once the music has started
+- Short jingles in Spot the attack
+- Tests for the tune
+
+### Changed
+- The coffee cup moved from the computer to the piano beside my portrait
+- The piano is back in my portrait and on the page-not-found page, and some notes are back on the experience page
+
 ## 3.0.0 (2026-12-25)
 
 A new homepage after feedback from visitors: more security, less music, less text and less than half the scrolling.

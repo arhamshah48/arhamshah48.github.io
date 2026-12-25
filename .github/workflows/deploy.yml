@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - name: Python tools
         run: python3 -m unittest discover -s python/tests
-      - name: Homepage checks, link checker and HeaderHound rules
+      - name: Homepage, link checker and HeaderHound
         run: node --test
 
   deploy:

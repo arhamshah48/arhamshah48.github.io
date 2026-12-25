@@ -1,6 +1,6 @@
 # Arham Shah: Cybersecurity Portfolio
 
-The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with a small computer: each key runs a short security check and shows its code.
+The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with a small computer and a piano: each key plays a note, runs a short security check and shows its code.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
@@ -26,7 +26,8 @@ Both assessments were authorized team projects at York University, carried out u
 index.html, experience.html, education.html, skills.html, 404.html
 assets/      Homepage styles, drawings, menu and the resume
   checks.js          The checks behind the homepage keys
-  workstation.js     The homepage computer and its game, Spot the attack
+  workstation.js     The homepage computer, its piano keys and its game, Spot the attack
+  song.js, music.js  The tune, and the code that plays it without audio files
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker
   python-worker.js   Runs the Python tools with Pyodide
@@ -39,7 +40,7 @@ writeups/    Case studies and their step-by-step replays
 
 - **One copy of the Python code.** The browser loads the same files that run in a terminal and in the tests.
 - **Workers for heavy tasks.** Python and PostgreSQL run in Web Workers, so the page stays responsive. A task that runs too long is stopped and the worker is restarted.
-- **Rules kept apart from pages.** The homepage checks, link checker and HeaderHound rules are plain modules that don't touch the page, so they can be tested with Node.
+- **Rules kept apart from pages.** The homepage checks, tune, link checker and HeaderHound rules are plain modules that don't touch the page, so they can be tested with Node.
 
 ## Security
 
@@ -85,7 +86,7 @@ python3 -m unittest discover -s python/tests
 node --test
 ```
 
-The first command tests the Python tools. The second tests the homepage checks, link checker and HeaderHound rules, and needs Node 22 or later. Neither needs any packages.
+The first command tests the Python tools. The second tests the homepage checks, tune, link checker and HeaderHound rules, and needs Node 22 or later. Neither needs any packages.
 
 ## Deployment
 

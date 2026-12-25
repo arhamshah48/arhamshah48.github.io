@@ -11,6 +11,7 @@
 | Homepage styles | `assets/home.css`, and `assets/scenes.css` for the drawings |
 | Case study styles | `writeups/case-study.css` and `writeups/replay.css` |
 | Homepage keys | `assets/checks.js`, with a test for each new check. Keep each function short, because the screen shows its code |
+| Music | `assets/song.js` for the notes, `assets/music.js` for the instruments |
 | Rounds of Spot the attack | `assets/spot-rounds.js` |
 | Detection rules | `python/`, `demos/link-rules.js` or `tools/header-rules.js`, with a test for each new rule |
 

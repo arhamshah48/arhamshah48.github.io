@@ -1,6 +1,8 @@
-// The computer on the homepage. Each key opens a small program, shows its source and runs it on the text in the box.
+// The computer on the homepage. Each piano key plays its note, opens a small program, shows its source and runs it on the
+// text in the box.
 import { $, el } from '../demos/ui.js';
 import { CHECKS, runCheck } from './checks.js';
+import { createMusic, whiteKey } from './music.js';
 import { ROUNDS } from './spot-rounds.js';
 
 const PLAYED = 5; // Rounds in one game.
@@ -92,6 +94,7 @@ function play() {
     function choose(line) {
       const right = line === attack;
       if (right) score += 1;
+      music[right ? 'right' : 'wrong']();
       buttons.forEach((button) => {
         button.disabled = true;
         if (button.textContent === attack) button.classList.add('attack');
@@ -108,6 +111,7 @@ function play() {
   }
 
   function finish() {
+    music.finish();
     show(el('p', { class: 'score', tabindex: -1 }, `You spotted ${score} of ${PLAYED}.`),
       el('p', {}, score === PLAYED ? 'Nothing got past you.' : 'Real logs have millions of lines, so good rules do the first pass.'),
       el('p', { class: 'after' }, el('button', { type: 'button', class: 'next', onclick: play }, 'Play again'),
@@ -120,17 +124,48 @@ function play() {
   ask(0);
 }
 
-// ---------------------------------------------------------------- the keys
+// ---------------------------------------------------------------- the keys and the music
+
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+let watching = false;
+const switches = [...document.querySelectorAll('.sound')], sections = [...document.querySelectorAll('main > section')];
+
+const music = createMusic({
+  // The section in the middle of the screen decides which instrument plays the melody.
+  section: () => sections.findLastIndex((section) => section.getBoundingClientRect().top < innerHeight / 2),
+  // The piano plays along.
+  onNote(pitch) {
+    const key = keys[whiteKey(pitch)];
+    if (key && !still.matches) key.querySelector('svg').animate([{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], 260);
+  },
+  // Once there is music, a second switch follows the page whenever the one on the piano is out of sight.
+  onStart() {
+    if (watching) return;
+    watching = true;
+    new IntersectionObserver(([{ isIntersecting }]) => { document.querySelector('.corner .sound').hidden = isIntersecting; })
+      .observe(document.querySelector('.panel'));
+  }
+});
+switches.forEach((button) => button.addEventListener('click', () => {
+  const on = music.toggle();
+  switches.forEach((other) => other.setAttribute('aria-checked', String(on)));
+}));
+document.querySelector('.panel .sound').hidden = false;
 
 function press(key) {
   keys.forEach((other) => other.setAttribute('aria-pressed', String(other === key)));
   if (key.dataset.run === 'game') play();
   else open(key.dataset.run);
 }
-keys.forEach((key) => {
+keys.forEach((key, i) => {
   key.disabled = false;
   key.addEventListener('click', () => {
+    music.key(i);
     press(key);
+    if (!still.matches) {
+      key.querySelector('.tone').animate([{ opacity: 0, transform: 'none' }, { opacity: 1, offset: 0.2 },
+        { opacity: 0, transform: 'translate(14px,-90px) rotate(14deg)' }], { duration: 1100, easing: 'ease-out' });
+    }
     $('screen').scrollIntoView({ block: 'nearest' });
   });
 });
