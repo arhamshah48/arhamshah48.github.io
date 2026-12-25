@@ -26,8 +26,8 @@ function start() {
   const section = document.getElementById('contact'), film = section.querySelector('.film'), canvas = film.querySelector('canvas');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
   // Phones get smaller pictures, which are quicker to load and use less memory.
-  const small = matchMedia('(max-width: 760px)').matches, folder = small ? 'film/small' : 'film';
-  if (small) { canvas.width = 980; canvas.height = 600; }
+  const small = matchMedia('(max-width: 760px)').matches, folder = small ? 'desk/small' : 'desk';
+  if (small) { canvas.width = 1176; canvas.height = 720; }
   const paper = canvas.getContext('2d'), pictures = [];
   section.classList.add('holds');
   let shown = null, waiting = 0, drawn = null;

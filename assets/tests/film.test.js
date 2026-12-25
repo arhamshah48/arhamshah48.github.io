@@ -25,7 +25,7 @@ test('scrolling down never plays the film backwards', () => {
 test('every picture exists and loads once', () => {
   assert.deepEqual(loadingOrder().sort((a, b) => a - b), Array.from({ length: FRAMES }, (_, n) => n));
   for (let n = 0; n < FRAMES; n += 1) {
-    for (const folder of ['film', 'film/small']) {
+    for (const folder of ['desk', 'desk/small']) {
       assert.ok(existsSync(new URL(`../${folder}/${String(n).padStart(2, '0')}.webp`, import.meta.url)), `${folder} ${n}`);
     }
   }

@@ -27,7 +27,7 @@ index.html, experience.html, education.html, skills.html, 404.html
 assets/      Homepage styles, drawings, menu and the resume
   computer.js        The homepage computer: its menu, the music and the game, Spot the scam
   scam-rounds.js     The messages in the game
-  film.js, film/     Me at my desk at the end of the homepage, a film that moves with the scroll
+  film.js, desk/     Me at my desk at the end of the homepage, a film that moves with the scroll
   song.js, music.js  The tune, and the code that plays it without audio files
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker
