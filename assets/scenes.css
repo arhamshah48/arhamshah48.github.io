@@ -42,8 +42,6 @@
 @keyframes dim{50%{opacity:.3}}
 @keyframes bob{50%{transform:translateY(5px)}}
 @keyframes tap{50%{transform:rotate(5deg)}}
-@keyframes rise{0%{transform:translate(0,30px);opacity:0}15%{opacity:1}75%{opacity:1}100%{transform:translate(24px,-190px);opacity:0}}
-@keyframes thump{50%{transform:scale(1.14)}}
 @keyframes press{0%,12%,100%{transform:none}6%{transform:translateY(7px)}}
 @keyframes steam{0%{opacity:0;transform:translateY(8px)}50%{opacity:.9}100%{opacity:0;transform:translateY(-8px)}}
 @keyframes started{0%,64%{opacity:0}66%,97%{opacity:1}100%{opacity:0}}
@@ -60,7 +58,7 @@
 @keyframes pop{0%,31%{transform:scale(0)}35%,97%{transform:scale(1)}100%{transform:scale(0)}}
 @keyframes march{to{stroke-dashoffset:-42}}
 .cover{transform:scaleX(0);transform-origin:right;transform-box:fill-box}
-.thump,.pop{transform-box:fill-box;transform-origin:center}
+.pop{transform-box:fill-box;transform-origin:center}
 .eq{transform-box:fill-box;transform-origin:bottom}
 .beam{transform-origin:880px 372px}
 .pulse{stroke-dasharray:1}
@@ -74,8 +72,6 @@
 .bob{animation:bob 1.76s ease-in-out infinite}
 .tapA{animation:tap .44s ease-in-out infinite}
 .tapB{animation:tap .58s ease-in-out -.2s infinite}
-.rise{animation:rise 4.8s ease-out infinite}
-.thump{animation:thump .88s ease-in-out infinite}
 .press{animation:press 4.2s ease-in-out infinite}
 .steam{animation:steam 2.6s ease-in-out infinite}
 .started{animation:started 14s linear infinite}
@@ -91,7 +87,6 @@
 .call{animation:call 6s ease-in-out infinite}
 .pop{animation:pop 13s ease-out infinite}
 .march{animation:march 2.4s linear infinite}
-.invite{animation:hover 3s ease-in-out infinite}
 @keyframes type0{0%,2.14%{transform:scaleX(1);animation-timing-function:steps(15)}10.35%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type0{animation:type0 14s infinite}
 @keyframes type1{0%,10.35%{transform:scaleX(1);animation-timing-function:steps(22)}22.38%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type1{animation:type1 14s infinite}
 @keyframes type2{0%,22.38%{transform:scaleX(1);animation-timing-function:steps(23)}34.96%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type2{animation:type2 14s infinite}

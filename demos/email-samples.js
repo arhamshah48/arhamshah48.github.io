@@ -76,13 +76,13 @@ Authentication-Results: mx.maplebridge.example;
 Return-Path: <news@riverside-library.example>
 From: "Riverside Library" <news@riverside-library.example>
 To: jordan@maplebridge.example
-Subject: March events: piano recital and book club
+Subject: March events: coding club and book club
 Date: Mon, 9 Mar 2026 14:05:15 +0000
 MIME-Version: 1.0
 Content-Type: text/html; charset="utf-8"
 
 <html><body><h2>March at the library</h2>
-<p>Join us for a piano recital on Saturday the 21st, and the book club on the 26th.</p>
+<p>Join us for the coding club on Saturday the 21st, and the book club on the 26th.</p>
 <p><a href="https://riverside-library.example/events">See all events</a></p>
 <p><a href="https://riverside-library.example/unsubscribe">Unsubscribe</a></p></body></html>
 `

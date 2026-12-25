@@ -1,29 +1,37 @@
 // The Menu button opens the control room, a wall with a picture of every section.
-// Sound bars play on the section you came from. On wider screens an arrow leads back to the top.
+// A red light marks the section you came from. On wider screens an arrow leads back to the top.
 (() => {
   const menu = document.getElementById('menu'), wall = document.getElementById('wall'), up = document.getElementById('up');
   const links = [...wall.querySelectorAll('li a')];
   const sections = links.map((link) => document.querySelector(link.hash));
 
-  // The section on the screen. The last one counts once the page can scroll no further.
+  // The section on the screen. One that the visitor chose counts while its top is in view.
+  // The last one counts once the page can scroll no further.
   function current() {
+    const tops = sections.map((section) => section.getBoundingClientRect().top);
+    const chosen = links.findIndex((link) => link.hash === location.hash);
+    if (tops[chosen] > -80 && tops[chosen] < innerHeight - 80) return chosen;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2) return sections.length - 1;
     const line = Math.min(innerHeight * 0.4, 280);
     let found = -1;
-    sections.forEach((section, i) => { if (section.getBoundingClientRect().top <= line) found = i; });
-    return found >= 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2 ? sections.length - 1 : found;
+    tops.forEach((top, i) => {
+      const inside = i > 0 && sections[i - 1].contains(sections[i]); // Education is a card in the experience section.
+      if (top <= line && !inside) found = i;
+    });
+    return found;
   }
 
   // The pictures are copies of drawings already on the page, made the first time the wall opens.
   const pictures = [
-    ['#facts .portrait', '-40 -8 880 550'], ['#experience .clip'], ['#education .clip'], ['#experience .card + .card .clip', '430 395 460 290'],
-    ['#projects .clip'], ['#demos .clip', '250 0 270 170'], ['#safe', '-70 -32 500 294'], ['#contact .art', '330 330 640 400'],
+    ['#projects .clip'], ['#demos .clip', '250 0 270 170'], ['#experience .clip'], ['#education .clip'],
+    ['#experience .card + .card .clip', '430 395 460 290'], ['#contact .portrait', '-40 -8 880 550'],
   ];
   function build() {
     links.forEach((link, i) => {
       const [from, view] = pictures[i], picture = document.querySelector(from).cloneNode(true);
       ['id', 'role', 'aria-label'].forEach((name) => picture.removeAttribute(name));
       picture.setAttribute('aria-hidden', 'true');
-      picture.classList.remove('away', 'art');
+      picture.classList.remove('away', 'portrait');
       if (view) { picture.setAttribute('viewBox', view); picture.setAttribute('preserveAspectRatio', 'xMidYMid slice'); }
       link.querySelector('.shot').append(picture);
     });

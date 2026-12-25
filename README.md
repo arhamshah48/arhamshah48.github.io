@@ -1,6 +1,6 @@
 # Arham Shah: Cybersecurity Portfolio
 
-The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and five demos that run in the browser.
+The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with a small computer: each key runs a short security check and shows its code.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
@@ -8,6 +8,7 @@ The site is static: plain HTML, CSS and JavaScript, with no framework and no bui
 
 | Project | What it does | Main files |
 |---|---|---|
+| Homepage computer | Six short checks, for sign-ins, links, headers, hidden text, hashes and networks. The code on the screen is the code that runs. | [`assets/checks.js`](assets/checks.js) |
 | Threat Hunter | Finds attacks in sign-in logs with five detection rules, joins the alerts into incidents and maps them to MITRE ATT&CK. Visitors can tune the rules or write one. | [`python/threat_hunter.py`](python/threat_hunter.py) |
 | Email Forensics | Reads a raw email and explains its route, sender checks, links and attachments. | [`python/email_forensics.py`](python/email_forensics.py) |
 | Access Control Lab | Tests Row Level Security policies on a PostgreSQL database with 13 access checks. | [`demos/access-worker.js`](demos/access-worker.js) |
@@ -23,7 +24,9 @@ Both assessments were authorized team projects at York University, carried out u
 
 ```
 index.html, experience.html, education.html, skills.html, 404.html
-assets/      Homepage styles, drawings, music, menu, game and the resume
+assets/      Homepage styles, drawings, menu and the resume
+  checks.js          The checks behind the homepage keys
+  workstation.js     The homepage computer and its game, Spot the attack
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker
   python-worker.js   Runs the Python tools with Pyodide
@@ -36,7 +39,7 @@ writeups/    Case studies and their step-by-step replays
 
 - **One copy of the Python code.** The browser loads the same files that run in a terminal and in the tests.
 - **Workers for heavy tasks.** Python and PostgreSQL run in Web Workers, so the page stays responsive. A task that runs too long is stopped and the worker is restarted.
-- **Rules kept apart from pages.** The link checker and HeaderHound rules are plain modules that don't touch the page, so they can be tested with Node.
+- **Rules kept apart from pages.** The homepage checks, link checker and HeaderHound rules are plain modules that don't touch the page, so they can be tested with Node.
 
 ## Security
 
@@ -45,7 +48,7 @@ writeups/    Case studies and their step-by-step replays
 - **No code from other websites.** Pyodide, PGlite and jsQR are stored in [`demos/vendor`](demos/vendor). Only the font comes from another host, Google Fonts.
 - **Input is treated as text.** Values from logs, emails and headers are added to the page as text, never as HTML.
 - **Visitor-written rules.** Threat Hunter runs a visitor's own Python rule with `exec`. This is acceptable only because it happens in that visitor's browser, in a worker with its network functions switched off. It must never be moved to a server.
-- **No analytics or cookies.** The homepage remembers that the opening screen was shown, in session storage.
+- **No analytics or cookies.** The site stores nothing in the browser.
 
 Please report problems as described in [SECURITY.md](SECURITY.md).
 
@@ -82,7 +85,7 @@ python3 -m unittest discover -s python/tests
 node --test
 ```
 
-The first command tests the Python tools. The second tests the link checker and HeaderHound rules, and needs Node 22 or later. Neither needs any packages.
+The first command tests the Python tools. The second tests the homepage checks, link checker and HeaderHound rules, and needs Node 22 or later. Neither needs any packages.
 
 ## Deployment
 

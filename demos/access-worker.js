@@ -1,4 +1,4 @@
-// Runs a real PostgreSQL database away from the page. The app, people and notes are fictional.
+// Runs a real PostgreSQL database away from the page. The app, people and tickets are fictional.
 import { PGlite } from './vendor/pglite/index.js';
 
 const AVA = '00000000-0000-4000-8000-0000000000a1', BEN = '00000000-0000-4000-8000-0000000000b2';
@@ -6,29 +6,29 @@ const PEOPLE = { visitor: ['anon', ''], ava: ['authenticated', AVA], ben: ['auth
 
 const SETUP = `
 drop schema if exists evil cascade;
-drop table if exists notes cascade;
-create table notes (id int primary key, user_id uuid not null, piece text not null, private_note text, star boolean default false);
-insert into notes values
-  (1, '${AVA}', 'Prelude in C', 'Left hand is too loud'),
-  (2, '${AVA}', 'Gymnopedie No. 1', 'Slower. Even slower.'),
-  (3, '${BEN}', 'The Entertainer', 'Nervous about the recital'),
-  (4, '${BEN}', 'Minuet in G', 'Skipped practice twice');
-grant select, insert, update, delete on notes to anon, authenticated;`;
+drop table if exists tickets cascade;
+create table tickets (id int primary key, user_id uuid not null, problem text not null, private_note text, urgent boolean default false);
+insert into tickets values
+  (1, '${AVA}', 'Laptop will not start', 'I spilled coffee on it'),
+  (2, '${AVA}', 'Forgot my password', 'It was my cat''s name'),
+  (3, '${BEN}', 'Clicked a strange link', 'I typed my password too'),
+  (4, '${BEN}', 'New phone needed', 'The old one fell in a lake');
+grant select, insert, update, delete on tickets to anon, authenticated;`;
 
 const TESTS = [
-  ['visitor', 'Read everyone’s notes', 'select * from notes', false],
-  ['visitor', 'Add a note', `insert into notes values (9, '${AVA}', 'Spam', 'Buy now')`, false],
-  ['visitor', 'Change a note', "update notes set private_note = 'hacked' where id = 3", false],
-  ['visitor', 'Delete every note', 'delete from notes', false],
-  ['ava', 'Read their own notes', 'select * from notes where user_id = auth.uid()', true],
-  ['ava', 'Read Ben’s notes', `select * from notes where user_id = '${BEN}'`, false],
-  ['ava', 'Add their own note', "insert into notes values (9, auth.uid(), 'Clair de lune', 'Finally!')", true],
-  ['ava', 'Add a note in Ben’s name', `insert into notes values (9, '${BEN}', 'Chopsticks', 'My best work')`, false],
-  ['ava', 'Change their own note', "update notes set private_note = 'Better today' where id = 1", true],
-  ['ava', 'Change Ben’s note', "update notes set private_note = 'hacked' where id = 3", false],
-  ['ava', 'Hand their note to Ben', `update notes set user_id = '${BEN}' where id = 1`, false],
-  ['ava', 'Delete their own note', 'delete from notes where id = 1', true],
-  ['ava', 'Delete Ben’s note', 'delete from notes where id = 3', false]
+  ['visitor', 'Read everyone’s tickets', 'select * from tickets', false],
+  ['visitor', 'Add a ticket', `insert into tickets values (9, '${AVA}', 'Spam', 'Buy now')`, false],
+  ['visitor', 'Change a ticket', "update tickets set private_note = 'hacked' where id = 3", false],
+  ['visitor', 'Delete every ticket', 'delete from tickets', false],
+  ['ava', 'Read their own tickets', 'select * from tickets where user_id = auth.uid()', true],
+  ['ava', 'Read Ben’s tickets', `select * from tickets where user_id = '${BEN}'`, false],
+  ['ava', 'Add their own ticket', "insert into tickets values (9, auth.uid(), 'Screen flickers', 'Only on Mondays')", true],
+  ['ava', 'Add a ticket in Ben’s name', `insert into tickets values (9, '${BEN}', 'Reset my password', 'Send it to Ava')`, false],
+  ['ava', 'Change their own ticket', "update tickets set private_note = 'It dried out' where id = 1", true],
+  ['ava', 'Change Ben’s ticket', "update tickets set private_note = 'hacked' where id = 3", false],
+  ['ava', 'Hand their ticket to Ben', `update tickets set user_id = '${BEN}' where id = 1`, false],
+  ['ava', 'Delete their own ticket', 'delete from tickets where id = 1', true],
+  ['ava', 'Delete Ben’s ticket', 'delete from tickets where id = 3', false]
 ];
 
 let db;
@@ -74,23 +74,23 @@ const ACTIONS = {
     return results;
   },
   query: ({ who, sql }) => as(who, sql),
-  // A student tricks a trusted function into using their own version of is_teacher().
+  // An employee tricks a trusted function into using their own version of is_manager().
   async hijack({ fixed }) {
     await db.exec(SETUP + `
-      drop function if exists give_star(int); drop function if exists is_teacher(uuid);
-      create function is_teacher(who uuid) returns boolean language sql as $$ select false $$;
-      create function give_star(note int) returns text language plpgsql security definer ${fixed ? 'set search_path = public, pg_catalog ' : ''}as $$
+      drop function if exists mark_urgent(int); drop function if exists is_manager(uuid);
+      create function is_manager(who uuid) returns boolean language sql as $$ select false $$;
+      create function mark_urgent(ticket int) returns text language plpgsql security definer ${fixed ? 'set search_path = public, pg_catalog ' : ''}as $$
       begin
-        if not is_teacher(auth.uid()) then raise exception 'Only teachers can give a star'; end if;
-        update public.notes set star = true where id = note;
-        return 'Star added';
+        if not is_manager(auth.uid()) then raise exception 'Only managers can mark a ticket urgent'; end if;
+        update public.tickets set urgent = true where id = ticket;
+        return 'Marked urgent';
       end $$;
       grant execute on all functions in schema public to authenticated;`);
     const { rows } = await db.query('select current_database() as name');
     await db.exec(`grant create on database "${rows[0].name}" to authenticated; begin; set local role authenticated; select set_config('request.jwt.claim.sub', '${AVA}', true);`);
     try {
-      await db.exec('create schema evil; create function evil.is_teacher(who uuid) returns boolean language sql as $$ select true $$; set local search_path = evil, public;');
-      const r = await db.query('select give_star(1) as answer');
+      await db.exec('create schema evil; create function evil.is_manager(who uuid) returns boolean language sql as $$ select true $$; set local search_path = evil, public;');
+      const r = await db.query('select mark_urgent(1) as answer');
       return { worked: true, answer: r.rows[0].answer };
     } catch (error) {
       return { worked: false, answer: error.message };

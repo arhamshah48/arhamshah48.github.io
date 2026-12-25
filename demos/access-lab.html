@@ -13,11 +13,11 @@
 <link rel="stylesheet" href="demo.css">
 </head>
 <body class="lab">
-<nav class="topbar"><a href="../index.html#demos">Back to demos</a><a href="../index.html#facts">Arham Shah</a></nav>
+<nav class="topbar"><a href="../index.html#demos">Back to demos</a><a href="../index.html#intro">Arham Shah</a></nav>
 <main class="wrap">
 <p class="tags"><span>PostgreSQL</span><span>SQL</span><span>Access control</span></p>
 <h1>Access Control Lab</h1>
-<p class="intro">A fictional piano school keeps private practice notes. Choose how its database is protected, then watch 13 real queries try to read, change and delete them.</p>
+<p class="intro">A fictional help desk keeps its employees’ tickets private. Choose how its database is protected, then watch 13 real queries try to read, change and delete them.</p>
 <p class="engine" id="status" role="status">Starting…</p>
 <noscript><p>This demo needs JavaScript.</p></noscript>
 
@@ -33,30 +33,30 @@
 <section class="panel">
 <h2>2. Ask the database yourself</h2>
 <p>Pick who is asking and run any query. Every query is undone afterwards, so nothing can break.</p>
-<fieldset><legend>Who is asking?</legend><div class="row inline"><label><input type="radio" name="who" value="visitor" checked> A visitor, not signed in</label><label><input type="radio" name="who" value="ava"> Ava, a student</label><label><input type="radio" name="who" value="ben"> Ben, a student</label></div></fieldset>
+<fieldset><legend>Who is asking?</legend><div class="row inline"><label><input type="radio" name="who" value="visitor" checked> A visitor, not signed in</label><label><input type="radio" name="who" value="ava"> Ava, an employee</label><label><input type="radio" name="who" value="ben"> Ben, an employee</label></div></fieldset>
 <label for="sql">Query</label>
-<textarea id="sql" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off">select id, piece, private_note from notes order by id</textarea>
+<textarea id="sql" rows="3" spellcheck="false" autocapitalize="off" autocomplete="off">select id, problem, private_note from tickets order by id</textarea>
 <div class="row"><button type="button" class="main" id="ask">Run the query</button></div>
 <div id="answer" aria-live="polite"></div>
 </section>
 
 <section class="panel">
 <h2>3. The borrowed name</h2>
-<p>Only teachers can give a gold star. The function that checks this calls <code>is_teacher()</code> without saying which schema it belongs to. Ava makes their own <code>is_teacher()</code> that always says yes, then asks for a star.</p>
+<p>Only managers can mark a ticket urgent. The function that checks this calls <code>is_manager()</code> without saying which schema it belongs to. Ava makes their own <code>is_manager()</code> that always says yes, then marks a ticket urgent.</p>
 <pre>create schema evil;
-create function evil.is_teacher(who uuid) returns boolean
+create function evil.is_manager(who uuid) returns boolean
   language sql as $$ select true $$;
 set search_path = evil, public;
-select give_star(1);</pre>
+select mark_urgent(1);</pre>
 <div class="row"><button type="button" class="main" id="trick">Try the trick</button><button type="button" id="fix">Fix the function, then try again</button></div>
-<div id="star" aria-live="polite"></div>
+<div id="urgent" aria-live="polite"></div>
 <p class="small">The trick needs an account that can create its own schema, which this lab allows on purpose.</p>
 </section>
 
 <div class="about">
 <section><h2>What this demonstrates</h2><p>Row Level Security lets the database itself decide which rows each person can read or change. One missing or careless policy can block everyone or expose everything, so each rule has to be tested as each kind of user.</p><ul><li>PostgreSQL Row Level Security</li><li>Writing and testing access policies</li><li>Finding and fixing search_path problems</li><li>Explaining technical risk clearly</li></ul></section>
 <section><h2>Why I built this</h2><p>My team’s <a href="../writeups/edtech-assessment.html">web application assessment</a> reported missing access policies and an unfixed <code>search_path</code>. This lab lets you see both ideas in action, with an invented app and invented data.</p></section>
-<section><h2>How it works</h2><p>PostgreSQL itself is compiled to WebAssembly and runs on your device. Each check switches to the visitor’s or student’s database role, runs the query and rolls it back. Sign-in is simulated with the same kind of <code>auth.uid()</code> function that Supabase provides.</p></section>
+<section><h2>How it works</h2><p>PostgreSQL itself is compiled to WebAssembly and runs on your device. Each check switches to the visitor’s or employee’s database role, runs the query and rolls it back. Sign-in is simulated with the same kind of <code>auth.uid()</code> function that Supabase provides.</p></section>
 <section><h2>Limits</h2><p>Thirteen checks cover one table. A real review also covers storage, server code, keys and every other table.</p></section>
 </div>
 <p class="small">This is an independent practice project, separate from the assessment itself and from my work in corporate security.</p>

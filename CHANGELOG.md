@@ -2,6 +2,24 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.0.0 (2026-12-25)
+
+A new homepage after feedback from visitors: more security, less music, less text and less than half the scrolling.
+
+### Added
+- A computer on the first screen. Each key runs a short security check, shows its code and answers again as you type.
+- Spot the attack, a game that hides one attack among four log lines
+- HeaderHound among the demos on the homepage
+- Tests for the homepage checks and game rounds
+
+### Changed
+- Experience and education share one section, and phones show those cards side by side
+- The Access Control Lab protects a help desk instead of a piano school
+
+### Removed
+- The opening screen, the tune, the piano and the musical game
+- The musical notes on the experience page and the page-not-found page
+
 ## 2.16.2 (2026-12-24)
 
 ### Removed
