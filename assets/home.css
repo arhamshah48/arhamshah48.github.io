@@ -100,8 +100,9 @@ section{position:relative}
 .keys button{--face:#fff;--edge:#b9b0d6;position:relative;grid-area:1/var(--n);display:flex;align-items:flex-end;gap:9px;min-width:0;height:118px;margin-bottom:7px;padding:0 10px 11px;box-sizing:border-box;color:var(--ink);background:#fff;border:0;border-radius:0 0 10px 10px;box-shadow:0 7px 0 #b9b0d6;font:700 17px/1.1 'Rethink Sans',system-ui,sans-serif;text-align:left;cursor:pointer;touch-action:manipulation;transition:transform .09s,box-shadow .09s}
 .keys svg{flex:none;width:34px;height:34px;padding:5px;box-sizing:border-box;border-radius:8px;background:var(--face);fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .keys span{min-height:34px;display:flex;align-items:center}
-.keys .tone{position:absolute;left:12px;bottom:12px;z-index:3;color:var(--yellow);background:none;opacity:0;pointer-events:none}
+.keys .tone{position:absolute;left:12px;bottom:12px;z-index:3;color:#ff4d64;background:none;opacity:0;pointer-events:none}
 .keys .tone ellipse{fill:currentColor}
+.keys .game .tone{color:var(--yellow)}
 .keys .coral{--face:var(--coral);--edge:#c4604d}
 .keys .yellow{--face:var(--yellow);--edge:#c39f2c}
 .keys .mint{--face:var(--mint);--edge:#4b9886}
