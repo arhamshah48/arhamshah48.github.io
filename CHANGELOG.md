@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.13.0 (2026-12-25)
+
+### Changed
+- A new film at the end of the homepage, made from a second video, with a more natural smile and cleaner edges: 67 pictures in 2 seconds.
+
 ## 3.12.0 (2026-12-25)
 
 ### Changed
