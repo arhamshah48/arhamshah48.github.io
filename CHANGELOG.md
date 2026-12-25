@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.7.1 (2026-12-25)
+
+### Fixed
+- The cutout in the film at the end of the homepage is clean: my face, hands and chair are whole, the desk's edge is straight, and the pictures are larger on phones and computers.
+
 ## 3.7.0 (2026-12-25)
 
 ### Changed
