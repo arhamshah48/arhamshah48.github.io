@@ -88,18 +88,20 @@ function start() {
     play();
   }
 
+  // On phones the page scrolls inside main, and only main itself can tell what is close.
+  const main = section.parentElement, root = getComputedStyle(main).overflowX === 'visible' ? null : main;
   // The pictures load when the visitor is two screens away, not on every visit.
   const near = new IntersectionObserver(([{ isIntersecting }]) => {
     if (!isIntersecting) return;
     near.disconnect();
     load();
-  }, { rootMargin: '200% 0px' });
+  }, { root, rootMargin: '200%' });
   near.observe(section);
   // It starts when more than half of it is on the screen, and rewinds once it is out of sight.
-  new IntersectionObserver(([{ intersectionRatio, isIntersecting }]) => {
+  new IntersectionObserver(([{ intersectionRatio }]) => {
     here = intersectionRatio > 0.55;
     if (here) play();
-    else if (!isIntersecting) rewind();
-  }, { threshold: [0, 0.56] }).observe(film);
+    else if (intersectionRatio < 0.05) rewind(); // The page next to it on a phone touches its edge.
+  }, { threshold: [0, 0.05, 0.56] }).observe(film);
 }
 if (globalThis.document) start();

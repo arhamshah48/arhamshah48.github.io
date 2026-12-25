@@ -2,6 +2,17 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.10.0 (2026-12-25)
+
+### Added
+- On phones the sections are pages that turn with a swipe, sideways or up. Bars at the top show which page is open and lead to the others.
+
+### Changed
+- The coffee mug next to the computer is gone.
+
+### Fixed
+- On phones whose browser bars cover part of the page, the last skills were hidden behind the next section.
+
 ## 3.9.0 (2026-12-25)
 
 ### Changed
