@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.12.0 (2026-12-25)
+
+### Changed
+- The film at the end of the homepage is smoother and faster: 87 pictures in 2.2 seconds instead of 52 in 3.6. It leaves out the still start, and begins once about half of its pictures are there.
+
 ## 3.11.0 (2026-12-25)
 
 ### Changed

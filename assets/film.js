@@ -3,16 +3,16 @@
 // see-through background. The last picture is on the page from the start. It stays there with reduced motion, with data
 // saving, and until the others have loaded.
 
-export const FRAMES = 52;
+export const FRAMES = 87;
 
-const LENGTH = 3600; // In milliseconds.
+const LENGTH = 2200; // In milliseconds.
 
 // The number of the picture to show after some time.
 export function pictureAt(time) {
   return Math.min(FRAMES - 1, Math.max(0, Math.floor((time / LENGTH) * FRAMES)));
 }
 
-// The first picture, then every eighth, so that the film can play even if some of the ones in between are missing.
+// Every eighth picture first, then the ones in between, so that the film can start before all of them are there.
 export function loadingOrder() {
   const order = [];
   for (const step of [8, 4, 2, 1]) {
@@ -26,7 +26,7 @@ function start() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
   // Phones get smaller pictures, which are quicker to load and use less memory.
   const small = matchMedia('(max-width: 760px)').matches, folder = small ? 'desk/small' : 'desk';
-  if (small) { canvas.width = 1372; canvas.height = 840; }
+  if (small) { canvas.width = 1078; canvas.height = 660; }
   const paper = canvas.getContext('2d'), still = film.querySelector('img'), pictures = [];
   let here = false, ready = false, time = 0, before = 0, waiting = 0, drawn = null;
 
@@ -74,28 +74,30 @@ function start() {
 
   async function load() {
     const order = loadingOrder();
+    let left = FRAMES;
     const next = async () => {
       while (order.length) {
         const n = order.shift(), picture = new Image();
         // The version keeps a browser from mixing these with older pictures it has stored.
-        picture.src = new URL(`${folder}/${String(n).padStart(2, '0')}.webp?v=3.8`, import.meta.url).href;
+        picture.src = new URL(`${folder}/${String(n).padStart(2, '0')}.webp?v=3.12`, import.meta.url).href;
         await picture.decode().then(() => { pictures[n] = picture; if (n === 0) show(0); }, () => {}); // A missing one is skipped.
+        left -= 1;
+        // Every second picture is enough to start.
+        if (left < FRAMES / 2 && pictures[0]) { ready = true; play(); }
       }
     };
     await Promise.all([next(), next(), next(), next()]);
     film.dataset.loaded = pictures.filter(Boolean).length;
-    ready = pictures.some(Boolean);
-    play();
   }
 
   // On phones the page scrolls inside main, and only main itself can tell what is close.
   const main = section.parentElement, root = getComputedStyle(main).overflowX === 'visible' ? null : main;
-  // The pictures load when the visitor is two screens away, not on every visit.
+  // The pictures load when the visitor is three screens away, not on every visit.
   const near = new IntersectionObserver(([{ isIntersecting }]) => {
     if (!isIntersecting) return;
     near.disconnect();
     load();
-  }, { root, rootMargin: '200%' });
+  }, { root, rootMargin: '300%' });
   near.observe(section);
   // It starts when more than half of it is on the screen, and rewinds once it is out of sight.
   new IntersectionObserver(([{ intersectionRatio }]) => {
