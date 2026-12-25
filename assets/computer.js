@@ -1,10 +1,12 @@
-// The piano on the homepage. Each key plays its note, and I explain one everyday security problem in a speech bubble.
+// The computer on the first screen. Its menu opens everyday security problems in plain words, and a game. Each choice
+// plays a note, and the keyboard below moves with the music.
 import { $, el } from '../demos/ui.js';
 import { createMusic, whiteKey } from './music.js';
 import { ROUNDS } from './scam-rounds.js';
 
 const PLAYED = 5; // Rounds in one game.
-const keys = [...document.querySelectorAll('.keys button')], topics = [...document.querySelectorAll('.topic')];
+const options = [...document.querySelectorAll('#options button')], pianoKeys = document.querySelectorAll('.keys i');
+const topics = [...document.querySelectorAll('.topic')];
 
 // ---------------------------------------------------------------- Spot the scam
 
@@ -60,7 +62,7 @@ function play() {
   ask(0);
 }
 
-// ---------------------------------------------------------------- the keys and the music
+// ---------------------------------------------------------------- the menu and the music
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let watching = false;
@@ -69,10 +71,10 @@ const switches = [...document.querySelectorAll('.sound')], sections = [...docume
 const music = createMusic({
   // The section in the middle of the screen decides which instrument plays the melody.
   section: () => sections.findLastIndex((section) => section.getBoundingClientRect().top < innerHeight / 2),
-  // The piano plays along.
+  // The keyboard plays along.
   onNote(pitch) {
-    const key = keys[whiteKey(pitch)];
-    if (key && !still.matches) key.querySelector('svg').animate([{ transform: 'none' }, { transform: 'translateY(-7px)' }, { transform: 'none' }], 260);
+    const key = pianoKeys[whiteKey(pitch) + (pitch >= 72 ? 7 : 0)];
+    if (key && !still.matches) key.animate([{ backgroundColor: '#ffe27a', transform: 'translateY(4px)' }, { backgroundColor: '#fff', transform: 'none' }], 380);
   },
   // Once there is music, a second switch follows the page whenever the one on the piano is out of sight.
   onStart() {
@@ -88,35 +90,32 @@ switches.forEach((button) => button.addEventListener('click', () => {
 }));
 document.querySelector('.panel .sound').hidden = false;
 
-// A pressed key swaps the text next to me for the speech bubble. Closing it brings the text back.
-const intro = $('intro'), bubble = $('bubble');
+// On wide screens the menu stays next to what it opened. On smaller ones the answer takes its place until it is closed.
+const intro = $('intro'), wide = matchMedia('(min-width: 1001px)');
 function show(name) {
-  intro.classList.toggle('talking', Boolean(name));
-  bubble.hidden = !name;
   $('game').hidden = name !== 'game';
   topics.forEach((topic) => { topic.hidden = topic.id !== `topic-${name}`; });
-  keys.forEach((key) => key.setAttribute('aria-pressed', String(key.dataset.run === name)));
+  options.forEach((option) => option.setAttribute('aria-pressed', String(option.dataset.run === name)));
 }
 function close() {
-  const pressed = keys.find((key) => key.getAttribute('aria-pressed') === 'true');
-  show(null);
-  pressed?.focus({ preventScroll: true });
+  const chosen = options.find((option) => option.getAttribute('aria-pressed') === 'true');
+  intro.classList.remove('open');
+  options.forEach((option) => option.setAttribute('aria-pressed', 'false'));
+  chosen?.focus({ preventScroll: true });
 }
 $('close').addEventListener('click', close);
 intro.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !bubble.hidden) close();
+  if (event.key === 'Escape' && !wide.matches && intro.classList.contains('open')) close();
 });
-
-keys.forEach((key, i) => {
-  key.disabled = false;
-  key.addEventListener('click', () => {
+options.forEach((option, i) => {
+  option.disabled = false;
+  option.addEventListener('click', () => {
     music.key(i);
-    show(key.dataset.run);
-    if (key.dataset.run === 'game') play();
-    if (innerHeight < 541) bubble.scrollIntoView({ block: 'nearest' }); // A phone on its side.
-    if (!still.matches) {
-      key.querySelector('.tone').animate([{ opacity: 0, transform: 'none' }, { opacity: 1, offset: 0.2 },
-        { opacity: 0, transform: 'translate(14px,-90px) rotate(14deg)' }], { duration: 1100, easing: 'ease-out' });
-    }
+    show(option.dataset.run);
+    intro.classList.add('open');
+    if (option.dataset.run === 'game') play();
+    else if (!wide.matches) $('close').focus({ preventScroll: true });
+    if (innerHeight < 541) $('screen').scrollIntoView({ block: 'nearest' }); // A phone on its side.
   });
 });
+if (wide.matches) options[0].setAttribute('aria-pressed', 'true');

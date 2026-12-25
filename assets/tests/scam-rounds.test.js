@@ -1,4 +1,4 @@
-// Tests for the homepage keys and the rounds of Spot the scam.
+// Tests for the homepage menu and the rounds of Spot the scam.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -16,9 +16,9 @@ test('no message appears twice, so every round has one right answer', () => {
   assert.equal(new Set(messages).size, messages.length);
 });
 
-test('every piano key has something to show', () => {
+test('every option in the menu has something to show', () => {
   const page = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
-  const keys = [...page.matchAll(/data-run="(\w+)"/g)].map(([, name]) => name);
-  assert.equal(keys.length, 7);
-  for (const name of keys) assert.ok(page.includes(name === 'game' ? 'id="game"' : `id="topic-${name}"`), name);
+  const options = [...page.matchAll(/data-run="(\w+)"/g)].map(([, name]) => name);
+  assert.equal(options.length, 7);
+  for (const name of options) assert.ok(page.includes(name === 'game' ? 'id="game"' : `id="topic-${name}"`), name);
 });

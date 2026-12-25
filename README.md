@@ -1,6 +1,6 @@
 # Arham Shah: Cybersecurity Portfolio
 
-The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with a piano: each key plays a note and explains one everyday security problem in plain words.
+The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
@@ -8,7 +8,7 @@ The site is static: plain HTML, CSS and JavaScript, with no framework and no bui
 
 | Project | What it does | Main files |
 |---|---|---|
-| Homepage piano | Six everyday security problems in plain words, and Spot the scam, a short game of real and fake messages. | [`assets/piano.js`](assets/piano.js) |
+| Homepage computer | Six everyday security problems in plain words, and Spot the scam, a short game of real and fake messages. | [`assets/computer.js`](assets/computer.js) |
 | Threat Hunter | Finds attacks in sign-in logs with five detection rules, joins the alerts into incidents and maps them to MITRE ATT&CK. Visitors can tune the rules or write one. | [`python/threat_hunter.py`](python/threat_hunter.py) |
 | Email Forensics | Reads a raw email and explains its route, sender checks, links and attachments. | [`python/email_forensics.py`](python/email_forensics.py) |
 | Access Control Lab | Tests Row Level Security policies on a PostgreSQL database with 13 access checks. | [`demos/access-worker.js`](demos/access-worker.js) |
@@ -25,9 +25,9 @@ Both assessments were authorized team projects at York University, carried out u
 ```
 index.html, experience.html, education.html, skills.html, 404.html
 assets/      Homepage styles, drawings, menu and the resume
-  piano.js           The homepage piano, my speech bubble and the game, Spot the scam
+  computer.js        The homepage computer: its menu, the music and the game, Spot the scam
   scam-rounds.js     The messages in the game
-  chair.js           My turning chair at the end of the homepage, drawn with WebGL
+  chair.js           Me on the turning chair at the end of the homepage, drawn with WebGL
   song.js, music.js  The tune, and the code that plays it without audio files
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker

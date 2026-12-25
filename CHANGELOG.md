@@ -2,6 +2,13 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.5.0 (2026-12-25)
+
+### Changed
+- My ID card is back on the first screen, next to a computer. The computer's menu opens the security topics and the game, which were on the piano keys.
+- The piano keyboard is part of the design, and its keys move with the music.
+- The chair in front of the desk is back, with its full turn. My photo is the face and the upper body, in place of the drawn figure.
+
 ## 3.4.0 (2026-12-25)
 
 ### Changed
