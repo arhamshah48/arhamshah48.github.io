@@ -10,9 +10,9 @@
 | Homepage text | `index.html` |
 | Homepage styles | `assets/home.css`, and `assets/scenes.css` for the drawings |
 | Case study styles | `writeups/case-study.css` and `writeups/replay.css` |
-| Homepage keys | `assets/checks.js`, with a test for each new check. Keep each function short, because the screen shows its code |
+| Homepage keys | The buttons in `.keys` and the `.topic` with the same name in `index.html`: a picture, two short sentences and a link. Write for a reader who doesn't work in IT |
 | Music | `assets/song.js` for the notes, `assets/music.js` for the instruments |
-| Rounds of Spot the attack | `assets/spot-rounds.js` |
+| Rounds of Spot the scam | `assets/scam-rounds.js` |
 | Detection rules | `python/`, `demos/link-rules.js` or `tools/header-rules.js`, with a test for each new rule |
 
 After adding a page, list it in `sitemap.xml`. Give it a Content Security Policy like the other pages.

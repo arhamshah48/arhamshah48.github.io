@@ -1,9 +1,10 @@
-// Me on my office chair at the end of the homepage. Scrolling turns the chair by 270 degrees: from the side, past my
-// back while I work, and round to face the visitor. The figure is built from simple solids and drawn with WebGL.
+// My office chair at the end of the homepage. Scrolling turns it by 270 degrees: from the side, past its high back, and
+// round until I face the visitor. The chair is built from simple solids and drawn with WebGL, and I am the real photo.
 // Without WebGL, or with reduced motion, the page shows a still picture of the last position.
 
-const INK = [0.17, 0.11, 0.32], SUIT = [0.36, 0.25, 0.68], SKIN = [0.8, 0.57, 0.42], HAIR = [0.1, 0.08, 0.1];
-const WHITE = [1, 1, 1], RED = [0.89, 0.13, 0.25], STEEL = [0.72, 0.65, 0.93], CREASE = [0.28, 0.19, 0.56];
+const RED = [0.89, 0.13, 0.25], DARK = [0.7, 0.07, 0.18], INK = [0.17, 0.11, 0.32], STEEL = [0.72, 0.65, 0.93];
+const PHOTO = 316; // The width of the photo in the chair.
+const DESK = 470; // How far down the drawing the desk top is.
 const SIZE = 9; // Numbers for each corner: position, normal and colour. The cut is a separate list.
 
 // ---------------------------------------------------------------- the solids
@@ -51,74 +52,23 @@ function bar(mesh, from, to, wide, narrow, colour) {
   }
 }
 
-// ---------------------------------------------------------------- the figure
+// ---------------------------------------------------------------- the chair
 
-// The head, around its own centre. It is a little large for the body, as in the other drawings on the site.
-function head(mesh) {
-  const grow = 1.2, put = ([x, y, z]) => [x * grow, 330 + y * grow, 2 + z * grow];
-  const ball = (centre, radii, colour, options) => solid(mesh, put(centre), radii.map((v) => v * grow), colour, options);
-  const fine = { columns: 72, rows: 54 };
-  ball([0, 0, 0], [43, 52, 44], SKIN);
-  for (const side of [-1, 1]) {
-    ball([side * 43, -2, 0], [7, 12, 8], SKIN);
-    ball([side * 16, 5, 38], [6.4, 6.8, 5], WHITE);
-    ball([side * 15.5, 5, 41], [4.2, 5, 4], HAIR);
-    bar(mesh, put([side * 8, 19.5, 41]), put([side * 16, 22, 38.5]), 3.4, 3.4, HAIR);
-    bar(mesh, put([side * 16, 22, 38.5]), put([side * 25, 18, 33.5]), 3.4, 2.4, HAIR);
-    // The moustache
-    bar(mesh, put([side * 2, -15.5, 44]), put([side * 14, -20, 39.5]), 3.6, 3, HAIR);
-  }
-  ball([0, -5, 44], [6.5, 8, 7], [0.75, 0.51, 0.37]);
-  // The beard follows the jaw up to the ears and leaves the cheeks and the smile free.
-  ball([0, -1.5, 0], [45, 54, 46], HAIR, { ...fine, cut: ([x, y, z]) => Math.min(z + 0.12, Math.abs(x) * 0.62 - 0.6 - y - (z > 0 ? 0 : 0.1)) });
-  ball([0, -23.5, 38], [13, 6.5, 7], WHITE, { cut: ([, y]) => 0.3 - y });
-  // Short hair at the back and sides, and longer hair swept up from the forehead.
-  ball([0, 3, -2], [46, 53, 46], HAIR, { ...fine, cut: ([x, y, z]) => y - 0.08 - z * (z > 0 ? 0.42 : 0.64) - (1 - Math.abs(x)) * Math.max(0, z) * 0.12 });
-  ball([-3, 36, 5], [40, 27, 40], HAIR);
-  [[-26, 50], [-13, 57], [1, 61], [15, 60], [27, 53]].forEach(([x, top]) => {
-    bar(mesh, put([x * 0.95, 34, 27]), put([x + 5, top, 17]), 11 * grow, 7 * grow, HAIR);
-    bar(mesh, put([x + 3, top - 4, 14]), put([x * 0.8, 40, -24]), 9 * grow, 12 * grow, HAIR);
-  });
-}
-
-// Sizes are in the units of the drawing of the desk. The floor is 0 and I face the positive z direction.
-function chairAndMe() {
+// Sizes are in the units of the drawing of the desk. The desk top is at 0 and the seat faces the positive z direction.
+// The back is taller than I am and the wings are deep, so the chair hides me until it has turned far enough.
+function chair() {
   const mesh = { corners: [], cuts: [] };
-  for (let i = 0; i < 5; i += 1) {
-    const a = (i / 5) * 2 * Math.PI, foot = [Math.sin(a) * 72, 16, Math.cos(a) * 72];
-    bar(mesh, [0, 28, 0], foot, 9, 7, INK);
-    solid(mesh, [foot[0], 9, foot[2]], [9, 9, 9], INK, { columns: 12, rows: 8 });
-  }
-  bar(mesh, [0, 28, 0], [0, 88, 0], 9, 9, STEEL);
-  solid(mesh, [0, 100, 0], [70, 15, 66], RED, { edge: 0.5 });
-  bar(mesh, [0, 96, -50], [0, 160, -74], 9, 9, INK);
-  solid(mesh, [0, 206, -72], [60, 72, 13], RED, { edge: 0.5 });
+  solid(mesh, [0, 165, -62], [156, 196, 30], RED, { edge: 0.42, columns: 48, rows: 36 });
   for (const side of [-1, 1]) {
-    bar(mesh, [side * 26, 128, -8], [side * 30, 128, 74], 27, 22, INK);
-    bar(mesh, [side * 30, 126, 76], [side * 31, 34, 82], 21, 16, INK);
-    solid(mesh, [side * 31, 13, 96], [17, 13, 33], WHITE, { edge: 0.8 });
-    // Lapels
-    bar(mesh, [side * 25, 262, 23], [side * 3, 178, 39], 6, 4, CREASE);
+    solid(mesh, [side * 146, 205, -8], [24, 128, 78], RED, { edge: 0.55, columns: 48, rows: 36 });
+    solid(mesh, [side * 152, 26, 24], [28, 40, 104], DARK, { edge: 0.5, columns: 48, rows: 30 });
+    // Seams and buttons on the back
+    bar(mesh, [side * 52, 40, -91], [side * 52, 300, -91], 3, 3, DARK);
+    for (const y of [90, 170, 250]) solid(mesh, [side * 100, y, -90], [8, 8, 6], DARK, { columns: 16, rows: 10 });
   }
-  solid(mesh, [0, 192, -4], [58, 80, 40], SUIT, { edge: 0.72 });
-  solid(mesh, [0, 214, 2], [27, 56, 37.5], WHITE, { cut: ([x, y, z]) => (z > 0 ? 0.62 - Math.abs(x) + y * 0.55 : -1) });
-  bar(mesh, [0, 258, -2], [0, 290, 2], 21, 20, SKIN);
-  head(mesh);
-  return mesh;
-}
-
-// Both arms rest in front of me. At the end of the turn one of them comes up for a hello.
-function arms(hello) {
-  const mesh = { corners: [], cuts: [] }, mix = (a, b) => a.map((v, k) => v + (b[k] - v) * hello);
-  for (const side of [-1, 1]) {
-    const shoulder = [side * 58, 236, 0], waves = side === 1;
-    const elbow = waves ? mix([74, 172, 14], [98, 186, 16]) : [-74, 172, 14];
-    const wrist = waves ? mix([46, 160, 68], [112, 262, 34]) : [-46, 160, 68];
-    const hand = wrist.map((v, k) => v + (v - elbow[k]) * 0.2);
-    bar(mesh, shoulder, elbow, 21, 17, SUIT);
-    bar(mesh, elbow, wrist, 17, 14, SUIT);
-    bar(mesh, wrist, hand, 11, 13, SKIN);
-  }
+  for (const y of [90, 170, 250]) solid(mesh, [0, y, -91], [8, 8, 6], DARK, { columns: 16, rows: 10 });
+  bar(mesh, [0, -90, -84], [0, 30, -92], 16, 14, INK);
+  bar(mesh, [0, -90, 0], [0, -20, 0], 18, 18, STEEL);
   return mesh;
 }
 
@@ -141,62 +91,90 @@ void main() {
   gl_FragColor = vec4(paint * mix(0.74, 1.0, smoothstep(0.1, 0.26, light)), 1.0);
 }`;
 
-function painter(canvas) {
-  const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
-  if (!gl) return null;
+// The photo is a flat card in the chair. It turns to the visitor a little ahead of the chair, so that it never looks thin.
+const CARD_VERTEX = `attribute vec2 spot; uniform vec2 turn, tilt, scale, shift; varying vec2 place;
+void main() {
+  vec3 p = vec3(spot.x * turn.x, spot.y, -spot.x * turn.y) + vec3(turn.y, 0.0, turn.x) * 6.0;
+  place = vec2(spot.x / ${PHOTO}.0 + 0.5, 1.0 - (spot.y + 14.0) / ${PHOTO}.0);
+  p = vec3(p.x, p.y * tilt.x - p.z * tilt.y, p.y * tilt.y + p.z * tilt.x);
+  gl_Position = vec4(p.xy * scale + shift, -p.z / 600.0, 1.0);
+}`;
+const CARD_FRAGMENT = `precision mediump float; uniform sampler2D photo; varying vec2 place;
+void main() { gl_FragColor = texture2D(photo, place); }`;
+
+function build(gl, vertex, fragment) {
   const program = gl.createProgram();
-  for (const [type, source] of [[gl.VERTEX_SHADER, VERTEX], [gl.FRAGMENT_SHADER, FRAGMENT]]) {
+  for (const [type, source] of [[gl.VERTEX_SHADER, vertex], [gl.FRAGMENT_SHADER, fragment]]) {
     const shader = gl.createShader(type);
     gl.shaderSource(shader, source);
     gl.compileShader(shader);
     gl.attachShader(program, shader);
   }
   gl.linkProgram(program);
-  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) return null;
-  gl.useProgram(program);
-  gl.enable(gl.DEPTH_TEST);
-  const at = (name) => gl.getUniformLocation(program, name);
-  const places = { turn: at('turn'), tilt: at('tilt'), scale: at('scale'), shift: at('shift') };
-  const load = (buffer, list) => {
-    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.DYNAMIC_DRAW);
-  };
-  const part = () => ({ corners: gl.createBuffer(), cuts: gl.createBuffer(), count: 0 });
-  const fill = (target, mesh) => {
-    load(target.corners, mesh.corners);
-    load(target.cuts, mesh.cuts);
-    target.count = mesh.cuts.length;
-  };
-  const body = part(), limbs = part();
-  fill(body, chairAndMe());
+  return gl.getProgramParameter(program, gl.LINK_STATUS) ? program : null;
+}
 
-  return (angle, hello) => {
-    // The same fit as the drawing of the desk behind it: 800 by 640, centred.
+function painter(canvas, photo) {
+  const gl = canvas.getContext('webgl', { antialias: true, alpha: true });
+  const solids = gl && build(gl, VERTEX, FRAGMENT), card = gl && build(gl, CARD_VERTEX, CARD_FRAGMENT);
+  if (!solids || !card) return null;
+  gl.enable(gl.DEPTH_TEST);
+  gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+
+  const load = (list) => {
+    const buffer = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(list), gl.STATIC_DRAW);
+    return buffer;
+  };
+  const mesh = chair(), corners = load(mesh.corners), cuts = load(mesh.cuts), half = PHOTO / 2;
+  const square = load([-half, -14, half, -14, -half, PHOTO - 14, half, PHOTO - 14]);
+  const read = (program, name, buffer, size, step = 0, from = 0) => {
+    const place = gl.getAttribLocation(program, name);
+    gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+    gl.enableVertexAttribArray(place);
+    gl.vertexAttribPointer(place, size, gl.FLOAT, false, step, from);
+  };
+
+  // A square with a side of 1024 can have smaller copies, which keep the photo smooth on small screens.
+  const copy = document.createElement('canvas');
+  copy.width = 1024;
+  copy.height = 1024;
+  copy.getContext('2d').drawImage(photo, 0, 0, 1024, 1024);
+  gl.bindTexture(gl.TEXTURE_2D, gl.createTexture());
+  gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, copy);
+  gl.generateMipmap(gl.TEXTURE_2D);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+
+  return (degrees) => {
+    // The same fit as the drawing of the desk around it: 800 by 640, centred.
     const { clientWidth: width, clientHeight: height } = canvas, sharp = Math.min(devicePixelRatio, 2);
     if (canvas.width !== Math.round(width * sharp)) canvas.width = Math.round(width * sharp);
     if (canvas.height !== Math.round(height * sharp)) canvas.height = Math.round(height * sharp);
-    const fit = Math.min(width / 800, height / 640), size = 1.08 * fit;
+    const size = Math.min(width / 800, height / 640);
     gl.viewport(0, 0, canvas.width, canvas.height);
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
-    gl.uniform2f(places.turn, Math.cos(angle), Math.sin(angle));
-    gl.uniform2f(places.tilt, Math.cos(0.2), Math.sin(0.2));
-    gl.uniform2f(places.scale, 2 * size / width, 2 * size / height);
-    gl.uniform2f(places.shift, 0, -(590 - 320) * fit * 2 / height);
-    fill(limbs, arms(hello));
-    for (const { corners, cuts, count } of [body, limbs]) {
-      gl.bindBuffer(gl.ARRAY_BUFFER, corners);
-      ['position', 'normal', 'colour'].forEach((name, i) => {
-        const place = gl.getAttribLocation(program, name);
-        gl.enableVertexAttribArray(place);
-        gl.vertexAttribPointer(place, 3, gl.FLOAT, false, SIZE * 4, i * 12);
-      });
-      gl.bindBuffer(gl.ARRAY_BUFFER, cuts);
-      const place = gl.getAttribLocation(program, 'cut');
-      gl.enableVertexAttribArray(place);
-      gl.vertexAttribPointer(place, 1, gl.FLOAT, false, 0, 0);
-      gl.drawArrays(gl.TRIANGLES, 0, count);
-    }
+    const use = (program, turned) => {
+      const angle = turned * Math.PI / 180, set = (name, x, y) => gl.uniform2f(gl.getUniformLocation(program, name), x, y);
+      gl.useProgram(program);
+      set('turn', Math.cos(angle), Math.sin(angle));
+      set('tilt', Math.cos(0.1), Math.sin(0.1));
+      set('scale', 2 * size / width, 2 * size / height);
+      set('shift', 0, -(DESK - 320) * size * 2 / height);
+    };
+    use(solids, degrees);
+    ['position', 'normal', 'colour'].forEach((name, i) => read(solids, name, corners, 3, SIZE * 4, i * 12));
+    read(solids, 'cut', cuts, 1);
+    gl.disable(gl.BLEND);
+    gl.drawArrays(gl.TRIANGLES, 0, mesh.cuts.length);
+    if (degrees >= 90) return;
+    use(card, 90 * (degrees / 90) ** 2);
+    read(card, 'spot', square, 2);
+    gl.enable(gl.BLEND);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   };
 }
 
@@ -210,10 +188,13 @@ export function degreesLeft(top, extra, screen) {
   return top > 0 ? 180 + 90 * part(top / screen) : 180 * (1 - part(-top / (extra * 0.92)));
 }
 
-function start() {
+async function start() {
   const section = document.getElementById('contact'), desk = section.querySelector('.desk'), canvas = desk.querySelector('canvas');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const draw = painter(canvas);
+  const photo = new Image();
+  photo.src = new URL('arham-shah.webp', import.meta.url).href;
+  await photo.decode();
+  const draw = painter(canvas, photo);
   if (!draw) return;
   desk.classList.add('live');
   section.classList.add('turns');
@@ -227,8 +208,7 @@ function start() {
     // The chair follows the scroll with a little weight.
     shown = shown === null ? wanted : shown + (wanted - shown) * 0.2;
     if (Math.abs(wanted - shown) < 0.1) shown = wanted;
-    const hello = Math.min(1, Math.max(0, 1 - shown / 45));
-    draw(shown * Math.PI / 180, hello * hello * (3 - 2 * hello));
+    draw(shown);
     desk.dataset.left = Math.round(shown);
     if (shown !== wanted) queue();
   }
@@ -238,4 +218,4 @@ function start() {
   canvas.addEventListener('webglcontextlost', () => desk.classList.remove('live'));
   queue();
 }
-if (globalThis.document) start();
+if (globalThis.document) start().catch(() => {}); // The still picture stays.

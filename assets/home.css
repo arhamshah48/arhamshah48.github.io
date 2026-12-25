@@ -39,63 +39,48 @@ main>section{height:100vh;height:100svh}
 .buttons .solid{background:var(--ink);color:#fff}
 .buttons .bright{background:var(--yellow)}
 
-/* I stand at the piano, in front of a screen. When a key is pressed I duck behind the keys and the screen is free. */
+/* I sit at the piano with a laptop. A pressed key swaps the text next to me for a speech bubble. */
+.about{display:flex;flex-direction:column;gap:clamp(10px,2vh,18px)}
+.talking .about{display:none}
 .stage{position:relative;min-height:0}
-.me{position:absolute;right:0;bottom:0;height:min(100%,640px);aspect-ratio:1;max-width:100%;overflow:hidden;pointer-events:none}
-.me img{position:absolute;bottom:0;left:50%;width:auto;height:94%;transform:translateX(-50%);clip-path:polygon(0 0,95% 0,95% 76%,97% 78.4%,98.4% 81.5%,99.3% 86%,100% 96%,100% 100%,0 100%)}
-.mug{position:absolute;left:3%;bottom:0;width:clamp(44px,5.4vw,84px);overflow:visible}
-.me,.mug{transition:transform .45s cubic-bezier(.5,0,.3,1),visibility .45s}
-.running .me,.running .mug{transform:translateY(105%);visibility:hidden}
-/* The screen */
-#screen{position:absolute;inset:clamp(20px,9vh,90px) 0 clamp(20px,5vh,54px);box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;background:#fff;border:3px solid var(--ink);border-radius:14px}
-#intro:not(.running) .run,#intro:not(.running) #close{visibility:hidden}
-#screen [hidden]{display:none}
-.tab{flex:none;display:flex;align-items:center;gap:7px;height:42px;padding:0 0 0 14px;color:#fff;background:var(--ink);font:700 14px/18px ui-monospace,Menlo,Consolas,monospace}
-.tab i{width:10px;height:10px;border-radius:50%;background:#ff5268}
-.tab i:nth-child(2){background:var(--yellow)}
-.tab i:nth-child(3){background:var(--mint)}
-.tab span{flex:1;margin-left:8px;min-height:18px}
-#close{display:grid;place-items:center;width:48px;height:42px;padding:0;color:var(--ink);background:var(--yellow);border:0;cursor:pointer}
-#close:focus-visible{outline-offset:-6px}
-#close svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round}
-#program,#game{flex:1;min-height:0;display:flex;flex-direction:column}
-#program pre{flex:1;min-height:0;box-sizing:border-box;margin:0;padding:12px 18px;overflow:auto;font:clamp(13px,1.05vw,16px)/1.45 ui-monospace,Menlo,Consolas,monospace;tab-size:2}
-#program pre:focus-visible,#input:focus-visible{outline:3px solid #6c4fc4;outline-offset:-3px}
-.line{display:block;white-space:pre-wrap;overflow-wrap:anywhere}
-.word{color:#6440c4}
-.string{color:#a03c10}
-.number{color:#c01733}
-.call{color:#17614b}
-.run{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:0 20px;min-height:126px;box-sizing:border-box;padding:10px 18px 14px;background:#efeafc}
-#label{display:block;margin-bottom:5px;font-size:15px;font-weight:700;line-height:20px}
-#input{display:block;width:100%;box-sizing:border-box;margin:0;padding:6px 10px;color:var(--ink);background:#fff;border:0;border-radius:6px;font:13px/18px ui-monospace,Menlo,Consolas,monospace;resize:none;field-sizing:content;max-height:84px;overflow-wrap:anywhere}
-.answer{padding-top:25px;font-size:15px;line-height:20px;overflow-wrap:anywhere}
-.answer .title{display:flex;gap:9px;margin-bottom:4px;font-size:18px;font-weight:700;line-height:22px}
-.answer .long{font:700 12px/16px ui-monospace,Menlo,Consolas,monospace}
-.answer i{flex:none;width:22px;height:22px;border-radius:50%;font:700 15px/22px 'Rethink Sans',system-ui,sans-serif;text-align:center;color:var(--night);background:var(--mint)}
-[data-level=high] i{color:#fff;background:var(--red)}
-[data-level=care] i{background:var(--yellow)}
-.answer a{color:var(--ink);font-weight:700;text-underline-offset:3px}
+.me{position:absolute;right:0;bottom:0;height:min(94%,620px);aspect-ratio:1;max-width:100%;overflow:hidden;pointer-events:none}
+.me img{position:absolute;bottom:0;left:50%;width:auto;height:100%;max-width:none;transform:translateX(-50%);clip-path:polygon(0 0,95% 0,95% 76%,97% 78.4%,98.4% 81.5%,99.3% 86%,100% 96%,100% 100%,0 100%)}
+.laptop{position:absolute;left:0;bottom:0;width:clamp(120px,40%,250px)}
+.mug{position:absolute;right:5%;bottom:0;width:clamp(40px,12%,80px);overflow:visible}
+#bubble{position:relative;box-sizing:border-box;flex:0 1 auto;min-height:0;display:flex;flex-direction:column;background:#fff;border-radius:18px}
+#bubble:after{content:'';position:absolute;left:calc(100% - 1px);top:36%;border:solid transparent;border-width:4px 0 26px 34px;border-left-color:#fff}
+#bubble[hidden],#bubble [hidden]{display:none}
+#close{position:absolute;right:10px;top:10px;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;color:var(--ink);background:#fff;border:0;border-radius:50%;cursor:pointer}
+#close svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round}
+.topics{display:contents}
+.topic{flex:1;min-height:0;display:flex;flex-direction:column}
+.scene{flex:0 1 auto;min-height:0;width:100%;border-radius:18px 18px 0 0;font-weight:700}
+.topic>div{flex:none;display:flex;flex-direction:column;gap:6px;padding:16px 22px 18px;line-height:1.35}
+.say,.ask b{font-size:clamp(20px,1.9vw,27px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
+.topic a,.after a{font-weight:700;text-underline-offset:3px}
 
-/* Spot the attack */
-#game{gap:12px;padding:18px 20px;box-sizing:border-box;overflow:auto;font-size:17px;line-height:1.4}
+@media (min-width:1001px){
+.talking .copy{align-self:stretch;justify-content:center}
+.talking h1{font-size:clamp(44px,4.4vw,64px);white-space:nowrap}
+}
+
+/* Spot the scam */
+#game{flex:1;min-height:0;display:flex;flex-direction:column;gap:14px;padding:22px;overflow:auto}
 #game p:focus{outline:0}
-.ask{display:flex;justify-content:space-between;gap:16px}
-.ask b{font-size:19px}
-.ask span{flex:none;color:var(--soft)}
-.lines{display:grid;gap:8px}
-#game button{font:700 17px/1.3 'Rethink Sans',system-ui,sans-serif;border:0;border-radius:6px;cursor:pointer}
-#game .lines button{padding:9px 14px;color:var(--ink);background:#e4dcfa;font:15px/22px ui-monospace,Menlo,Consolas,monospace;text-align:left;overflow-wrap:anywhere}
-#game .lines .attack{color:var(--night);background:var(--mint);font-weight:700}
-#game .lines .missed{color:var(--night);background:var(--coral)}
-#game .lines button:disabled{cursor:default}
+.ask{display:flex;flex-direction:column;gap:6px;padding-right:44px}
+.ask span{color:var(--soft)}
+.choices{display:grid;gap:10px}
+#game button{font:700 18px/1.3 'Rethink Sans',system-ui,sans-serif;border:0;border-radius:8px;cursor:pointer}
+#game .choices button{padding:14px 18px;color:var(--ink);background:#e4dcfa;text-align:left;overflow-wrap:anywhere}
+#game .choices .scam{color:#fff;background:var(--red)}
+#game button:disabled{cursor:default}
 #game .next{align-self:flex-start;padding:10px 18px;color:#fff;background:var(--ink)}
+@media (hover:hover){#game .choices button:hover:not(:disabled){background:var(--yellow)}}
 .verdict:empty{display:none}
-.score{margin-top:auto;font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.after{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;margin-bottom:auto!important}
-.after a{font-weight:700;text-underline-offset:3px}
+.score{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
+.after{display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
 
-/* The piano. Every white key runs a program, and the black keys are only drawn. */
+/* The piano. Every white key shows a topic, and the black keys are only drawn. */
 .deck{position:relative;z-index:2;flex:none;background:var(--ink);color:#fff}
 .panel{display:flex;align-items:center;justify-content:space-between;gap:4px 20px;max-width:1160px;min-height:50px;margin:0 auto;padding:0 clamp(20px,4vw,40px);box-sizing:border-box}
 #hint{font-weight:700;line-height:1.35}
@@ -175,9 +160,9 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 #contact .inner{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding-bottom:12vh}
 #contact h2{margin:0}
 #contact .copy p{max-width:18em}
-/* My desk, and me on the chair in front of it. chair.js draws over the still picture. */
+/* Me in my chair, behind my desk. chair.js draws the turning chair in place of the still picture. */
 .desk{position:relative;height:min(72vh,680px,44vw);min-height:0}
-.portrait,.desk canvas{position:absolute;inset:0;width:100%;height:100%}
+.portrait,.front,.desk canvas{position:absolute;inset:0;width:100%;height:100%}
 .desk canvas{visibility:hidden}
 .live canvas{visibility:visible}
 .live .still{display:none}
@@ -251,23 +236,19 @@ html:has(#wall[open]){overflow:hidden}
 @media (min-width:1001px) and (max-width:1200px){
 #intro>.hero{grid-template-columns:minmax(0,9fr) minmax(0,13fr);gap:0 26px;padding-right:20px}
 .copy h1{font-size:6vw}
-#screen{top:78px}
-#program pre{padding:8px 14px;font-size:12.5px;line-height:17px}
-.run{grid-template-columns:7fr 6fr;gap:0 14px;padding:8px 14px 10px}
+.stage{margin-top:60px}
 }
 @media (max-width:1000px){
 .keys button{flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;padding:0 1px 9px;text-align:center}
-.keys span{min-height:28px;justify-content:center}
-/* Tablets and phones: the copy on top, me below it, and the program opens over both. */
-#intro>.hero{position:relative;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
-.stage{position:static}
-.me{height:min(48%,520px);right:50%;transform:translateX(50%)}
-.running .me{transform:translate(50%,105%)}
-.mug{left:9%}
-#screen{inset:46% 6% 24px}
-.running #screen{z-index:3;inset:84px 20px 14px}
-.running .copy{visibility:hidden}
-.running .copy h1{visibility:visible}
+.keys span{min-height:2.2em;justify-content:center}
+/* Tablets and phones: the copy on top and me below it. The bubble takes the room it needs, and I get what is left. */
+#intro>.hero{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px}
+.me{right:50%;transform:translateX(50%);height:100%}
+.laptop{left:calc(50% - 270px);width:200px}
+.mug{right:calc(50% - 240px);width:64px}
+#bubble:after{left:50%;top:calc(100% - 1px);border-width:26px 26px 0 6px;border-color:#fff transparent transparent}
+.talking .copy{min-height:0}
+.scene{max-height:23vh}
 .three{grid-template-columns:1fr 1fr}
 .swipe{flex:0 1 700px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,400px);margin:0 calc(-1*clamp(20px,4vw,40px));padding:4px clamp(20px,4vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,40px)}
 .swipe .card{scroll-snap-align:start}
@@ -307,7 +288,7 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 #skills dt{font-size:20px}
 #skills dd{font-size:clamp(14px,2.4vh,18px)}
 /* The first screen */
-#intro>.hero{padding-top:18px}
+#intro>.hero{padding-top:18px;padding-bottom:0}
 .hero .copy{align-self:start;padding:0;gap:clamp(6px,1.4vh,13px)}
 .copy h1{font-size:min(calc((100vw - 168px)/4.95),64px);line-height:46px;white-space:nowrap}
 .motto{font-size:clamp(20px,5.8vw,28px)}
@@ -315,22 +296,21 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .hero .motto{font-size:clamp(20px,5.8vw,28px);line-height:1.12}
 .buttons{gap:8px}
 .buttons a{padding:7px 11px;font-size:clamp(14px,4vw,17px)}
-.me{position:relative;right:auto;left:50%;transform:translateX(-50%);height:100%}
-.running .me{transform:translate(-50%,105%)}
-.stage{position:relative}
-.running .stage{position:static}
-.mug{left:2%;width:52px}
-#screen{inset:14px 0 12px}
-.running #screen{inset:74px 10px 10px}
-#program pre{padding:10px 12px;font-size:12.5px;line-height:16px}
-.run{grid-template-columns:minmax(0,1fr);gap:8px;padding:8px 12px 12px;min-height:178px;align-content:start}
-.answer{padding-top:0}
-#input{max-height:92px;font-size:16px;line-height:20px}
-#game{gap:9px;padding:12px}
+.talking .copy h1{padding-right:0}
+.laptop{left:0;width:min(34vw,140px)}
+.mug{right:4%;width:44px}
+#bubble{border-radius:14px}
+#bubble:after{border-width:13px 16px 0 4px}
+.scene{max-height:21vh;border-radius:14px 14px 0 0}
+.topic>div{gap:4px;padding:10px 16px 12px}
+.say,.ask b{font-size:19px}
+#game{gap:9px;padding:14px 16px}
 #game,#game button{font-size:16px}
-#game .lines button{padding:7px 11px;font-size:14px;line-height:19px}
-.ask b{font-size:17px}
-.lines button:disabled:not(.attack,.missed){display:none}
+#game .choices{gap:7px}
+#game .choices button{padding:9px 12px}
+#game .next{padding:8px 16px}
+.choices button:disabled:not(.scam){display:none}
+.score{font-size:26px}
 #hint{font-size:15px}
 .panel{min-height:48px}
 .keys button{height:clamp(100px,17vh,150px);font-size:clamp(11px,3.1vw,15px);letter-spacing:-.01em}
@@ -357,11 +337,13 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 }
 @media (max-width:350px){
 .hero p{font-size:15px}
-#game{gap:6px;padding:8px 10px;line-height:1.3}
-#game,#game button,.ask b{font-size:14.5px}
-#game .lines{gap:5px}
-#game .lines button{padding:5px 9px;font-size:13px;line-height:17px}
-#game .next{padding:7px 14px}
+#game{gap:6px;padding:9px 12px;line-height:1.3}
+#game,#game button{font-size:14.5px}
+.say,.ask b{font-size:17px}
+#game .choices button{padding:6px 10px}
+.keys button{font-size:10px}
+.scene{max-height:17vh}
+.topic>div{gap:3px;padding:8px 12px 9px}
 .hero .motto{font-size:18px}
 .buttons{gap:6px}
 .buttons a{padding:6px 7px;font-size:13px}
@@ -383,12 +365,10 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 #intro>.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto;gap:24px}
 .copy h1{font-size:44px}
 .hero .copy{align-self:center;padding:16px 0}
-.running .copy{visibility:visible}
-.stage,.running .stage{position:relative;min-height:370px}
-.me{position:absolute;left:auto;right:0;height:84%;transform:none}
-.running .me{transform:translateY(105%)}
-#screen,.running #screen{inset:72px 0 12px}
-.run{min-height:0}
+.stage{min-height:300px}
+.laptop{left:0;width:100px}
+.mug{right:0;width:40px}
+#bubble:after{left:calc(100% - 1px);top:40%;border-width:4px 0 18px 22px;border-color:transparent transparent transparent #fff}
 }
 
 /* Small laptops */
@@ -396,11 +376,10 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .hero .copy{padding:12px 0}
 .hero p:not(.motto){font-size:17px;line-height:1.4}
 .card .text{gap:8px;padding:12px 18px 14px;font-size:16px;line-height:1.3}
-#screen{inset:20px 0 16px}
-#program pre{padding:8px 16px;font-size:13px;line-height:17px}
-.run{min-height:122px}
-#game{gap:8px;padding:12px 18px}
-#game .lines button{padding:6px 14px}
+#game{gap:8px;padding:13px 20px}
+#game .choices button{padding:10px 16px}
+.choices button:disabled:not(.scam){display:none}
+.topic>div{padding:12px 20px 14px}
 }
 @media (min-width:1001px) and (min-height:761px){
 main>section:not(#intro)>.inner{max-width:clamp(1160px,min(82vw,140vh),1560px)}
@@ -411,12 +390,15 @@ main>section:not(#intro)>.inner{max-width:clamp(1160px,min(82vw,140vh),1560px)}
 
 @media (prefers-reduced-motion:no-preference){
 html.glide,.glide main{scroll-behavior:smooth}
-.line{animation:typed .16s steps(12) calc(var(--n)*70ms) both}
-.fresh{animation:appear .2s calc(var(--lines)*70ms + .1s) both}
 .me{animation:rise .7s cubic-bezier(.2,.9,.3,1) both}
-.running .me{animation:none}
+#bubble{transform-origin:100% 40%;animation:pop .25s cubic-bezier(.2,.9,.3,1.2)}
+.come{animation:come .4s .15s both}
+.stop{transform-box:fill-box;transform-origin:center;animation:stamp .3s 1s cubic-bezier(.3,0,.4,1.4) both}
+.shut{transform-box:fill-box;transform-origin:0 50%;animation:shut .4s .6s both}
 }
-@keyframes typed{0%{clip-path:inset(0 100% 0 0)}100%{clip-path:inset(0)}}
-@keyframes appear{0%{opacity:0}}
+@keyframes pop{0%{opacity:0;transform:scale(.9)}}
+@keyframes come{0%{opacity:0;transform:translateX(-26px)}}
+@keyframes stamp{0%{opacity:0;transform:scale(2.2)}}
+@keyframes shut{0%{transform:scaleX(0)}}
 @keyframes rise{0%{translate:0 100%}}
-@media (prefers-reduced-motion:reduce){#up,.me,.mug,.keys button,.case,.tile,.card,#wall li a{transition:none}.case:hover,.tile:hover,.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){#up,.keys button,.case,.tile,.card,#wall li a{transition:none}.case:hover,.tile:hover,.card:hover{transform:none}}

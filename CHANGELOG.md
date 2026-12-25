@@ -2,6 +2,17 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.4.0 (2026-12-25)
+
+### Changed
+- I sit at the piano with a laptop, and nothing stands behind me any more.
+- The piano keys explain everyday security problems in a speech bubble, with a moving picture and plain words. They used to show source code.
+- Spot the attack is now Spot the scam: real and fake messages instead of log lines
+- The chair at the end of the page shows my photo. It replaces the drawn figure and stands behind the desk.
+
+### Removed
+- The six short checks behind the keys and their tests
+
 ## 3.3.0 (2026-12-25)
 
 ### Added
