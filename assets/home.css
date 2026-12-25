@@ -171,17 +171,24 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 #skills dt{margin-bottom:.6em;font-size:clamp(20px,2.2vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
 #skills dd{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(15px,min(1.7vw,2.8vh),25px)}
 #skills dd span{padding:.3em .7em;background:#d9f2ec;border-radius:5px;font-weight:700;line-height:1.35}
-#contact{overflow:hidden}
 .skyline{position:absolute;left:0;bottom:0;width:100%;height:100%}
-#contact>.inner{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px;align-items:center;padding-bottom:12vh}
+#contact .inner{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding-bottom:12vh}
 #contact h2{margin:0}
-/* My portrait is a video call. */
-.meeting{display:flex;flex-direction:column;height:min(62vh,560px,29vw);overflow:hidden;background:var(--ink);border:3px solid var(--ink);border-radius:14px}
-.video{position:relative;flex:1;min-height:0}
-.portrait{position:absolute;inset:0;width:100%;height:100%}
-.video .name{position:absolute;left:14px;bottom:14px;padding:5px 12px;color:#fff;background:var(--ink);border-radius:6px;font-weight:700}
-.you{position:absolute;right:14px;bottom:14px;display:grid;justify-items:center;width:92px;padding:9px 0 5px;box-sizing:border-box;background:var(--yellow);border:3px solid #fff;border-radius:9px;font-size:15px;font-weight:700;line-height:1.3}
-.you svg{width:44px;height:40px;fill:var(--ink)}
+#contact .copy p{max-width:18em}
+/* My desk, and me on the chair in front of it. chair.js draws over the still picture. */
+.desk{position:relative;height:min(72vh,680px,44vw);min-height:0}
+.portrait,.desk canvas{position:absolute;inset:0;width:100%;height:100%}
+.desk canvas{visibility:hidden}
+.live canvas{visibility:visible}
+.live .still{display:none}
+/* The section holds still on one screen while the scroll turns the chair. */
+.pin{position:relative;flex:none;box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.pin>.inner{flex:1;width:100%}
+@media (min-height:541px){
+.pin{height:100vh;height:100svh}
+main>.turns{height:190vh;height:190svh;scroll-snap-stop:always}
+.turns .pin{position:sticky;top:0}
+}
 .totop{display:none}
 .totop a{font-weight:700;text-underline-offset:3px}
 
@@ -264,16 +271,17 @@ html:has(#wall[open]){overflow:hidden}
 .three{grid-template-columns:1fr 1fr}
 .swipe{flex:0 1 700px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,400px);margin:0 calc(-1*clamp(20px,4vw,40px));padding:4px clamp(20px,4vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,40px)}
 .swipe .card{scroll-snap-align:start}
-#contact>.inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px;padding-bottom:26px}
+#contact .inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px;padding-bottom:26px}
 #contact .copy{order:-1}
-.meeting{height:100%;max-height:560px}
 #skills dl{flex:0 1 auto;grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
 @media (min-height:541px){
 html,body{height:100%;overflow:hidden}
 main{height:100vh;height:100dvh;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:none}
-main>section{height:100%;min-height:100%}
+main>section,.pin{height:100%;min-height:100%}
+main>.turns{height:190%}
+.turns .pin{height:100vh;height:100dvh;min-height:0}
 }
 main>section>.inner{justify-content:flex-start;padding-top:18px;padding-bottom:16px}
 section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;padding-right:126px;font-size:clamp(23px,6.6vw,30px)}
@@ -330,18 +338,15 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .keys .tone{left:calc(50% - 14px)}
 .black{width:50%;height:calc(clamp(100px,17vh,150px)*.36)}
 /* The last screen */
-.meeting{align-self:start;max-height:82vw}
+.desk{height:100%}
 #contact .copy{gap:10px}
 #contact .copy h2{margin:0}
-#contact .copy p{font-size:16px;line-height:1.35}
+#contact .copy p{max-width:none;font-size:16px;line-height:1.35}
 #contact .buttons a{font-size:15px}
 .totop{display:block}
 .totop a{font-weight:700}
 .skyline{height:170px}
 #up{display:none}
-.you{width:70px;right:10px;bottom:10px;padding-top:6px;font-size:13px}
-.you svg{width:32px;height:30px}
-.video .name{left:10px;bottom:10px}
 .corner{top:18px;right:20px;gap:6px;flex-direction:row-reverse}
 #menu{height:46px;padding:0 13px;font-size:16px}
 #menu svg{display:none}

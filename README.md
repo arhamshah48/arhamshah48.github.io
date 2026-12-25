@@ -27,6 +27,7 @@ index.html, experience.html, education.html, skills.html, 404.html
 assets/      Homepage styles, drawings, menu and the resume
   checks.js          The checks behind the homepage keys
   workstation.js     The homepage computer, its piano keys and its game, Spot the attack
+  chair.js           Me on the turning chair at the end of the homepage, drawn with WebGL
   song.js, music.js  The tune, and the code that plays it without audio files
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker

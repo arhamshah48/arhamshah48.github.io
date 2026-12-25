@@ -2,6 +2,15 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.3.0 (2026-12-25)
+
+### Added
+- The page ends at my desk. I sit on an office chair in front of it, and scrolling turns the chair by 270 degrees until I face the visitor and wave.
+- Tests for the turn of the chair
+
+### Removed
+- The video call
+
 ## 3.2.0 (2026-12-25)
 
 ### Added
