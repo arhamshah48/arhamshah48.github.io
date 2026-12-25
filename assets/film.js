@@ -1,8 +1,9 @@
 // The end of the homepage: I work at my desk, turn round and wave. Scrolling moves the film, which is a set of pictures
-// drawn on a canvas, because phones are slow to jump around in a video. The last picture is on the page from the start.
-// It stays there with reduced motion, with data saving, and until the others have loaded.
+// drawn on a canvas, because phones are slow to jump around in a video. The background is cut out of them, so the
+// section shows behind me. The last picture is on the page from the start. It stays there with reduced motion, with
+// data saving, and until the others have loaded.
 
-export const FRAMES = 55;
+export const FRAMES = 46;
 
 // How much of the film has played, from 0 to 1. The first quarter plays while the section comes in, the rest while it
 // holds still. Where it can't hold still, the whole film plays on the way in.
@@ -24,6 +25,9 @@ export function loadingOrder() {
 function start() {
   const section = document.getElementById('contact'), film = section.querySelector('.film'), canvas = film.querySelector('canvas');
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) return;
+  // Phones get smaller pictures, which are quicker to load and use less memory.
+  const small = matchMedia('(max-width: 760px)').matches, folder = small ? 'film/small' : 'film';
+  if (small) { canvas.width = 980; canvas.height = 600; }
   const paper = canvas.getContext('2d'), pictures = [];
   section.classList.add('holds');
   let shown = null, waiting = 0, drawn = null;
@@ -47,6 +51,7 @@ function start() {
     if (Math.abs(wanted - shown) < 0.002) shown = wanted;
     const picture = closest(Math.round(shown * (FRAMES - 1)));
     if (picture && picture !== drawn) {
+      paper.clearRect(0, 0, canvas.width, canvas.height);
       paper.drawImage(picture, 0, 0, canvas.width, canvas.height);
       drawn = picture;
       film.classList.add('live');
@@ -61,7 +66,7 @@ function start() {
     const next = async () => {
       while (order.length) {
         const n = order.shift(), picture = new Image();
-        picture.src = new URL(`film/${String(n).padStart(2, '0')}.webp`, import.meta.url).href;
+        picture.src = new URL(`${folder}/${String(n).padStart(2, '0')}.webp`, import.meta.url).href;
         await picture.decode().then(() => { pictures[n] = picture; queue(); }, () => {}); // A missing one is skipped.
       }
     };

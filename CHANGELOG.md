@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.7.0 (2026-12-25)
+
+### Changed
+- The film at the end of the homepage has no frame and no background: only me, my chair and the desk, in front of the section's own skyline. Its pictures are sharper, and phones get smaller ones.
+
 ## 3.6.0 (2026-12-25)
 
 ### Changed

@@ -160,18 +160,18 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 #skills dt{margin-bottom:.6em;font-size:clamp(20px,2.2vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
 #skills dd{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(15px,min(1.7vw,2.8vh),25px)}
 #skills dd span{padding:.3em .7em;background:#d9f2ec;border-radius:5px;font-weight:700;line-height:1.35}
-.skyline{position:absolute;left:0;bottom:0;width:100%;height:100%}
-#contact .inner{position:relative;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px 56px;align-items:center;padding-bottom:12vh}
+.skyline{position:absolute;left:0;bottom:0;width:100%;height:80%;transform:scaleX(-1)}
+#contact .inner{position:relative;display:flex;flex-direction:column;justify-content:center;padding-bottom:22vh}
+#contact .copy{max-width:min(40%,520px)}
 #contact h2{margin:0}
 #contact .copy p{max-width:18em}
-/* The film of me at my desk. film.js draws it over the last picture. */
-.film{position:relative;box-sizing:border-box;width:100%;aspect-ratio:4/3;max-height:74vh;min-height:0;overflow:hidden;background:#8a6a48;border:3px solid var(--ink);border-radius:18px}
-.film img,.film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 30%}
+/* The film of me at my desk, without its background. It runs off the right and the bottom of the screen, where the video
+   itself ends, so no edge shows. film.js draws it over the last picture. */
+.film{position:absolute;right:0;bottom:0;width:min(64vw,130vh,1400px);aspect-ratio:1176/720}
+.film img,.film canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:100% 100%}
 .film canvas{visibility:hidden}
 .live canvas{visibility:visible}
-@media (max-height:500px){
-.film img,.film canvas{object-position:42% 4%}
-}
+.live img{visibility:hidden}
 /* The section holds still on one screen while the scroll moves the film. */
 .pin{position:relative;flex:none;box-sizing:border-box;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
 .pin>.inner{flex:1;width:100%}
@@ -263,8 +263,10 @@ html:has(#wall[open]){overflow:hidden}
 .three{grid-template-columns:1fr 1fr}
 .swipe{flex:0 1 700px;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:min(86%,400px);margin:0 calc(-1*clamp(20px,4vw,40px));padding:4px clamp(20px,4vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 clamp(20px,4vw,40px)}
 .swipe .card{scroll-snap-align:start}
-#contact .inner{grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:22px;padding-bottom:26px}
-#contact .copy{order:-1}
+#contact .inner{justify-content:flex-start;padding-bottom:0}
+#contact .copy{max-width:none}
+/* On upright screens I'm larger, and the end of the desk stays off the screen. */
+.film{width:max(112%,min(150%,76vh));right:auto;left:-9%}
 #skills dl{flex:0 1 auto;grid-template-columns:minmax(0,1fr)}
 }
 @media (max-width:760px){
@@ -335,8 +337,6 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .keys{grid-template-columns:repeat(10,1fr);height:clamp(44px,9vh,90px)}
 .keys i:nth-child(n+11){display:none}
 /* The last screen */
-.film{aspect-ratio:auto;height:100%;max-height:none;border-radius:14px}
-.film img,.film canvas{object-position:28% 30%}
 #contact .copy{gap:10px}
 #contact .copy h2{margin:0}
 #contact .copy p{max-width:none;font-size:16px;line-height:1.35}
@@ -356,6 +356,11 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 #options{gap:4px;padding:5px}
 #options button{gap:2px;padding:1px}
 #options svg{width:25px;height:25px}
+}
+/* A phone held sideways: the words on the left, me on the right. */
+@media (orientation:landscape) and (max-height:540px){
+#contact .copy{max-width:46%}
+.film{width:min(56%,150vh);right:0;left:auto}
 }
 @media (max-width:350px){
 .hero p{font-size:15px}
