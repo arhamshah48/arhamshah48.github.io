@@ -1,19 +1,18 @@
-// The end of the homepage: I work at my desk, turn round and wave. Scrolling moves the film, which is a set of pictures
-// drawn on a canvas, because phones are slow to jump around in a video. The background is cut out of them, so the
-// section shows behind me. The last picture is on the page from the start. It stays there with reduced motion, with
-// data saving, and until the others have loaded.
+// The end of the homepage: I work at my desk, turn round and wave. The film plays by itself when the visitor gets there,
+// and again when they come back. It is a set of pictures drawn on a canvas, because few browsers can play a video with a
+// see-through background. The last picture is on the page from the start. It stays there with reduced motion, with data
+// saving, and until the others have loaded.
 
 export const FRAMES = 52;
 
-// How much of the film has played, from 0 to 1. The first quarter plays while the section comes in, the rest while it
-// holds still. Where it can't hold still, the whole film plays on the way in.
-export function played(top, extra, screen) {
-  const part = (v) => Math.min(1, Math.max(0, v));
-  if (extra < 40) return 1 - part((top - screen * 0.1) / (screen * 0.8));
-  return top > 0 ? 0.25 * (1 - part(top / screen)) : 0.25 + 0.75 * part(-top / (extra * 0.92));
+const LENGTH = 3600; // In milliseconds.
+
+// The number of the picture to show after some time.
+export function pictureAt(time) {
+  return Math.min(FRAMES - 1, Math.max(0, Math.floor((time / LENGTH) * FRAMES)));
 }
 
-// Every eighth picture first, so that the whole film can move early, and then the ones in between.
+// The first picture, then every eighth, so that the film can play even if some of the ones in between are missing.
 export function loadingOrder() {
   const order = [];
   for (const step of [8, 4, 2, 1]) {
@@ -29,8 +28,7 @@ function start() {
   const small = matchMedia('(max-width: 760px)').matches, folder = small ? 'desk/small' : 'desk';
   if (small) { canvas.width = 1372; canvas.height = 840; }
   const paper = canvas.getContext('2d'), still = film.querySelector('img'), pictures = [];
-  section.classList.add('holds');
-  let shown = null, waiting = 0, drawn = null, before = 0;
+  let here = false, ready = false, time = 0, before = 0, waiting = 0, drawn = null;
 
   // The loaded picture closest to the one that should be on the screen.
   function closest(n) {
@@ -41,17 +39,8 @@ function start() {
     return null;
   }
 
-  function step(now) {
-    waiting = 0;
-    const { top, bottom, height } = section.getBoundingClientRect();
-    if (bottom < 0 || top > innerHeight) { shown = null; return; }
-    const wanted = played(top, height - innerHeight, innerHeight);
-    // The film follows the scroll with a little weight, at the same speed on slow and fast devices.
-    const frames = Math.min(12, Math.max(1, (now - before) / 16.7));
-    before = now;
-    shown = shown === null ? wanted : shown + (wanted - shown) * (1 - 0.8 ** frames);
-    if (Math.abs(wanted - shown) < 0.002) shown = wanted;
-    const n = Math.round(shown * (FRAMES - 1)), picture = closest(n);
+  function show(n) {
+    const picture = closest(n);
     // The last picture is on the page in a larger size, so that one shows when the film ends.
     if (n === FRAMES - 1 && still.complete && still.naturalWidth) {
       film.classList.remove('live');
@@ -63,10 +52,25 @@ function start() {
       drawn = picture;
       film.classList.add('live');
     }
-    film.dataset.played = shown.toFixed(2);
-    if (shown !== wanted) queue();
+    film.dataset.picture = n;
   }
-  function queue() { if (!waiting) waiting = requestAnimationFrame(step); }
+
+  function step(now) {
+    // A pause, such as another tab, doesn't make the film jump.
+    if (before) time += Math.min(100, now - before);
+    before = now;
+    const n = pictureAt(time);
+    show(n);
+    waiting = n < FRAMES - 1 ? requestAnimationFrame(step) : 0;
+  }
+  function play() { if (here && ready && !waiting && !time) waiting = requestAnimationFrame(step); }
+  function rewind() {
+    cancelAnimationFrame(waiting);
+    waiting = 0;
+    time = 0;
+    before = 0;
+    if (pictures[0]) show(0);
+  }
 
   async function load() {
     const order = loadingOrder();
@@ -75,11 +79,13 @@ function start() {
         const n = order.shift(), picture = new Image();
         // The version keeps a browser from mixing these with older pictures it has stored.
         picture.src = new URL(`${folder}/${String(n).padStart(2, '0')}.webp?v=3.8`, import.meta.url).href;
-        await picture.decode().then(() => { pictures[n] = picture; queue(); }, () => {}); // A missing one is skipped.
+        await picture.decode().then(() => { pictures[n] = picture; if (n === 0) show(0); }, () => {}); // A missing one is skipped.
       }
     };
     await Promise.all([next(), next(), next(), next()]);
     film.dataset.loaded = pictures.filter(Boolean).length;
+    ready = pictures.some(Boolean);
+    play();
   }
 
   // The pictures load when the visitor is two screens away, not on every visit.
@@ -89,8 +95,11 @@ function start() {
     load();
   }, { rootMargin: '200% 0px' });
   near.observe(section);
-  document.addEventListener('scroll', queue, { capture: true, passive: true });
-  addEventListener('resize', queue);
-  queue();
+  // It starts when more than half of it is on the screen, and rewinds once it is out of sight.
+  new IntersectionObserver(([{ intersectionRatio, isIntersecting }]) => {
+    here = intersectionRatio > 0.55;
+    if (here) play();
+    else if (!isIntersecting) rewind();
+  }, { threshold: [0, 0.56] }).observe(film);
 }
 if (globalThis.document) start();

@@ -2,24 +2,17 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { test } from 'node:test';
-import { FRAMES, loadingOrder, played } from '../film.js';
+import { FRAMES, loadingOrder, pictureAt } from '../film.js';
 
-test('the film starts below the screen and ends at the bottom of the page', () => {
-  for (const extra of [0, 800]) {
-    assert.equal(played(1000, extra, 1000), 0);
-    assert.equal(played(-extra, extra, 1000), 1);
+test('the film starts at the first picture, never goes backwards and ends at the last', () => {
+  assert.equal(pictureAt(0), 0);
+  let before = 0;
+  for (let time = 0; time < 5000; time += 10) {
+    const now = pictureAt(time);
+    assert.ok(now === before || now === before + 1, `time ${time}`);
+    before = now;
   }
-});
-
-test('scrolling down never plays the film backwards', () => {
-  for (const extra of [0, 800]) {
-    let before = 0;
-    for (let top = 1000; top >= -extra; top -= 10) {
-      const now = played(top, extra, 1000);
-      assert.ok(now >= before, `top ${top}`);
-      before = now;
-    }
-  }
+  assert.equal(before, FRAMES - 1);
 });
 
 test('every picture exists and loads once', () => {
