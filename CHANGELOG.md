@@ -2,6 +2,12 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.1.1 (2026-12-25)
+
+### Changed
+- The menu fills every screen. Its pictures grow with the space, and the control desk shows on small phones too.
+- My portrait has a server rack and two screens behind me, and a laptop beside the coffee on the piano
+
 ## 3.1.0 (2026-12-25)
 
 ### Added
