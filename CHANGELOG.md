@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.16.0 (2026-12-26)
+
+### Changed
+- A new video at the end of the homepage: I work at my desk, turn round, smile and wave. The white background is cut away, and the light and colours are the video's own. The desk fades out softly while I turn. 129 pictures in 4.3 seconds.
+
 ## 3.15.0 (2026-12-25)
 
 ### Changed

@@ -3,9 +3,9 @@
 // see-through background. The last picture is on the page from the start. It stays there with reduced motion, with data
 // saving, and until the others have loaded.
 
-export const FRAMES = 127;
+export const FRAMES = 129;
 
-const LENGTH = 4233; // In milliseconds: 30 pictures a second, a little faster than the video they come from.
+const LENGTH = 4300; // In milliseconds: 30 pictures a second, a little faster than the video they come from.
 
 // The number of the picture to show after some time.
 export function pictureAt(time) {
@@ -79,7 +79,7 @@ function start() {
       while (order.length) {
         const n = order.shift(), picture = new Image();
         // The version keeps a browser from mixing these with older pictures it has stored.
-        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.15`, import.meta.url).href;
+        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.16`, import.meta.url).href;
         await picture.decode().then(() => { pictures[n] = picture; if (n === 0) show(0); }, () => {}); // A missing one is skipped.
         left -= 1;
         // Every second picture is enough to start.
