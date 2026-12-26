@@ -129,11 +129,11 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 .case .clip,.tile .clip,.card .clip{flex:1 1 0;width:100%;height:0;min-height:0}
 .case .text{flex:none;min-width:0;display:flex;flex-direction:column;gap:8px;padding:18px 20px;line-height:1.35}
 .case h3{font-size:21px;line-height:1.2;letter-spacing:-.01em}
-.stats{display:flex;gap:24px}
-.stats span{font-size:16px;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);margin:auto 0 0;padding:4px 0 0;list-style:none}
+.stats li{padding-left:14px;border-left:3px solid var(--lavender);font-size:16px;line-height:1.2}
 .stats b{display:block;font-size:32px;line-height:1.1;letter-spacing:-.03em;color:var(--red)}
 /* The whole project card opens the case study. The replay link sits on top of it. */
-.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:4px}
 .links a{position:relative;padding:3px 0;font-weight:700;text-underline-offset:3px}
 .links a:first-child{position:static}
 .links a:first-child:after{content:'';position:absolute;inset:0;border-radius:10px}
@@ -147,6 +147,19 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 .card{flex-direction:column}
 .card .text{flex:none;display:flex;flex-direction:column;gap:11px;padding:16px 20px 18px;font-size:17px;line-height:1.35}
 .card strong{font-size:21px;line-height:1.2;letter-spacing:-.01em}
+/* Education: the whole drawing is always in view, and its green goes on to the edges. */
+.wide .clip{background:#17614b}
+.wide .text>span:not(.go){display:flex;flex-direction:column;gap:inherit}
+@media (min-width:761px){
+.wide .text{display:grid;grid-template-columns:1fr 1fr;gap:12px 32px;padding:20px 28px 22px}
+.wide .text>span:not(.go){gap:12px}
+/* Two cards next to each other: the drawings are equally high, and so are the texts. */
+@supports (grid-template-rows:subgrid){
+.two{grid-template-rows:minmax(0,1fr) auto}
+.two>*{display:grid;grid-row:span 2;grid-template-rows:subgrid;gap:0}
+.two .clip{height:100%}
+}
+}
 .role{padding-left:12px;border-left:4px solid var(--lavender)}
 .role b,.role>span{display:block}
 .date{color:var(--soft);white-space:nowrap}
@@ -154,10 +167,10 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 .go{margin-top:auto}
 .heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 24px;margin-bottom:16px}
 .heading h2{margin:0}
-#skills dl{flex:0 1 auto;display:grid;grid-template-columns:1fr 1fr;gap:18px}
-#skills dl div{box-sizing:border-box;padding:clamp(14px,2.4vw,34px);background:#fff;border-radius:10px}
-#skills dt{margin-bottom:.6em;font-size:clamp(20px,2.2vw,32px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
-#skills dd{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(15px,min(1.7vw,2.8vh),25px)}
+#skills dl{flex:0 1 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+#skills dl div{box-sizing:border-box;padding:clamp(14px,min(2.3vw,3.4vh),38px);background:#fff;border-radius:10px}
+#skills dt{margin-bottom:.7em;font-size:clamp(19px,min(1.7vw,3.4vh),30px);font-weight:700;line-height:1.1;letter-spacing:-.02em}
+#skills dd{display:flex;flex-wrap:wrap;gap:.5em;font-size:clamp(15px,min(1.4vw,2.4vh),23px)}
 #skills dd span{padding:.3em .7em;background:#d9f2ec;border-radius:5px;font-weight:700;line-height:1.35}
 .skyline{position:absolute;left:0;bottom:0;width:100%;height:80%;transform:scaleX(-1)}
 #contact .inner{position:relative;display:flex;flex-direction:column;justify-content:center;padding-bottom:22vh}
@@ -261,9 +274,9 @@ html:has(#wall[open]){overflow:hidden}
 .swipe .card{scroll-snap-align:start}
 #contact .inner{justify-content:flex-start;padding-bottom:0}
 #contact .copy{max-width:none}
-/* On upright screens I'm larger, and the end of the desk stays off the screen. */
-.film{width:max(112%,min(150%,76vh));right:auto;left:-9%}
-#skills dl{flex:0 1 auto;grid-template-columns:minmax(0,1fr)}
+/* On upright screens I'm larger. My resume on the screen still shows, and the end of the desk stays off the screen. */
+.film{width:max(112%,min(128%,76vh));right:auto;left:-8.7%}
+#skills dl{flex:0 1 auto;grid-template-columns:1fr 1fr}
 }
 @media (max-width:760px){
 @media (min-height:541px){
@@ -272,7 +285,7 @@ html,body{height:100%;overflow:hidden}
    own bars. */
 main{height:100vh;height:100dvh;container-type:size;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:none}
 main>section,.pin{height:100%;min-height:100%}
-.film{width:max(112%,min(150%,76cqh))}
+.film{width:max(112%,min(128%,76cqh))}
 }
 main>section>.inner{justify-content:flex-start;padding-top:18px;padding-bottom:18px}
 section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;padding-right:126px;font-size:clamp(23px,6.6vw,30px)}
@@ -280,11 +293,10 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .heading h2{margin:0}
 .intro{margin:0 0 14px;font-size:16px;line-height:1.35}
 .cards,.swipe,#skills dl{flex:1 1 0;gap:12px}
-.two{grid-template-columns:minmax(0,1fr)}
+.two:not(.swipe){grid-template-columns:minmax(0,1fr)}
 .case .text{gap:5px;padding:10px 14px 11px;font-size:16px}
 .case h3{font-size:18px}
-.stats{gap:20px}
-.stats span{font-size:14px}
+.stats li{padding-left:9px;font-size:14px}
 .stats b{font-size:24px}
 .links{gap:2px 18px;font-size:16px}
 .links a{padding:2px 0}
@@ -294,9 +306,13 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .tag{padding-top:0;font-size:14px}
 .card .text{gap:9px;padding:13px 16px;font-size:15.5px;line-height:1.3}
 .card strong{font-size:19px}
-#skills dl{margin-top:10px;grid-auto-rows:minmax(0,auto);align-content:start}
-#skills dt{font-size:20px}
-#skills dd{font-size:clamp(14px,2.4cqh,18px)}
+/* The skills are plain lines of text here, so that all six groups fit on the screen. */
+#skills dl{margin-top:10px;grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(0,auto);gap:clamp(5px,1.1cqh,10px);align-content:start}
+#skills dl div{padding:clamp(6px,1.4cqh,14px) 14px}
+#skills dt{margin-bottom:.15em;font-size:clamp(16px,2.5cqh,20px)}
+#skills dd{display:block;font-size:clamp(14px,2.2cqh,17px);line-height:1.35}
+#skills dd span{padding:0;background:none;font-weight:400}
+#skills dd span:not(:last-child):after{content:','}
 /* The first screen */
 #intro>.hero{padding-top:18px;padding-bottom:0}
 .hero .copy{align-self:start;padding:0;gap:clamp(8px,1.6cqh,16px)}
@@ -377,11 +393,7 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 #contact .copy h2{font-size:22px}
 #contact .copy{gap:7px}
 #contact .buttons a{font-size:13px}
-#skills dd{gap:5px;font-size:13px}
-#skills dd span{padding:2px 7px}
-#skills dt{font-size:18px}
-#skills dl div{padding:11px 13px}
-.stats{gap:14px}
+#skills dl div{padding:5px 12px}
 .case .text>p:not(.stats,.links){display:none}
 .card .text{font-size:14px;gap:7px}
 }

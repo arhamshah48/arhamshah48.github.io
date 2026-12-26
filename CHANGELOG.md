@@ -2,6 +2,14 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.17.0 (2026-12-26)
+
+### Changed
+- The film at the end of the homepage: the desk stays beside me until the end, and my resume is open on the computer screen. Phones show more of the desk. The part of the desk outside the video's last pictures comes from its earlier ones.
+- Experience and Education are two sections now, each one screen. Education is grouped into cybersecurity and computer engineering, and shows its whole drawing.
+- The project cards say what each number counts, and the network assessment says what the team found.
+- Technical skills are in six groups instead of two, with the same names on the homepage and on the skills page.
+
 ## 3.16.0 (2026-12-26)
 
 ### Changed

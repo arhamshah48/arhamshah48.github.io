@@ -96,13 +96,14 @@
 @keyframes type6{0%,62.31%{transform:scaleX(1);animation-timing-function:steps(1)}62.86%,97%{transform:scaleX(0)}100%{transform:scaleX(1)}}.type6{animation:type6 14s infinite}
 .away *{animation-play-state:paused!important}
 }
-/* Education: four books, one for each qualification. Each one lifts the student a level, and a cap lands at the top. */
+/* Education: four books, one for each qualification. Each one lifts the student a level, and a cap lands at the top. They wait far
+   outside, because the drawing is very wide on the homepage. */
 .chalk1,.chalk2,.chalk3,.chalk4{stroke-dasharray:1}
 .bit{transform-box:fill-box;transform-origin:center}
-@keyframes book1{0%,4.5%{transform:translateX(-520px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}10.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(520px)}}
-@keyframes book2{0%,19.5%{transform:translateX(520px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}25.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(-520px)}}
-@keyframes book3{0%,34.5%{transform:translateX(-520px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}40.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(520px)}}
-@keyframes book4{0%,49.5%{transform:translateX(520px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}55.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(-520px)}}
+@keyframes book1{0%,4.5%{transform:translateX(-1100px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}10.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(1100px)}}
+@keyframes book2{0%,19.5%{transform:translateX(1100px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}25.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(-1100px)}}
+@keyframes book3{0%,34.5%{transform:translateX(-1100px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}40.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(1100px)}}
+@keyframes book4{0%,49.5%{transform:translateX(1100px);animation-timing-function:cubic-bezier(.2,.8,.4,1)}55.5%,95%{transform:none;animation-timing-function:ease-in}98%,100%{transform:translateX(-1100px)}}
 @keyframes chalk1{0%,11%{opacity:0;stroke-dashoffset:1}11.1%{opacity:1;stroke-dashoffset:1}18%,95%{opacity:1;stroke-dashoffset:0}98%,100%{opacity:0;stroke-dashoffset:0}}
 @keyframes chalk2{0%,26%{opacity:0;stroke-dashoffset:1}26.1%{opacity:1;stroke-dashoffset:1}33%,95%{opacity:1;stroke-dashoffset:0}98%,100%{opacity:0;stroke-dashoffset:0}}
 @keyframes chalk3{0%,41%{opacity:0;stroke-dashoffset:1}41.1%{opacity:1;stroke-dashoffset:1}48%,95%{opacity:1;stroke-dashoffset:0}98%,100%{opacity:0;stroke-dashoffset:0}}

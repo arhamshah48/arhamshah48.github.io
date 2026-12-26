@@ -1,5 +1,5 @@
-// The end of the homepage: I work at my desk, turn round, wave and lower my hand. The film plays by itself when the visitor gets there,
-// and again when they come back. It is a set of pictures drawn on a canvas, because few browsers can play a video with a
+// The end of the homepage: I read my resume at my desk, turn round, wave and lower my hand. The film plays by itself when the
+// visitor gets there, and again when they come back. It is a set of pictures drawn on a canvas, because few browsers can play a video with a
 // see-through background. The last picture is on the page from the start. It stays there with reduced motion, with data
 // saving, and until the others have loaded.
 
@@ -79,7 +79,7 @@ function start() {
       while (order.length) {
         const n = order.shift(), picture = new Image();
         // The version keeps a browser from mixing these with older pictures it has stored.
-        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.16`, import.meta.url).href;
+        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.17`, import.meta.url).href;
         await picture.decode().then(() => { pictures[n] = picture; if (n === 0) show(0); }, () => {}); // A missing one is skipped.
         left -= 1;
         // Every second picture is enough to start.

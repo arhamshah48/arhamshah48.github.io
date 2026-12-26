@@ -14,10 +14,7 @@
     if (sections.at(-1).getBoundingClientRect().bottom <= innerHeight + 2) return sections.length - 1;
     const line = Math.min(innerHeight * 0.4, 280);
     let found = -1;
-    tops.forEach((top, i) => {
-      const inside = i > 0 && sections[i - 1].contains(sections[i]); // Education is a card in the experience section.
-      if (top <= line && !inside) found = i;
-    });
+    tops.forEach((top, i) => { if (top <= line) found = i; });
     return found;
   }
 
