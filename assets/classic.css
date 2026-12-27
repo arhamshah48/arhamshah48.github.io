@@ -72,9 +72,10 @@ h1{font-size:clamp(72px,min(9.6vw,21vh),190px);line-height:.88;letter-spacing:-.
 .stats{display:grid;grid-auto-rows:minmax(0,1fr);margin:0;padding:0;list-style:none}
 .stats li{display:flex;align-items:center;gap:.8em;border-top:1px solid var(--line)}
 .stats b{min-width:1.15em;font-size:clamp(44px,min(5.4vw,9.6vh),104px);line-height:1;letter-spacing:-.02em}
-.swipe{grid-template-rows:minmax(0,1fr)}
-/* Six equal parts for the roles, whether there are two of them or three, so that both columns end on the same line. */
-.swipe .text{display:grid;box-sizing:border-box;height:100%;grid-template-rows:auto minmax(3.2em,auto) repeat(6,minmax(0,1fr)) auto}
+/* Both columns share their rows, so that their lines start and end level. The roles take six equal parts, whether there
+   are two of them or three. */
+.swipe{grid-template-rows:auto auto repeat(6,minmax(0,1fr)) auto}
+.swipe .card,.swipe .text{display:grid;grid-row:span 9;grid-template-rows:subgrid}
 .swipe strong+span:not(.role){grid-row:2;margin:.4em 0 .8em;color:var(--green)}
 .swipe .role{grid-row:span 2}
 .swipe .role:nth-of-type(1){grid-row:3/span 2}
