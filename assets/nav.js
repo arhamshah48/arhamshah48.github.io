@@ -47,7 +47,7 @@
 
   // Phones show a strip of the page behind their own buttons, and pulling past the end shows more of it. It takes the
   // colour of the section on the screen, so that no white edge appears below it.
-  const root = document.documentElement, screens = [...document.querySelectorAll('main > section')];
+  const root = document.documentElement, screens = [...document.querySelectorAll('main section')];
   let shown = screens[0];
   function paint() {
     const { backgroundColor } = getComputedStyle(shown);

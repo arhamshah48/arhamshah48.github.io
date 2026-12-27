@@ -2,6 +2,18 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.20.0 (2026-12-27)
+
+### Changed
+- The classic view of the homepage is a document of two pages, set like a printed resume, in place of seven screens. The first page has the summary, projects and demos, and the second one experience, education, skills and contact. Each page fits one screen on computers and tablets. On phones the text runs in one column.
+- The classic view is white, black and blue, and in the typeface Source Serif
+
+### Removed
+- The engraved lines, the green screens and the menu of the classic view
+
+### Fixed
+- Switching to the colourful view on the first page of the classic view leads back to the top of the page
+
 ## 3.19.0 (2026-12-27)
 
 ### Added

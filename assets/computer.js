@@ -66,7 +66,7 @@ function play() {
 
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let watching = false;
-const switches = [...document.querySelectorAll('.sound')], sections = [...document.querySelectorAll('main > section')];
+const switches = [...document.querySelectorAll('.sound')], sections = [...document.querySelectorAll('main section')];
 
 const music = createMusic({
   // The section in the middle of the screen decides which instrument plays the melody.

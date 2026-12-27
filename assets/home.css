@@ -6,8 +6,9 @@ a{color:inherit}
 a:hover{text-decoration-thickness:3px}
 a:focus-visible,button:focus-visible,pre:focus-visible,textarea:focus-visible{outline:4px solid currentColor;outline-offset:3px}
 section{position:relative}
-/* These belong to the classic view, which has its own stylesheet. */
-.masthead,.caption,.lines{display:none}
+/* The classic view puts the sections on two pages. Here the pages leave no trace. */
+.page{display:contents}
+.turn{display:none}
 .inner{max-width:1160px;margin:0 auto;box-sizing:border-box;padding:clamp(32px,3.6vw,46px) clamp(20px,4vw,40px)}
 .peach{background:var(--peach)}
 .yellow{background:var(--yellow)}
@@ -18,11 +19,11 @@ section{position:relative}
 
 /* Every section is exactly one screen. On phones the page scrolls inside main, so that the browser's own bars keep their
    size and the fit stays exact. Only screens too low for the content, such as a phone on its side, let it grow. */
-main>section{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;scroll-snap-align:start}
-main>section>.inner{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;justify-content:center}
+main section{box-sizing:border-box;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;scroll-snap-align:start}
+main section>.inner{flex:1;width:100%;min-height:0;display:flex;flex-direction:column;justify-content:center}
 @media (min-height:541px){
 html{scroll-snap-type:y proximity}
-main>section{height:100vh;height:100svh}
+main section{height:100vh;height:100svh}
 }
 
 /* ---------------------------------------------------------------- the first screen */
@@ -293,10 +294,10 @@ html,body{height:100%;overflow:hidden}
 /* Sizes inside the sections use cqh, a part of main, because on some phones vh counts the space behind the browser's
    own bars. */
 main{height:100vh;height:100dvh;container-type:size;overflow:hidden auto;scroll-snap-type:y mandatory;overscroll-behavior:none}
-main>section,.pin{height:100%;min-height:100%}
+main section,.pin{height:100%;min-height:100%}
 .film{width:max(112%,min(128%,76cqh))}
 }
-main>section>.inner{justify-content:flex-start;padding-top:18px;padding-bottom:18px}
+main section>.inner{justify-content:flex-start;padding-top:18px;padding-bottom:18px}
 section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;padding-right:126px;font-size:clamp(23px,6.6vw,30px)}
 .heading{display:block}
 .heading h2{margin:0}
@@ -428,7 +429,7 @@ section h2{display:flex;align-items:center;min-height:46px;margin-bottom:12px;pa
 .topic>div{gap:4px;padding:10px 16px 12px}
 }
 @media (min-width:1001px) and (min-height:761px){
-main>section:not(#intro)>.inner{max-width:clamp(1160px,min(82vw,140vh),1560px)}
+main section:not(#intro)>.inner{max-width:clamp(1160px,min(82vw,140vh),1560px)}
 .cards{flex-basis:min(68vh,760px)}
 }
 

@@ -2,7 +2,7 @@
 
 The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music.
 
-A switch on the homepage turns the whole site into a classic view: the same text on pale paper in black and green, without the drawings, music, game and film. Its engraved lines, like those that protect banknotes from forgery, are drawn from words: the rings on the first screen have one ring for every letter of my name. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
+A switch on the homepage turns the whole site into a classic view: the same text as a plain two-page document in white, black and blue, without the drawings, music, game and film. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
@@ -32,7 +32,6 @@ assets/      Homepage styles, drawings, menu and the resume
   film.js, desk/     Me at my desk at the end of the homepage, a film that plays when you get there
   song.js, music.js  The tune, and the code that plays it without audio files
   view.js            Switches between the colourful and the classic view
-  lines.js           Draws the engraved lines of the classic view from a word
   classic.css        The classic homepage, in place of home.css and scenes.css
   classic-pages.css  The classic view of all other pages, on top of their own styles
 demos/       One HTML page and one script for each demo

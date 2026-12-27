@@ -13,7 +13,7 @@
   function apply() {
     root.dataset.view = view;
     sheets.forEach((sheet) => { sheet.media = sheet.dataset.view === view ? 'all' : 'not all'; });
-    if (colour) colour.content = view === 'classic' ? '#eff4ee' : usual;
+    if (colour) colour.content = view === 'classic' ? '#ffffff' : usual;
     document.querySelectorAll('.view').forEach((button) => button.setAttribute('aria-checked', String(view === 'classic')));
     dispatchEvent(new CustomEvent('viewchange', { detail: view }));
   }
@@ -39,10 +39,12 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const buttons = [...document.querySelectorAll('.view')], sections = [...document.querySelectorAll('main > section')];
+    const buttons = [...document.querySelectorAll('.view')], sections = [...document.querySelectorAll('main section')];
     async function change() {
       // The visitor stays in the section they were reading.
-      const here = sections.findLast((section) => section.getBoundingClientRect().top < innerHeight / 2);
+      // On the pages of the classic view, sections stand side by side. The first one of the row counts.
+      const tops = sections.map((section) => section.getBoundingClientRect().top);
+      const here = sections[tops.indexOf(Math.max(...tops.filter((top) => top < innerHeight / 4)))];
       view = view === 'classic' ? 'colourful' : 'classic';
       remember();
       await loaded();
