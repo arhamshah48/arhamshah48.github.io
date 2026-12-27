@@ -1,8 +1,9 @@
 /* The classic view of every page behind the homepage. It is loaded after the page's own styles and switched on by view.js.
-   Only white, black and grey: states such as "high risk" are always written out, so they don't need a colour. */
-body[class],body:not([class]){--bg:#fff;--top:#fff;--line:#d5d6da;--deep:#f1f1f3;--ink:#1b1d26;--text:#1b1d26;--soft:#5b5e68;--red:#1b1d26;--orange:#1b1d26;--amber:#5b5e68;--green:#5b5e68;--purple:#1b1d26;--c:#1b1d26}
-/* This typeface has small lower-case letters. The adjustment gives it the size the pages were made for. */
-body{font-family:'EB Garamond',Georgia,serif;font-size-adjust:.445;font-synthesis-weight:none;-webkit-font-smoothing:antialiased}
+   It has the paper, black and green of the classic homepage. States such as "high risk" are always written out, so they
+   don't need a colour of their own. */
+body[class],body:not([class]){--paper:#eff4ee;--bg:var(--paper);--top:var(--paper);--line:#0d524059;--deep:#dfe8df;--ink:#14191a;--text:#14191a;--soft:#0d5240;--red:#14191a;--orange:#14191a;--amber:#0d5240;--green:#0d5240;--purple:#0d5240;--c:#0d5240;--display:'Libre Caslon Display','Libre Caslon Text',Georgia,serif}
+/* The adjustment gives this typeface the size the pages were made for. */
+body{font-family:'Libre Caslon Text',Georgia,serif;font-size-adjust:.46;-webkit-font-smoothing:antialiased}
 button,input,.plot text,.replay button,.screen.paper{font-family:inherit}
 pre,code,textarea,.screen{font-size-adjust:none}
 a{text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -11,43 +12,49 @@ a{text-decoration-thickness:1px;text-underline-offset:.2em}
 .strip,.clip,.keys,.replay{display:none!important}
 
 /* The bar at the top */
-.topbar{display:flex;box-sizing:border-box;min-height:76px;align-items:center;padding:16px clamp(20px,5vw,96px);background:#fff;border-bottom:1px solid var(--line)}
+.topbar{display:flex;box-sizing:border-box;min-height:76px;align-items:center;padding:16px clamp(20px,5vw,96px);background:var(--paper);border-bottom:1px solid var(--line)}
 .topbar .topbar-inner,.topbar .container{width:100%;max-width:none;padding:0}
-.topbar a,.topbar .name,.brand{font-size:18px;font-weight:400}
+.topbar a,.topbar .name,.brand{font-size:16px;font-weight:400}
+.topbar>:last-child,.brand{font:24px/1 var(--display);font-size-adjust:none}
 
 /* Headings and text */
-h1,article h1,.header h1{font-size:clamp(42px,5.4vw,78px);line-height:1;letter-spacing:-.025em;font-weight:400}
-h2,.content h2,.glance h2{color:var(--ink);font-size:clamp(28px,2.6vw,36px);letter-spacing:-.015em;font-weight:400}
+h1,h2,.pyrun h3{font-family:var(--display);font-size-adjust:none}
+h1,article h1,.header h1{font-size:clamp(42px,5.4vw,78px);line-height:1;letter-spacing:-.02em;font-weight:400}
+h2,.content h2,.glance h2{color:var(--ink);font-size:clamp(30px,2.8vw,40px);line-height:1.08;letter-spacing:-.01em;font-weight:400}
 .header{text-align:left}
 .header p{margin:0;max-width:34em}
-.groups h2{font-size:24px;border-bottom:1px solid var(--line)}
+.groups h2{font-size:28px;border-bottom:1px solid var(--line)}
 .verdict h2{color:inherit}
 
 /* Straight edges and thin lines in place of coloured cards */
 button,.file,pre,textarea,input[type=text],.panel,.verdict,.feedback,.incident,.tags span,.sev,.tip,.glance dl,.hidden-attacks li,.stamps li,.address b{border-radius:0}
 .panel,.glance dl{padding-right:0;padding-left:0;background:none;border:0;border-top:1px solid var(--line)}
 .scan-form::before{display:none}
+.scan-form,.summary,.checks li,.lab .about,body>main .about{background:none}
 .job+.job{border-top-width:1px}
-button,.file,input[type=text],.stamps li{border-width:1px}
-.scan-form .main{color:#fff}
+button,.file,input[type=text],.stamps li{border-width:1px;background:none}
+.main,.scan-form .main{color:var(--paper);background:var(--soft)}
+.main:hover{color:var(--paper);background:var(--ink)}
 .scan-form .main:hover{transform:none;box-shadow:none}
 textarea{background:var(--ink)}
 .scan-form textarea{background:var(--deep)}
-footer{padding-right:clamp(20px,5vw,96px);padding-left:clamp(20px,5vw,96px);background:var(--ink);color:#fff;border:0}
+/* The ribbon above the last lines is drawn from my name, see lines.js. */
+.lines{display:block;flex:none;width:100%;height:clamp(48px,7vw,96px);margin:0 0 16px;color:var(--soft)}
+footer{padding-right:clamp(20px,5vw,96px);padding-left:clamp(20px,5vw,96px);background:var(--soft);color:var(--paper);border:0}
 footer .footer-inner,footer .container{max-width:none;padding:0}
-footer a{color:#fff}
+footer a{color:var(--paper)}
 .incident.critical,.incident.high,.incident.medium{border-left-color:var(--ink)}
 .incident{border-left-width:4px}
 .queue button[aria-current=true],.row [aria-pressed=true],.options [aria-pressed=true]{color:var(--ink);background:var(--deep);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.address b{background:#d5d6da}
+.address b{background:#c3d5c9}
 .route{border-left-width:1px}
-.route li:before{left:-36px;background:#fff;border-width:1px}
-.good{fill:#b4b6bd;background:#b4b6bd}
+.route li:before{left:-36px;background:var(--paper);border-width:1px}
+.good{fill:#8db3a5;background:#8db3a5}
 .bad-bar{fill:var(--ink);background:var(--ink)}
-.plot .rule{stroke:#e6e6e9}
-.plot .hit:hover{fill:#1b1d2614}
+.plot .rule{stroke:#0d524026}
+.plot .hit:hover{fill:#0d524014}
 .sev,.ratings th,.kind,.glance dt a,.full td:before,.content .fine{color:var(--ink)}
-.sev{color:#fff;background:var(--ink)}
+.sev{color:var(--paper);background:var(--ink)}
 .sev.med,.sev.low{color:var(--ink);background:none;box-shadow:inset 0 0 0 1px var(--ink)}
 .kind,.content .fine{color:var(--soft)}
 .numbers{background:none}

@@ -45,6 +45,21 @@
   wall.addEventListener('click', (event) => { if (event.target.closest('a, button')) wall.close(); });
   menu.hidden = false;
 
+  // Phones show a strip of the page behind their own buttons, and pulling past the end shows more of it. It takes the
+  // colour of the section on the screen, so that no white edge appears below it.
+  const root = document.documentElement, screens = [...document.querySelectorAll('main > section')];
+  let shown = screens[0];
+  function paint() {
+    const { backgroundColor } = getComputedStyle(shown);
+    root.style.backgroundColor = backgroundColor === 'rgba(0, 0, 0, 0)' ? '' : backgroundColor;
+  }
+  const middle = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => { if (entry.isIntersecting) shown = entry.target; });
+    paint();
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  screens.forEach((section) => middle.observe(section));
+  addEventListener('viewchange', paint);
+
   new IntersectionObserver(([first]) => {
     const past = !first.isIntersecting && first.boundingClientRect.top < 0;
     up.classList.toggle('on', past);

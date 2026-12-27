@@ -2,6 +2,22 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.19.0 (2026-12-27)
+
+### Added
+- Engraved lines in the classic view, like the ones that protect banknotes and certificates from forgery. Each pattern is drawn from a word. The rings on the first and last screen have one ring for every letter of my name, and the ribbon below each section is drawn from its title.
+
+### Changed
+- The classic view has pale paper, black print and green lines in place of white, black and grey, and the typeface Libre Caslon
+- Projects, experience and education stand in two columns
+
+### Removed
+- My portrait from the classic view
+
+### Fixed
+- Sections of the classic view left up to 42% of the screen empty at the bottom. Their rows now share the height.
+- Pulling the homepage past its end showed a white edge below it. The edge now has the colour of the section above it.
+
 ## 3.18.0 (2026-12-27)
 
 ### Added
