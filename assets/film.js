@@ -92,13 +92,17 @@ function start() {
 
   // On phones the page scrolls inside main, and only main itself can tell what is close.
   const main = section.parentElement, root = getComputedStyle(main).overflowX === 'visible' ? null : main;
-  // The pictures load when the visitor is three screens away, not on every visit.
+  // The pictures load when the visitor is three screens away, not on every visit. The classic view has no film.
   const near = new IntersectionObserver(([{ isIntersecting }]) => {
-    if (!isIntersecting) return;
+    if (!isIntersecting || document.documentElement.dataset.view === 'classic') return;
     near.disconnect();
+    removeEventListener('viewchange', look);
     load();
   }, { root, rootMargin: '300%' });
-  near.observe(section);
+  // Observing it again makes the browser report where it is now.
+  function look() { near.unobserve(section); near.observe(section); }
+  addEventListener('viewchange', look);
+  look();
   // It starts when more than half of it is on the screen, and rewinds once it is out of sight.
   new IntersectionObserver(([{ intersectionRatio }]) => {
     here = intersectionRatio > 0.55;

@@ -2,6 +2,8 @@
 
 The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music.
 
+A switch on the homepage turns the whole site into a classic view: the same text in white, black and grey, without the drawings, music, game and film. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
+
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
 ## Contents
@@ -29,6 +31,9 @@ assets/      Homepage styles, drawings, menu and the resume
   scam-rounds.js     The messages in the game
   film.js, desk/     Me at my desk at the end of the homepage, a film that plays when you get there
   song.js, music.js  The tune, and the code that plays it without audio files
+  view.js            Switches between the colourful and the classic view
+  classic.css        The classic homepage, in place of home.css and scenes.css
+  classic-pages.css  The classic view of all other pages, on top of their own styles
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker
   python-worker.js   Runs the Python tools with Pyodide
@@ -50,7 +55,7 @@ writeups/    Case studies and their step-by-step replays
 - **No code from other websites.** Pyodide, PGlite and jsQR are stored in [`demos/vendor`](demos/vendor). Only the font comes from another host, Google Fonts.
 - **Input is treated as text.** Values from logs, emails and headers are added to the page as text, never as HTML.
 - **Visitor-written rules.** Threat Hunter runs a visitor's own Python rule with `exec`. This is acceptable only because it happens in that visitor's browser, in a worker with its network functions switched off. It must never be moved to a server.
-- **No analytics or cookies.** The site stores nothing in the browser.
+- **No analytics or cookies.** The site stores one thing in the browser: which of the two views the visitor chose. It never leaves the device.
 
 Please report problems as described in [SECURITY.md](SECURITY.md).
 

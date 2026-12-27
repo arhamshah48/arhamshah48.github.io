@@ -45,6 +45,10 @@
   wall.addEventListener('click', (event) => { if (event.target.closest('a, button')) wall.close(); });
   menu.hidden = false;
 
-  new IntersectionObserver(([first]) => up.classList.toggle('on', !first.isIntersecting && first.boundingClientRect.top < 0), { rootMargin: '-25% 0px 0px' })
+  new IntersectionObserver(([first]) => {
+    const past = !first.isIntersecting && first.boundingClientRect.top < 0;
+    up.classList.toggle('on', past);
+    menu.parentElement.classList.toggle('past', past);
+  }, { rootMargin: '-25% 0px 0px' })
     .observe(document.getElementById('intro'));
 })();

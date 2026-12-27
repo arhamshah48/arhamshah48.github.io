@@ -89,6 +89,7 @@ switches.forEach((button) => button.addEventListener('click', () => {
   switches.forEach((other) => other.setAttribute('aria-checked', String(on)));
 }));
 document.querySelector('.panel .sound').hidden = false;
+addEventListener('viewchange', ({ detail }) => music.hush(detail === 'classic'));
 
 // On wide screens the menu stays next to what it opened. On smaller ones the answer takes its place until it is closed.
 const intro = $('intro'), wide = matchMedia('(min-width: 1001px)');

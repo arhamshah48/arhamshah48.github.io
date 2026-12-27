@@ -81,7 +81,7 @@ export function makeRoom(ctx) {
 
 // The tune starts with the first key a visitor plays, because browsers allow no sound before that.
 export function createMusic({ section, onNote, onStart }) {
-  let ctx, room, tune, clock, bar = 0, nextAt = 0, lead, on = true;
+  let ctx, room, tune, clock, bar = 0, nextAt = 0, lead, on = true, hushed = false;
 
   function wake() {
     if (!ctx) {
@@ -125,9 +125,10 @@ export function createMusic({ section, onNote, onStart }) {
     pitches.forEach((pitch, i) => playNote(ctx, room.input, voice, pitch, ctx.currentTime + 0.02 + i * gap, loudness));
   }
 
-  document.addEventListener('visibilitychange', () => {
-    if (clock) ctx[document.hidden ? 'suspend' : 'resume']();
-  });
+  function rest() {
+    if (clock) ctx[hushed || document.hidden ? 'suspend' : 'resume']();
+  }
+  document.addEventListener('visibilitychange', rest);
 
   return {
     // A key plays its own note. The first one adds the rest of its chord, and then the tune comes in.
@@ -139,6 +140,8 @@ export function createMusic({ section, onNote, onStart }) {
     right: () => phrase('marimba', [72, 76, 79, 84], 0.08, 0.16),
     wrong: () => phrase('marimba', [64, 60], 0.17, 0.16),
     finish: () => phrase('piano', [60, 64, 67, 72, 76, 79, 84], 0.07, 0.14),
+    // The classic view is silent. The tune goes on where it was once the visitor comes back.
+    hush(quiet) { hushed = quiet; rest(); },
     toggle() {
       on = !on;
       if (on) { wake(); start(0.1); } else stop();

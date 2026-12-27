@@ -6,6 +6,8 @@ a{color:inherit}
 a:hover{text-decoration-thickness:3px}
 a:focus-visible,button:focus-visible,pre:focus-visible,textarea:focus-visible{outline:4px solid currentColor;outline-offset:3px}
 section{position:relative}
+/* These belong to the classic view, which has its own stylesheet. */
+.masthead,.portrait{display:none}
 .inner{max-width:1160px;margin:0 auto;box-sizing:border-box;padding:clamp(32px,3.6vw,46px) clamp(20px,4vw,40px)}
 .peach{background:var(--peach)}
 .yellow{background:var(--yellow)}
@@ -102,12 +104,13 @@ main>section{height:100vh;height:100svh}
 /* My keyboard, along the bottom of the screen */
 .deck{position:relative;z-index:2;flex:none;background:var(--ink);color:#fff}
 .panel{display:flex;align-items:center;justify-content:flex-end;max-width:1160px;height:44px;margin:0 auto;padding:0 clamp(20px,4vw,40px);box-sizing:border-box}
-.panel:before{content:'';margin-right:auto;width:74px;height:10px;border-radius:5px;background:radial-gradient(circle at 5px 5px,#ff5268 5px,transparent 5.5px),linear-gradient(90deg,transparent 20px,#6c4fc4 20px)}
-.sound{font:700 17px/1 'Rethink Sans',system-ui,sans-serif;cursor:pointer}
-.sound[hidden]{display:none!important}
-.panel .sound{flex:none;display:flex;align-items:center;gap:10px;padding:6px 0;color:#fff;background:none;border:0}
-.panel .sound i{position:relative;width:44px;height:24px;border-radius:12px;background:#8577a8;transition:background .15s}
-.panel .sound i:before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
+/* Two switches: one opens the classic view, the other is for the music. */
+.sound,.view{font:700 17px/1 'Rethink Sans',system-ui,sans-serif;cursor:pointer}
+.sound[hidden],.view[hidden]{display:none!important}
+.panel .sound,.view{flex:none;display:flex;align-items:center;gap:10px;padding:6px 0;color:#fff;background:none;border:0}
+.panel .view{margin-right:auto}
+.panel i,.view i{position:relative;width:44px;height:24px;border-radius:12px;background:#8577a8;transition:background .15s}
+.panel i:before,.view i:before{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
 .panel [aria-checked=true] i{background:#2f9e7d}
 .panel [aria-checked=true] i:before{transform:translateX(20px)}
 .keys{display:grid;grid-template-columns:repeat(14,1fr);gap:3px;height:clamp(62px,14vh,150px);padding-top:5px;background:linear-gradient(#c01733 5px,#160e33 5px)}
@@ -196,6 +199,10 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 .corner{position:fixed;top:16px;right:16px;z-index:5;display:flex;gap:8px}
 #menu,#up,.corner .sound{box-sizing:border-box;height:51px;color:var(--ink);border:2px solid var(--ink);border-radius:6px;cursor:pointer}
 .corner .sound{width:51px;padding:0;display:grid;place-items:center;background:#fff}
+/* Past the first screen, the switch for the classic view is next to the menu button. */
+.corner .view{display:none;height:51px;box-sizing:border-box;padding:0 14px;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:6px}
+.corner.past .view{display:flex}
+#wall .view{display:none}
 .corner .sound svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 .corner [aria-checked=true] .mute,.corner [aria-checked=false] .waves{display:none}
 #menu{display:flex;align-items:center;gap:10px;padding:0 17px 0 11px;background:var(--yellow);font:700 18px/1 'Rethink Sans',system-ui,sans-serif}
@@ -204,7 +211,7 @@ section .clip{flex:none;margin:0;width:100%;height:auto}
 #up{position:fixed;right:16px;bottom:16px;z-index:5;width:51px;display:grid;place-items:center;background:#fff;visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
 #up.on{visibility:visible;opacity:1}
 #up svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-@media (hover:hover){#menu:hover{background:#fff}#up:hover{background:var(--yellow)}}
+@media (hover:hover){#menu:hover{background:#fff}#up:hover,.corner .view:hover{background:var(--yellow)}}
 
 /* The menu opens the control room: a wall of screens, one for each section. A red light marks the one you came from. */
 html:has(#wall[open]){overflow:hidden}
@@ -213,7 +220,7 @@ html:has(#wall[open]){overflow:hidden}
 #wall .room{position:relative;box-sizing:border-box;min-height:100%;max-width:min(1300px,max(712px,118vh));margin:0 auto;padding:26px 24px 0;display:flex;flex-direction:column}
 #wall .top{display:flex;align-items:center;gap:8px 20px;margin-bottom:22px}
 #wall h2{outline:0;margin:0 auto 0 0;font-size:clamp(28px,3.6vw,42px);line-height:1.1;letter-spacing:-.03em}
-#wall .top a,#wall button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 17px 0 14px;font:700 17px/1 'Rethink Sans',system-ui,sans-serif;color:#2b1d52;background:#ffe27a;border:2px solid #ffe27a;border-radius:6px;text-decoration:none;cursor:pointer}
+#wall .top a,#wall .top button{box-sizing:border-box;display:flex;align-items:center;justify-content:center;gap:9px;height:46px;padding:0 17px 0 14px;font:700 17px/1 'Rethink Sans',system-ui,sans-serif;color:#2b1d52;background:#ffe27a;border:2px solid #ffe27a;border-radius:6px;text-decoration:none;cursor:pointer}
 #wall .top a{color:#fff;background:none;border-color:#b8a6ee}
 #wall .top svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 /* The pictures grow until the wall reaches the desk, so no screen size leaves a gap. */
@@ -231,9 +238,11 @@ html:has(#wall[open]){overflow:hidden}
 #wall [aria-current] .name:before{content:'';flex:none;width:12px;height:12px;border-radius:50%;background:#e3203f}
 #wall [aria-current] .shot:after{content:'You are here';position:absolute;left:0;top:0;padding:3px 11px 6px 5px;background:#ffe27a;border-radius:0 0 9px;font-size:15px;line-height:1.2}
 #wall .operator{display:block;flex:none;width:100%;height:170px;padding-top:14px;overflow:visible}
-@media (hover:hover){#wall li a:hover{box-shadow:0 0 0 3px #b8a6ee}#wall .top a:hover{background:#4a3789}#wall button:hover{background:#fff;border-color:#fff}}
+@media (hover:hover){#wall li a:hover{box-shadow:0 0 0 3px #b8a6ee}#wall .top a:hover{background:#4a3789}#wall .top button:hover{background:#fff;border-color:#fff}}
 @media (max-width:760px){
-#wall .room{padding:16px 20px 0}#wall .top{margin-bottom:18px;gap:12px}#wall h2{font-size:min(25px,6.6vw)}#wall .top a,#wall button{width:46px;padding:0}#wall .top span{display:none}
+#wall .room{padding:16px 20px 0}#wall .top{margin-bottom:18px;gap:12px}#wall h2{font-size:min(25px,6.6vw)}#wall .top a,#wall .top button{width:46px;padding:0}#wall .top span{display:none}
+/* On phones there is no room for it next to the menu button, so it is in the menu. */
+.corner.past .view{display:none}#wall .view{display:flex;align-self:start;margin:-8px 0 12px}
 #wall ul{grid-template-columns:1fr 1fr;gap:16px}#wall li a{padding:0;background:none;font-size:16px}#wall .shot{border-radius:8px;box-shadow:0 0 0 2px #4a3789}#wall .shot:before{padding-top:50%}#wall .name{padding:6px 0 0}
 #wall [aria-current]{margin:-6px;padding:6px;border-radius:14px;background:#ffe27a}#wall [aria-current] .shot{box-shadow:none}
 #wall .operator{height:min(100px,13vh);padding-top:16px}

@@ -2,6 +2,12 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.18.0 (2026-12-27)
+
+### Added
+- A classic view of the whole site, for visitors who want just the facts. A switch on the homepage turns it on and off. It has the same text in one typeface and three colours, taken from my portrait: white, black and grey. The drawings, computer, game, keyboard, music, film and replays are left out.
+- The browser remembers the choice, and the other pages follow it. An address that ends in `?view=classic` opens the site in the classic view.
+
 ## 3.17.0 (2026-12-26)
 
 ### Changed
