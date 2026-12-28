@@ -1,8 +1,8 @@
 /* The classic view of every page behind the homepage. It is loaded after the page's own styles and switched on by view.js.
-   It has the white page, dark blue cards and orange-red of the classic homepage. States such as "high risk" are always
+   It has the white page, blue-black cards and deep red of the classic homepage. States such as "high risk" are always
    written out, so they don't need a colour of their own. */
 html{background:#fff}
-body[class],body:not([class]){--accent:#d63f10;--paper:#fff;--bg:#fff;--top:#fff;--line:#cdd5ea;--deep:#e6ebf8;--code:#0a2063;--ink:#0a2063;--on:#fff;--text:#27345f;--soft:#46547f;--blue:#0a2063;--red:#c8380c;--orange:#0a2063;--amber:#0a2063;--green:#0a2063;--purple:#c8380c;--c:#0a2063}
+body[class],body:not([class]){--accent:#be1f0f;--paper:#fff;--bg:#fff;--top:#fff;--line:#d2d6e2;--deep:#e9ebf2;--code:#070e26;--ink:#070e26;--on:#fff;--text:#262c40;--soft:#4a5268;--blue:#070e26;--red:#be1f0f;--orange:#070e26;--amber:#070e26;--green:#070e26;--purple:#be1f0f;--c:#070e26}
 body{font-family:Sora,system-ui,sans-serif;font-size:17px}
 button,input,.plot text,.replay button,.screen.paper{font-family:inherit}
 a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.24em}
@@ -13,8 +13,8 @@ b,strong,dt,th,label,legend,summary{font-weight:600}
 /* The extras */
 .strip,.clip,.keys,.replay{display:none!important}
 
-/* Cards like those on the homepage. The colours turn round on them: what is dark blue on the page is white here. */
-.panel,.chapter,.wrap .groups,.glance dl,.pyrun,.scan-form,.summary,.numbers,#results .checks li,.scanner .about{--line:#3a5194;--deep:#1b3680;--code:#05123d;--ink:#fff;--on:#0a2063;--text:#e3e9f8;--soft:#c9d4f0;--red:#ff9468;--orange:#fff;--amber:#fff;--green:#fff;--purple:#ff9468;--c:#fff;color:var(--text);background:#0a2063;border-color:#0a2063;border-radius:20px;color-scheme:dark}
+/* Cards like those on the homepage. The colours turn round on them: what is blue-black on the page is white here. */
+.panel,.chapter,.wrap .groups,.glance dl,.pyrun,.scan-form,.summary,.numbers,#results .checks li,.scanner .about{--line:#33406b;--deep:#18244c;--code:#131d40;--ink:#fff;--on:#070e26;--text:#e4e8f2;--soft:#c3cade;--red:#ff8069;--orange:#fff;--amber:#fff;--green:#fff;--purple:#ff8069;--c:#fff;color:var(--text);background:#070e26;border-color:#070e26;border-radius:20px;color-scheme:dark}
 .chapter,.wrap .groups{margin-top:28px;padding:36px 40px}
 .intro+.chapter,.intro+.groups{margin-top:44px}
 .scan-form::before{display:none}
@@ -35,14 +35,14 @@ h3{font-weight:600}
 .header p{margin:0;max-width:34em}
 .groups h2{font-size:22px;border-bottom:2px solid var(--accent)}
 pre,textarea,.screen,.pyrun pre,.scan-form textarea,.about pre{color:#fff;background:var(--code);border:0;border-radius:12px}
-.scan-form textarea::placeholder{color:#c9d4f0}
+.scan-form textarea::placeholder{color:#c3cade}
 p code,li code{color:var(--ink)}
 .feedback,.message{color:var(--ink);background:var(--deep);border-color:var(--deep);border-radius:12px}
 
 /* Buttons and fields */
 button,.file{color:var(--ink);background:none;border:1px solid var(--ink);border-radius:24px;font-weight:600}
 button:hover,.file:hover{color:var(--ink);background:var(--deep)}
-input[type=text]{color:#0a2063;background:#fff;border:1px solid #fff;border-radius:12px}
+input[type=text]{color:#070e26;background:#fff;border:1px solid #fff;border-radius:12px}
 input{accent-color:var(--accent)!important;color-scheme:light}
 fieldset label:has(:checked){font-weight:600}
 .main,.scan-form .main{color:#fff;background:var(--accent);border:1px solid var(--accent)}
@@ -67,7 +67,7 @@ fieldset label:has(:checked){font-weight:600}
 .incident.medium{border-left-color:var(--soft)}
 .route{border-left:2px solid var(--line)}
 .route li:before{left:-36px;background:var(--accent);border:3px solid var(--on)}
-.good{fill:#8ea2de;background:#8ea2de}
+.good{fill:#8b9ac6;background:#8b9ac6}
 .bad-bar{fill:var(--accent);background:var(--accent)}
 .plot .rule{stroke:#ffffff26}
 .plot .hit:hover{fill:#ffffff1f}

@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.26.0 (2026-12-28)
+
+### Changed
+- The cards of the classic view are a blue that is almost black, and the orange-red is now a deep red.
+
 ## 3.25.0 (2026-12-28)
 
 ### Changed
