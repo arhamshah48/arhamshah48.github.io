@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.22.1 (2026-12-28)
+
+### Fixed
+- The classic view no longer stays blank when its stylesheets arrive after the rest of the page
+
 ## 3.22.0 (2026-12-28)
 
 ### Added
