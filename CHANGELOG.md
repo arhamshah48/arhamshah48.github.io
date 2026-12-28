@@ -2,6 +2,12 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.25.0 (2026-12-28)
+
+### Changed
+- The classic view is white with dark blue cards and orange-red details, on the homepage and on every other page.
+- Experience, Education and Skills are set on cards too.
+
 ## 3.24.0 (2026-12-28)
 
 ### Changed

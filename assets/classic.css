@@ -1,10 +1,10 @@
-/* The classic view of the homepage: a folder of five cards in midnight blue, white and magenta. It takes the place of home.css and
+/* The classic view of the homepage: a folder of five dark blue cards on a white page, with orange-red. It takes the place of home.css and
    scenes.css, see view.js. The first card tells my story along a line of years, see story.js.
    On computers and tablets the open card fills the screen. Every size follows from --size, which grows and shrinks with
    the window. */
-:root{--blue:#17126b;--soft:#4b4880;--magenta:#e0007a;--line:#d2cff0;--pale:#e6e4f8;--size:clamp(13px,min(1.17vw,1.95vh),30px);--edge:max(clamp(16px,5vw,84px),50vw - var(--size)*42)}
-html{background:var(--blue)}
-body{margin:0;color:#fff;font:var(--size)/1.45 Sora,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+:root{--blue:#0a2063;--soft:#c9d4f0;--orange:#d63f10;--line:#3a5194;--year:#1b3680;--size:clamp(13px,min(1.17vw,1.95vh),30px);--edge:max(clamp(16px,5vw,84px),50vw - var(--size)*42)}
+html{background:#fff}
+body{margin:0;color:var(--blue);font:var(--size)/1.45 Sora,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
 h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 i{font-style:normal}
@@ -23,28 +23,28 @@ main>section,#up,.sound,#menu{display:none!important}
 .corner{position:absolute;top:0;right:var(--edge);height:calc(var(--size)*4.4);display:flex;align-items:center}
 .view{display:flex;align-items:center;gap:.6em;padding:8px 0;line-height:1}
 .view[hidden]{display:none}
-.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:var(--magenta)}
+.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:var(--orange)}
 .view i:before{content:'';position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#fff}
 
 /* The folder */
 .folder{box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;grid-template:auto auto 1fr auto/minmax(0,1fr);padding:0 var(--edge)}
 h1{height:calc(var(--size)*4.4);display:flex;align-items:center;font-size:1.65em;font-weight:600;letter-spacing:-.03em}
 nav{display:flex;gap:.35em;padding:0 1.4em}
-nav a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.4em 1.35em;border-radius:.8em .8em 0 0;color:#dcdaf7;font-size:1.1em;text-decoration:none}
-nav a:hover{color:#fff;background:#2c268f}
+nav a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.4em 1.35em;border-radius:.8em .8em 0 0;color:#46547f;font-size:1.1em;text-decoration:none}
+nav a:hover{color:var(--blue);background:#e6ebf8}
 nav a:last-child{margin-left:auto}
-nav a:last-child:not([aria-current]){color:#fff;background:var(--magenta);font-weight:600}
-nav a:last-child:not([aria-current]):hover{color:var(--blue);background:#fff}
-nav a[aria-current]{color:var(--blue);background:#fff;font-weight:600}
+nav a:last-child:not([aria-current]){color:#fff;background:var(--orange);font-weight:600}
+nav a:last-child:not([aria-current]):hover{background:var(--blue)}
+nav a[aria-current]{color:#fff;background:var(--blue);font-weight:600}
 .cards{display:grid}
-.card{display:none;position:relative;box-sizing:border-box;flex-direction:column;justify-content:space-between;gap:1.5em;padding:calc(var(--size)*2.6) calc(var(--size)*3);color:var(--blue);background:#fff;border-radius:calc(var(--size)*1.4);box-shadow:0 calc(var(--size)*.45) 0 var(--magenta)}
+.card{display:none;position:relative;box-sizing:border-box;flex-direction:column;justify-content:space-between;gap:1.5em;padding:calc(var(--size)*2.6) calc(var(--size)*3);color:#fff;background:var(--blue);border-radius:calc(var(--size)*1.4);box-shadow:0 calc(var(--size)*.45) 0 var(--orange)}
 .card.on{display:flex}
 .card p{color:var(--soft)}
-.card p b,.card p a{color:var(--blue)}
-.card a:hover,.card p a:hover{color:var(--magenta)}
+.card p b,.card p a{color:#fff}
+.card a:hover{text-decoration-color:var(--orange)}
 .go{display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.6em;padding:calc(var(--size)*1.75) 0 calc(var(--size)*1.3)}
-.solid{padding:.75em 1.5em;border-radius:2em;color:var(--blue);background:#fff;font-weight:600;text-decoration:none}
-.solid:hover{color:#fff;background:var(--magenta)}
+.solid{padding:.75em 1.5em;border-radius:2em;color:#fff;background:var(--blue);font-weight:600;text-decoration:none}
+.solid:hover{background:var(--orange)}
 
 /* The story. All steps share one place, so the line stays where it is. */
 .story{flex:1;display:grid;align-items:center}
@@ -53,21 +53,21 @@ nav a[aria-current]{color:var(--blue);background:#fff;font-weight:600}
 .step h2{max-width:11.5em;font-size:4em;line-height:1.1;letter-spacing:-.035em}
 .step p{max-width:31em;margin-top:.55em;font-size:1.25em;text-wrap:pretty}
 .step h2+p{margin-top:1.3em}
-.step:before{content:attr(data-year);content:attr(data-year)/'';position:absolute;z-index:0;right:calc(var(--size)*2.2);top:calc(50% - var(--size)*2.6);transform:translateY(-50%);color:var(--pale);font-size:13.4em;font-weight:600;line-height:.8;letter-spacing:-.08em;pointer-events:none}
+.step:before{content:attr(data-year);content:attr(data-year)/'';position:absolute;z-index:0;right:calc(var(--size)*2.2);top:calc(50% - var(--size)*2.6);transform:translateY(-50%);color:var(--year);font-size:13.4em;font-weight:600;line-height:.8;letter-spacing:-.08em;pointer-events:none}
 .step>*{position:relative}
 .track{display:flex;align-items:end;gap:2.4em}
 .line{flex:1;display:grid;grid-template-columns:repeat(6,1fr) auto}
 .line button{position:relative;min-height:44px;padding:0 0 1.7em;color:var(--soft);font-size:1.1em;text-align:left}
-.line button:hover{color:var(--blue)}
-.line button:before,.line button:after{content:'';position:absolute;left:0;background:#a5a2d2}
+.line button:hover{color:#fff}
+.line button:before,.line button:after{content:'';position:absolute;left:0;background:#7f93cc}
 .line button:before{right:0;bottom:.5em;height:2px}
 .line button:after{bottom:.05em;width:1em;height:1em;border-radius:50%}
 .line button:last-child:before{display:none}
-.line button.done:before,.line button.done:after,.line button[aria-current]:after{background:var(--magenta)}
-.line button[aria-current]{color:var(--blue);font-weight:600}
-.line button[aria-current]:after{box-shadow:0 0 0 .35em #e0007a40}
+.line button.done:before,.line button.done:after,.line button[aria-current]:after{background:var(--orange)}
+.line button[aria-current]{color:#fff;font-weight:600}
+.line button[aria-current]:after{box-shadow:0 0 0 .35em #d63f1066}
 .onward{min-width:8em;padding:.7em 1.3em;border-radius:2em;box-shadow:inset 0 0 0 1px var(--soft)}
-.onward:hover{color:#fff;background:var(--magenta);box-shadow:none}
+.onward:hover{background:var(--orange);box-shadow:none}
 
 /* Two columns on a card */
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:3.4em}
@@ -87,7 +87,7 @@ nav a[aria-current]{color:var(--blue);background:#fff;font-weight:600}
 .pair ul{flex:1;display:grid;grid-template-rows:repeat(5,1fr);margin-top:1.2em}
 .pair li{align-content:center;padding:.6em 0;border-top:1px solid var(--line)}
 .pair li a{font-size:1.1em;font-weight:600;line-height:1.3;text-decoration-color:transparent}
-.pair li a:hover{text-decoration-color:currentColor}
+.pair li a:hover{text-decoration-color:var(--orange)}
 .pair li span{display:block;margin-top:.15em;color:var(--soft)}
 
 .groups{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em 2.8em}
@@ -129,7 +129,7 @@ nav a[aria-current]{color:var(--blue);background:#fff;font-weight:600}
 .corner{right:16px;height:56px}
 .view{font-size:15px}
 h1{height:56px;padding-left:8px;font-size:20px}
-nav{position:sticky;z-index:1;top:0;gap:2px;padding:0 8px;background:var(--blue)}
+nav{position:sticky;z-index:1;top:0;gap:2px;padding:0 8px;background:#fff}
 nav a{flex:1 1 auto;justify-content:center;padding:4px;border-radius:10px 10px 0 0;font-size:min(14px,3.7vw)}
 .card{gap:22px;padding:24px 20px;border-radius:18px}
 .go{gap:10px 18px;padding:20px 8px 12px;font-size:15px}
