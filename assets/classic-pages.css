@@ -1,9 +1,9 @@
 /* The classic view of every page behind the homepage. It is loaded after the page's own styles and switched on by view.js.
-   It has the white, black and blue of the classic homepage. States such as "high risk" are always written out, so they
+   It has the navy, white and brass of the classic homepage. States such as "high risk" are always written out, so they
    don't need a colour of their own. */
-body[class],body:not([class]){--paper:#fff;--bg:#fff;--top:#fff;--line:#16181d40;--deep:#edf0f6;--ink:#16181d;--text:#16181d;--soft:#16181d;--blue:#1d3c6e;--red:#16181d;--orange:#16181d;--amber:#1d3c6e;--green:#1d3c6e;--purple:#1d3c6e;--c:#1d3c6e}
+body[class],body:not([class]){--paper:#fff;--bg:#fff;--top:#fff;--line:#13264a33;--deep:#eef1f6;--ink:#13264a;--text:#13264a;--soft:#13264a;--bronze:#86590f;--brass:#e2bd78;--red:#13264a;--orange:#13264a;--amber:#86590f;--green:#86590f;--purple:#86590f;--c:#13264a}
 /* The adjustment gives this typeface the size the pages were made for. */
-body{font-family:'Source Serif 4',Georgia,serif;font-size-adjust:.49}
+body{font-family:'Source Sans 3',system-ui,sans-serif}
 button,input,.plot text,.replay button,.screen.paper{font-family:inherit}
 pre,code,textarea,.screen{font-size-adjust:none}
 a{text-decoration-thickness:1px;text-underline-offset:.2em}
@@ -12,18 +12,18 @@ a{text-decoration-thickness:1px;text-underline-offset:.2em}
 .strip,.clip,.keys,.replay{display:none!important}
 
 /* The bar at the top */
-.topbar{display:flex;box-sizing:border-box;min-height:68px;align-items:center;padding:16px clamp(20px,5vw,96px);background:var(--paper);border-bottom:1px solid var(--line)}
+.topbar{display:flex;box-sizing:border-box;min-height:68px;align-items:center;padding:16px clamp(20px,5vw,96px);color:#fff;background:var(--ink);border:0}
 .topbar .topbar-inner,.topbar .container{width:100%;max-width:none;padding:0}
-.topbar a,.topbar .name,.brand{font-size:16px;font-weight:400}
-.topbar>a:last-child,.topbar .name,.brand{font-size:18px;font-weight:600}
+.topbar a,.topbar .name,.brand{color:#fff;font-size:16px;font-weight:400}
+.topbar>a:last-child,.topbar .name,.brand{font:22px/1 Marcellus,Georgia,serif}
 
 /* Headings and text */
-h1,h2,h3,.pyrun h3{font-family:inherit;font-size-adjust:none}
-h1,article h1,.header h1{font-size:clamp(36px,4.2vw,58px);line-height:1.04;letter-spacing:-.025em;font-weight:600}
-h2,.content h2,.glance h2{color:var(--blue);font-size:clamp(24px,2vw,28px);line-height:1.15;letter-spacing:-.01em;font-weight:600}
+h1,h2,.pyrun h3{font-family:Marcellus,Georgia,serif}
+h1,article h1,.header h1{font-size:clamp(38px,4.6vw,66px);line-height:1.06;letter-spacing:-.015em;font-weight:400}
+h2,.content h2,.glance h2{color:var(--ink);font-size:clamp(26px,2.3vw,32px);line-height:1.15;letter-spacing:0;font-weight:400}
 .header{text-align:left}
 .header p{margin:0;max-width:34em}
-.groups h2{font-size:22px;border-bottom:1px solid var(--line)}
+.groups h2{font-size:24px;border-bottom:1px solid var(--line)}
 .verdict h2{color:inherit}
 
 /* Straight edges and thin lines in place of coloured cards */
@@ -33,14 +33,14 @@ button,.file,pre,textarea,input[type=text],.panel,.verdict,.feedback,.incident,.
 .scan-form,.summary,.checks li,.lab .about,body>main .about{background:none}
 .job+.job{border-top-width:1px}
 button,.file,input[type=text],.stamps li{border-width:1px;background:none}
-.main,.scan-form .main{color:#fff;background:var(--blue)}
-.main:hover{color:#fff;background:var(--ink)}
+.main,.scan-form .main{color:var(--ink);background:var(--brass);border-color:var(--brass)}
+.main:hover{color:#fff;background:var(--ink);border-color:var(--ink)}
 .scan-form .main:hover{transform:none;box-shadow:none}
 textarea{background:var(--ink)}
 .scan-form textarea{background:var(--deep)}
-footer{padding-right:clamp(20px,5vw,96px);padding-left:clamp(20px,5vw,96px);background:#fff;color:var(--ink);border:0;border-top:1px solid var(--ink)}
+footer{padding-right:clamp(20px,5vw,96px);padding-left:clamp(20px,5vw,96px);background:var(--ink);color:#fff;border:0}
 footer .footer-inner,footer .container{max-width:none;padding:0}
-footer a{color:var(--blue);font-weight:400}
+footer a{color:#fff;font-weight:400}
 .incident.critical,.incident.high,.incident.medium{border-left-color:var(--ink)}
 .incident{border-left-width:4px}
 .queue button[aria-current=true],.row [aria-pressed=true],.options [aria-pressed=true]{color:var(--ink);background:var(--deep);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
@@ -49,8 +49,8 @@ footer a{color:var(--blue);font-weight:400}
 .route li:before{left:-36px;background:var(--paper);border-width:1px}
 .good{fill:#93a5c6;background:#93a5c6}
 .bad-bar{fill:var(--ink);background:var(--ink)}
-.plot .rule{stroke:#16181d26}
-.plot .hit:hover{fill:#1d3c6e14}
+.plot .rule{stroke:#13264a26}
+.plot .hit:hover{fill:#13264a14}
 .sev,.ratings th,.kind,.glance dt a,.full td:before,.content .fine{color:var(--ink)}
 .sev{color:var(--paper);background:var(--ink)}
 .sev.med,.sev.low{color:var(--ink);background:none;box-shadow:inset 0 0 0 1px var(--ink)}

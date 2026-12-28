@@ -13,7 +13,7 @@
   function apply() {
     root.dataset.view = view;
     sheets.forEach((sheet) => { sheet.media = sheet.dataset.view === view ? 'all' : 'not all'; });
-    if (colour) colour.content = view === 'classic' ? '#ffffff' : usual;
+    if (colour) colour.content = view === 'classic' ? '#13264a' : usual;
     document.querySelectorAll('.view').forEach((button) => button.setAttribute('aria-checked', String(view === 'classic')));
     dispatchEvent(new CustomEvent('viewchange', { detail: view }));
   }

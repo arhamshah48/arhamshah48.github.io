@@ -1,148 +1,193 @@
 /* The classic view of the homepage. It takes the place of home.css and scenes.css, see view.js. The text is the same, set
-   like a printed resume: two pages, two columns, one typeface, and white, black and blue. On computers and tablets each
-   page fills one screen, and every size follows from --size, which grows and shrinks with the window. */
-:root{--ink:#16181d;--blue:#1d3c6e;--wide:1.16vw;--size:clamp(14px,min(var(--wide),2.13vh),27px);--bar:calc(var(--size)*3.7);--edge:max(clamp(20px,5vw,90px),50vw - var(--size)*41)}
+   like a designed resume of two pages in navy, white and brass. A navy panel holds what a recruiter looks for twice: who
+   I am and how to reach me. On computers and tablets each page fills one screen, and every size follows from --size,
+   which grows and shrinks with the window. */
+:root{--navy:#13264a;--brass:#e2bd78;--bronze:#86590f;--line:#13264a33;--display:Marcellus,Georgia,serif;--wide:1.16vw;--size:clamp(13.8px,min(var(--wide),2.06vh),27px);--bar:calc(var(--size)*3.8);--edge:max(clamp(20px,4.6vw,84px),50vw - var(--size)*41);--panel:calc(var(--edge) + var(--size)*24.6)}
 html{scroll-snap-type:y proximity}
 /* Narrow windows have more height to spare, so the text can be larger there. */
 @media (max-aspect-ratio:17/10){
-:root{--wide:1.26vw}
+:root{--wide:1.2vw}
 }
 @media (max-aspect-ratio:3/2){
 :root{--wide:1.4vw}
 }
-@media (max-aspect-ratio:1/1){
-:root{--wide:1.9vw}
-}
-body{margin:0;background:#fff;color:var(--ink);font:var(--size)/1.4 'Source Serif 4',Georgia,serif;-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--navy);font:var(--size)/1.38 'Source Sans 3',system-ui,sans-serif;-webkit-text-size-adjust:100%}
 h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3,strong,b,dt{font-weight:600}
-a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:.2em}
+h1,h2,h3,.motto,.stats b,.turn:first-child{font-family:var(--display);font-weight:400}
+strong,b,dt{font-weight:600}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 
 /* The extras of the colourful view */
-.stage,.deck,.badge img,.clip,.film,.skyline,.sound,#up,#menu,.operator,.links a+a{display:none!important}
+.stage,.deck,.badge img,.clip,.film,.skyline,.sound,#up,#menu,.operator,.links a+a,.comma{display:none!important}
 
 /* The switch */
 .corner{position:fixed;z-index:1;top:0;right:var(--edge);height:var(--bar);display:flex;align-items:center}
 .view{display:flex;align-items:center;gap:.6em;padding:8px 0;color:inherit;background:none;border:0;font:inherit;line-height:1;cursor:pointer}
 .view[hidden]{display:none}
-.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border:1px solid var(--blue);border-radius:10px}
-.view i:before{content:'';position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#fff}
-.view[aria-checked=true] i{background:var(--blue)}
+.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:currentColor}
+.view i:before{content:'';position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#fff}
 
-/* The two pages */
-.page{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;padding:var(--bar) var(--edge) calc(var(--size)*1.4);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--size)*1.5) calc(var(--size)*4.6);scroll-snap-align:start}
-/* Contact stands under experience and skills under education, each at its own height. */
-.page+.page{grid-template-rows:auto 1fr auto}
-#experience{grid-area:1/1/span 2}
-#contact{grid-area:3/1}
-#education{grid-area:1/2}
-#skills{grid-area:2/2/span 2}
+/* The two pages: a navy panel on the left, white on the right */
+.page{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;padding:var(--bar) var(--edge) calc(var(--size)*1.6);display:grid;grid-template-columns:calc(var(--panel) - var(--edge)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--size)*1.6) calc(var(--size)*3.2);background:linear-gradient(to right,var(--navy) var(--panel),#fff var(--panel));scroll-snap-align:start}
+/* The panel and the white side divide the height each in their own way. */
+.page+.page{grid-template-rows:4fr 1fr auto}
 section,section>.inner,.cards{display:flex;flex-direction:column}
 section>.inner,.cards{flex:1}
-section:not(#intro){border-top:1px solid var(--ink);padding-top:.6em}
 #projects,#demos{scroll-margin-top:100vh}
 #experience,#education{scroll-margin-top:var(--bar)}
-.turn{grid-column:1/-1;text-align:right}
-/* On the second page my name stands in the bar. */
-.turn:first-child{position:absolute;top:0;left:0;height:var(--bar);display:flex;align-items:center}
-.turn:first-child a{color:inherit;font-weight:600;text-decoration:none}
-h2{color:var(--blue);font-size:1.5em;line-height:1.15;letter-spacing:-.01em}
+#experience{grid-area:1/2}
+#education{grid-area:2/2/span 2}
+#skills{grid-area:1/1/span 2}
+#contact{grid-area:3/1}
+#projects,#demos,.turn{grid-column:2}
+#intro,#skills,#contact,.turn:first-child{padding-right:calc(var(--size)*3.2);color:#fff}
+.turn{text-align:right}
+/* On the second page my name stands at the top of the panel. */
+.turn:first-child{grid-column:1;position:absolute;top:0;left:0;height:var(--bar);display:flex;align-items:center;font-size:1.35em}
+.turn:first-child a{text-decoration:none}
+h2{font-size:1.95em;line-height:1.1}
 
 /* The first page */
-#intro{grid-column:1/-1}
-.hero .copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--size)*4.6);padding-top:.2em}
-h1{margin-left:-.04em;font-size:5.9em;line-height:.95;letter-spacing:-.035em;white-space:nowrap;font-variation-settings:'opsz' 60}
-.about{display:contents}
-.motto{grid-column:2;grid-row:1;align-self:end;font-size:1.9em;line-height:1.15;letter-spacing:-.01em}
-.motto br{display:none}
-.when{grid-column:1;grid-row:2;margin-top:.9em;font-weight:600}
-.about p:not(.when,.motto){grid-column:2;grid-row:2;margin-top:.9em}
+#intro{grid-area:1/1/-1/2}
+.hero .copy,.about{flex:1;display:flex;flex-direction:column}
+h1{margin-left:-.03em;font-size:6.8em;line-height:.94;letter-spacing:-.02em}
+.motto{margin-top:1em;color:var(--brass);font-size:1.75em;line-height:1.2}
+.when{margin-top:auto;font-weight:600}
+.when span{display:block}
+.when .bar{display:none}
+.about p:not(.when,.motto){margin-top:.7em}
 .buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1.6em}
-#intro .buttons{grid-column:2;margin-top:1em}
-.buttons .solid{padding:.5em 1.1em;color:#fff;background:var(--blue);text-decoration:none}
-.buttons .solid:hover{background:var(--ink)}
-.intro{margin-top:.35em}
-.cards{justify-content:space-between;gap:.55em;margin-top:.7em}
-h3,.card strong,.role b,.when,.motto{text-wrap:balance}
-h3,.card strong{display:block;font-size:1.16em;line-height:1.25}
-/* What height is left goes between the two projects, and a little of it between the lines of each. */
-.case{flex:2 1 auto;display:flex}
-.case+.case{flex-grow:5}
-.case .text{flex:1;display:grid;grid-template-rows:auto auto 1fr auto 1fr auto}
-.case+.case .text{grid-template-rows:3fr auto auto 1fr auto 1fr auto}
-.case .stats{grid-row:-4}
-.case .links{grid-row:-2}
-.case+.case h3{grid-row:2}
-.case+.case .text>p:not(.links){grid-row:3}
-.stats{margin:0;padding:0;list-style:none}
-.stats{display:flex;flex-wrap:wrap;gap:0 1.5em}
-.stats b{font-size:1.45em;line-height:1.3}
+#intro .buttons{margin-top:1.4em}
+.buttons .solid{padding:.6em 1.2em;color:var(--navy);background:var(--brass);font-weight:600;text-decoration:none}
+.buttons .solid:hover{background:#fff}
+#projects .inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);column-gap:calc(var(--size)*2)}
+.intro{align-self:end}
+.cards{margin-top:.8em}
+#projects .cards{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-template-rows:auto auto 1fr auto}
+.case,.case .text{display:grid;grid-row:span 4;grid-template-rows:subgrid}
+.case .text{border-top:2px solid var(--navy);padding-top:.7em}
+h3{font-size:1.4em;line-height:1.2;text-wrap:balance}
+.case .text>p{margin-top:.3em}
+.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:.9em;margin:0;padding:.9em 0 .6em;list-style:none}
+.stats li{display:flex;flex-direction:column}
+.stats b{font-size:3.7em;line-height:1}
+.links a,.go,.more,.turn:last-child a{color:var(--bronze);font-weight:600}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em calc(var(--size)*2)}
 .tile,.card{color:inherit;text-decoration:none}
-.tile .text{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:1em}
-.tile strong,.go{color:var(--blue);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.2em}
-.tile .text>span:not(.tag){grid-column:1/-1;grid-row:2}
-.tile:hover strong,.card:hover .go{text-decoration-thickness:2px}
+.tile{border-top:1px solid var(--line);padding-top:.6em}
+.tile .text{display:flex;flex-direction:column;text-wrap:balance}
+.tile strong{font-size:1.1em}
+.tag{color:var(--bronze)}
+.tile:hover{border-color:var(--navy)}
+.tile:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 
-/* The second page. Rows share what height is left, so that the columns end level. */
-.card,.card .text,.wide .text>span:not(.go){flex:1 1 auto;display:flex;flex-direction:column;gap:.4em}
-.role,.go{margin-top:auto}
-/* The first role stays close to its heading. */
-.card strong+.role,.card strong+span:not(.role)+.role{margin-top:0}
-.swipe strong+span:not(.role){margin-top:-.4em}
-.swipe{gap:.9em}
-.swipe .card{flex-grow:2}
-.swipe .card+.card{flex-grow:4}
-.swipe .card+.card strong{margin-top:auto}
-.wide .text{gap:.8em}
-.role b{display:block;line-height:1.25}
-.go{align-self:flex-start}
-.date{white-space:nowrap}
+/* The second page */
+.swipe,.wide .text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--size)*2)}
+.card,.card .text{display:flex;flex-direction:column}
+.card .text,.wide{flex:1}
+.wide .text{display:grid;grid-template-rows:minmax(0,1fr) auto}
+.wide .text>span:not(.go){display:flex;flex-direction:column}
+.card strong{font-size:1.1em}
+.card strong+.role,.card strong+span:not(.role)+.role{margin-top:.5em}
+.go{margin-top:.1em;align-self:flex-start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+.card:hover .go{text-decoration-thickness:2px}
+/* A timeline: the newest role on top, and a line that leads down to the one before */
+.role{position:relative;flex:1 1 auto;display:flex;flex-direction:column;padding:0 0 .55em 1.5em}
+.role:before{content:'';position:absolute;left:.3em;top:.55em;bottom:-.55em;border-left:1px solid var(--bronze)}
+.role:not(:has(+.role)):before{display:none}
+.role:after{content:'';position:absolute;left:0;top:.45em;width:.6em;height:.6em;border-radius:50%;background:var(--bronze)}
+.role>span{display:contents}
+.role b{line-height:1.3;text-wrap:balance}
+.date{order:-1;color:var(--bronze)}
 .heading{display:flex;justify-content:space-between;align-items:baseline}
-#skills dl{flex:1;display:flex;flex-direction:column;justify-content:space-between;gap:.3em;margin-top:.7em}
-#skills dl div{display:grid;grid-template-columns:11.9em minmax(0,1fr)}
+#skills .more{color:var(--brass)}
+#skills dl{flex:1;max-height:25.5em;display:flex;flex-direction:column;justify-content:space-between;gap:.3em;margin-top:.6em}
+#skills dt{color:var(--brass)}
 #skills dd span{white-space:nowrap}
 #skills dd span:not(:last-child):after{content:','}
-#contact .pin{flex:1;display:flex}
-#contact .copy{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:.8em}
-.totop{margin-top:auto}
+#contact{justify-content:flex-end}
+#contact h2{font-size:1.6em;text-wrap:balance}
+#contact .copy{display:flex;flex-direction:column;align-items:flex-start;gap:.6em}
+#contact .copy>p{max-width:22em}
 
-/* A tablet held upright */
+/* A short window: the way back to the top gives its line to the rest. */
+@media screen and (min-width:701px) and (max-height:690px){
+.totop{display:none}
+}
+
+/* A tablet held upright, or a sheet of paper: the panel lies across the top of the first page and the bottom of the second one. */
 @media (max-aspect-ratio:1/1){
-h1{font-size:3.9em}
-#skills dl div{display:block}
+:root{--size:clamp(14px,min(1.9vw,1.4vh),24px);--edge:calc(var(--size)*3)}
+.page,.page+.page{display:flex;flex-direction:column;gap:0;padding:0;background:none}
+h1{font-size:6.2em}
+.motto{margin-top:.6em}
+.about p.when{margin-top:auto;padding-top:.8em}
+.when span,.when .bar{display:inline}
+#intro,#skills,#contact{padding:0 var(--edge);background:var(--navy)}
+#intro{flex:3 1 auto;padding-top:var(--bar);padding-bottom:calc(var(--size)*1.6)}
+.corner{left:0;right:0;justify-content:flex-end;padding:0 var(--edge);color:#fff;background:var(--navy)}
+.view i:before{background:var(--navy)}
+#projects,#demos,#experience,#education{flex:2 1 auto;padding:calc(var(--size)*1.4) var(--edge) 0}
+#education{padding-bottom:calc(var(--size)*1.2)}
+.turn:not(:first-child){padding:calc(var(--size)*.9) var(--edge) calc(var(--size)*1.2)}
+.turn:first-child{z-index:2;left:var(--edge);padding:0}
+#skills{flex:1 1 auto;padding-top:calc(var(--size)*1.4)}
+#skills dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;gap:.5em calc(var(--size)*2);align-content:space-between}
+#contact{padding-top:calc(var(--size)*1.4);padding-bottom:calc(var(--size)*1.6)}
+#contact .copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em calc(var(--size)*2)}
+#contact .buttons{grid-column:2;grid-row:1/span 2}
+#experience{padding-top:calc(var(--bar) + var(--size)*1.2)}
+#experience{scroll-margin-top:0}
+body{line-height:1.33}
+#skills h2,#education h2,#experience h2{font-size:1.75em}
+.role{padding-bottom:.4em}
+#skills dl,.cards{margin-top:.5em}
+.totop{display:none}
 }
 
 /* Phones: one column, which scrolls like any document */
 @media screen and (max-width:700px){
-:root{--size:15.5px;--bar:52px;--edge:20px}
+:root{--size:16px;--bar:54px;--edge:22px}
 html{scroll-snap-type:none;scroll-padding-top:var(--bar)}
-.corner{left:0;right:0;justify-content:flex-end;padding:0 var(--edge);background:#fff}
-.page,.hero .copy{display:flex;flex-direction:column}
-.page{min-height:0;gap:26px;padding-bottom:0}
-.page+.page{padding:26px var(--edge) 28px}
+.corner{left:0;right:0;justify-content:flex-end;padding:0 var(--edge);color:#fff;background:var(--navy)}
+.view i:before{background:var(--navy)}
+.page,.page+.page{display:block;min-height:0;padding:0;background:none}
 .turn{display:none!important}
-#projects,#demos{scroll-margin-top:0}
-.hero .copy{padding-top:0}
-h1{font-size:min(15.2vw,84px)}
-.when{margin-top:.8em}
-.motto{align-self:auto;margin-top:.75em;font-size:1.5em}
-.motto br{display:revert}
-.about p:not(.when,.motto){margin-top:.7em}
-.buttons{gap:.5em 1.3em}
-.stats{gap:0 1em}
-.stats b{font-size:1.15em}
-.cards{gap:.85em}
-.two{gap:1.2em}
-.card .text,.wide .text>span:not(.go){gap:.6em}
-.wide .text{gap:1.2em}
-#skills dl{gap:.7em}
-#skills dl div{display:block}
-.totop{margin-top:0}
+section{padding:34px var(--edge)}
+#projects,#demos,#experience,#education{scroll-margin-top:0;padding:34px var(--edge) 0}
+#education{padding-bottom:38px}
+#intro,#skills,#contact{padding-right:var(--edge);background:var(--navy)}
+#intro{min-height:calc(88vh - 60px);min-height:84svh;box-sizing:border-box;padding:calc(var(--bar) + 26px) var(--edge) 34px}
+#skills{padding:34px var(--edge) 0}
+#contact{padding:40px var(--edge) 34px}
+#contact .copy{display:flex;gap:.8em}
+#contact h2{font-size:1.85em}
+.totop{display:block}
+body{line-height:1.4}
+#skills h2,#education h2,#experience h2{font-size:1.95em}
+h1{font-size:min(25vw,132px)}
+#projects .inner,#projects .cards,.case,.case .text,.swipe,.wide .text{display:block}
+#projects .intro{margin-top:.5em}
+.case+.case,.swipe .card+.card,.wide .text>span+span{margin-top:28px}
+.stats{justify-content:start;column-gap:26px}
+.stats b{font-size:3.3em}
+.three{grid-template-columns:minmax(0,1fr);gap:.8em}
+.tile .text{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.tile .text>span:not(.tag){grid-column:1/-1;grid-row:2}
+.role{padding-bottom:1em}
+.cards{margin-top:.8em}
+.go{display:inline-block}
+#skills dl{display:flex;max-height:none;gap:.85em}
+.when span{display:block}
+.when .bar{display:none}
 }
 
 /* On paper, too, these are two pages. */
 @media print{
+.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .corner,.turn:not(:first-child),.totop{display:none}
+#demos{padding-bottom:calc(var(--size)*1.4)}
+.turn:first-child{color:var(--navy)}
 }

@@ -2,6 +2,12 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.21.0 (2026-12-28)
+
+### Changed
+- The two pages of the classic view are set like a designed resume. A navy panel holds my name, summary and contact details on the first page, and my skills and contact details on the second one. The project numbers are large, and experience and education are timelines.
+- The classic view is navy, white and brass, and in the typefaces Marcellus and Source Sans. The other pages match, with a navy bar at the top and bottom.
+
 ## 3.20.0 (2026-12-27)
 
 ### Changed
