@@ -2,6 +2,16 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.27.0 (2026-12-28)
+
+### Changed
+- The classic view has less white around its cards. On computers the name, the tabs and the switch share one row, and on the other pages the introduction of a case study and the notes below a demo are on cards too.
+- On phones the Projects, Experience and Skills cards show one half at a time, with two buttons to turn to the other half, so that each half fits the screen. The addresses `#demos` and `#education` open their half.
+
+### Fixed
+- On phones, the resume button on the first card was cut off by the browser's bars, and the large year ran behind the text.
+- On phones, the results table of the Access Control Lab was cut off, and each sample button took a row of its own.
+
 ## 3.26.0 (2026-12-28)
 
 ### Changed

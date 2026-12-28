@@ -14,14 +14,29 @@ b,strong,dt,th,label,legend,summary{font-weight:600}
 .strip,.clip,.keys,.replay{display:none!important}
 
 /* Cards like those on the homepage. The colours turn round on them: what is blue-black on the page is white here. */
-.panel,.chapter,.wrap .groups,.glance dl,.pyrun,.scan-form,.summary,.numbers,#results .checks li,.scanner .about{--line:#33406b;--deep:#18244c;--code:#131d40;--ink:#fff;--on:#070e26;--text:#e4e8f2;--soft:#c3cade;--red:#ff8069;--orange:#fff;--amber:#fff;--green:#fff;--purple:#ff8069;--c:#fff;color:var(--text);background:#070e26;border-color:#070e26;border-radius:20px;color-scheme:dark}
-.chapter,.wrap .groups{margin-top:28px;padding:36px 40px}
-.intro+.chapter,.intro+.groups{margin-top:44px}
+.panel,.chapter,.wrap .groups,.wrap>.about,article header,.glance dl,.pyrun,.scan-form,.summary,.numbers,#results .checks li,.scanner .about{--line:#33406b;--deep:#18244c;--code:#131d40;--ink:#fff;--on:#070e26;--text:#e4e8f2;--soft:#c3cade;--red:#ff8069;--orange:#fff;--amber:#fff;--green:#fff;--purple:#ff8069;--c:#fff;color:var(--text);background:#070e26;border-color:#070e26;border-radius:20px;color-scheme:dark}
+.chapter,.wrap .groups,.wrap>.about{margin-top:20px;padding:34px 38px}
+.panel,.board,.scanner .about{margin-top:20px}
+.intro+*,.engine+.panel{margin-top:26px}
 .scan-form::before{display:none}
 .job+.job{border-top-width:1px}
 
+/* Little white around the cards */
+.wrap{max-width:1180px;padding:38px 24px 44px}
+.wrap>.about+.small{margin:18px 0 0}
+.header{padding:38px 0 0;border:0}
+.scanner{padding-top:26px;padding-bottom:44px}
+#results{margin-top:20px}
+.summary{margin-bottom:12px}
+article>.container{max-width:1000px}
+article header{margin:24px 0 36px;padding:42px 44px 34px}
+.article-meta{margin:26px 0}
+.glance{margin-bottom:40px}
+.content{padding-bottom:56px}
+.content h2{margin:44px 0 14px}
+
 /* The bar at the top */
-.topbar{display:flex;box-sizing:border-box;min-height:68px;align-items:center;padding:14px clamp(16px,5vw,84px);color:var(--ink);background:var(--top);border:0;border-bottom:1px solid var(--line)}
+.topbar{display:flex;box-sizing:border-box;min-height:60px;align-items:center;padding:14px clamp(16px,5vw,84px);color:var(--ink);background:var(--top);border:0;border-bottom:1px solid var(--line)}
 .topbar .topbar-inner,.topbar .container{width:100%;max-width:none;padding:0}
 .topbar a,.topbar .name,.brand{color:var(--ink);font-size:16px;font-weight:400}
 .topbar>a:last-child,.topbar .name,.brand{font-size:20px;font-weight:600;letter-spacing:-.03em}
@@ -81,6 +96,29 @@ footer{padding-right:clamp(16px,5vw,84px);padding-left:clamp(16px,5vw,84px);colo
 footer .footer-inner,footer .container{max-width:none;padding:0}
 footer a{color:var(--ink);font-weight:400}
 @media (max-width:760px){
-.topbar{min-height:56px}
-.chapter,.wrap .groups{padding:24px 20px}
+.topbar{min-height:50px;padding-top:10px;padding-bottom:10px}
+.wrap{padding:24px 12px 26px}
+.container{padding:0 12px}
+h1,article h1,.header h1{margin-bottom:12px;font-size:31px}
+.intro,.lead{font-size:17px}
+.panel,.chapter,.wrap .groups,.wrap>.about,.scan-form,.scanner .about{margin-top:12px;padding:20px 18px}
+.scan-form{margin-top:0}
+.board,.chapter{gap:14px}
+.wrap>.about{gap:22px}
+article header{margin:12px 0 26px;padding:24px 18px 14px}
+.article-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0;padding:16px 0}
+.header{padding-top:24px}
+.scanner{padding-top:18px;padding-bottom:26px}
+.content h2{margin:34px 0 12px}
+.content{padding-bottom:36px}
+.row{gap:8px}
+.row button,.row .file{padding:9px 11px;font-size:14px}
+.scan-form .main{padding:12px 24px}
+.wrap .groups{grid-template-columns:1fr 1fr;gap:24px 16px;font-size:15px}
+.wrap .groups h2{display:flex;align-items:end;min-height:2.4em;margin-bottom:8px;font-size:17px}
+.wrap .groups ul{padding-left:17px}
+.grid{font-size:min(13px,3.5vw)}
+.grid th,.grid td{padding-right:6px}
+.grid th:last-child,.grid td:last-child{padding-right:0}
+footer{padding-top:18px;padding-bottom:18px}
 }

@@ -16,8 +16,8 @@
 <link rel="stylesheet" href="assets/scenes.css" data-view="colourful">
 <link rel="stylesheet" href="assets/home.css?v=3.23" data-view="colourful">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" media="not all" data-view="classic">
-<link rel="stylesheet" href="assets/classic.css?v=3.26" media="not all" data-view="classic">
-<script src="assets/view.js?v=3.26"></script>
+<link rel="stylesheet" href="assets/classic.css?v=3.27" media="not all" data-view="classic">
+<script src="assets/view.js?v=3.27"></script>
 </head>
 <body>
 <main>
@@ -101,7 +101,7 @@
 </div>
 </div></section>
 
-<section id="skills" class="mint"><div class="inner">
+<section id="skills" class="mint"><div class="inner" id="more-skills">
 <div class="heading"><h2>Technical Skills</h2><a class="more" href="skills.html">See all skills</a></div>
 <dl>
 <div><dt>Security Operations</dt><dd><span>Security monitoring</span> <span>Incident triage</span> <span>Log analysis</span></dd></div>
@@ -133,7 +133,7 @@
 <div class="cards">
 <div class="card on" data-for="intro">
 <div class="story" aria-live="polite">
-<div class="step on" data-year="AS"><h2>Before I protected systems, I&nbsp;built&nbsp;them.</h2><p>I’m a cybersecurity professional in Toronto. I started in software engineering, then studied offensive security at York University, to learn how systems break and how to keep them standing.</p></div>
+<div class="step on" data-year="AS"><h2>Before I <br>protected systems, I&nbsp;built&nbsp;them.</h2><p>I’m a cybersecurity professional in Toronto. I started in software engineering, then studied offensive security at York University, to learn how systems break and how to keep them standing.</p></div>
 <div class="step" data-year="2018"><h2>I learned how computers work.</h2><p><b>Bachelor of Technology in Computer Engineering</b>, Nirma University, 2018 to 2021</p><p><b>Diploma in Computer Engineering</b>, Uka Tarsadia University</p></div>
 <div class="step" data-year="2021"><h2>I learned how software gets made.</h2><p><b>Associate Professional Services</b>, CS Infocomm, Jul 2021 to Apr 2022</p><p>I gathered requirements, tested software and chased issues across teams until they had an owner.</p></div>
 <div class="step" data-year="2022"><h2>I helped build a platform for a bank.</h2><p><b>Software Engineer</b>, Finarya Tech, May 2022 to Nov 2022</p><p>The platform handles governance, risk and compliance at a major private bank.</p></div>
@@ -144,14 +144,14 @@
 <div class="track"><div class="line" role="group" aria-label="My story by year"><button type="button" aria-current="step">Start</button><button type="button">2018</button><button type="button">2021</button><button type="button">2022</button><button type="button">2023</button><button type="button">2025</button><button type="button">Now</button></div><button type="button" class="onward">Next</button></div>
 </div>
 <div class="card" data-for="projects demos">
-<h2>What my team tested</h2>
-<div class="pair">
+<h2 data-half="0">What my team tested</h2>
+<div class="pair" data-half="0">
 <div><p class="total"><b>12</b> findings</p><h3><a href="writeups/edtech-assessment.html">Web Application Security Assessment</a></h3><p>We tested a Next.js and Supabase app before its launch. One finding was critical.</p></div>
 <div><p class="total"><b>22</b> public IPs</p><h3><a href="writeups/restaurant-chain-pentest.html">External Network Security Assessment</a></h3><p>We found no externally reachable services within the assessed scope, so we modelled phishing attacks instead.</p></div>
 </div>
-<p>Authorized academic engagements at York University, in a team of four. Client names are under NDA.</p>
-<h2>Try my work yourself</h2>
-<ul class="tries">
+<p data-half="0">Authorized academic engagements at York University, in a team of four. Client names are under NDA.</p>
+<h2 data-half="1">Try my work yourself</h2>
+<ul class="tries" data-half="1">
 <li><a href="demos/threat-hunter.html">Threat Hunter</a> <span>Catch four attacks in a day of sign-in logs.</span> <i>Python</i></li>
 <li><a href="demos/email-forensics.html">Email Forensics</a> <span>Trace a suspicious email to its real sender.</span> <i>Python</i></li>
 <li><a href="demos/access-lab.html">Access Control Lab</a> <span>Break and fix a real database’s rules.</span> <i>PostgreSQL</i></li>
@@ -159,10 +159,11 @@
 <li><a href="demos/alert-triage.html">Mobile Alert Triage</a> <span>Six alerts are waiting. Which ones are real?</span> <i>Simulation</i></li>
 <li><a href="tools/header-scanner.html">HeaderHound</a> <span>Grade the security headers of any website.</span> <i>JavaScript</i></li>
 </ul>
+<div class="halves" role="group" aria-label="Parts of this card"><a href="#projects">Assessments</a><a href="#demos">Demos</a></div>
 </div>
 <div class="card" data-for="experience education">
 <div class="pair">
-<div><h2>Where I’ve worked</h2>
+<div data-half="0"><h2>Where I’ve worked</h2>
 <ul>
 <li><a href="experience.html#security">Security Site Supervisor, Corporate</a> <span>Allied Universal, Sep 2026 to present</span></li>
 <li><a href="experience.html#security">Security Operator, Corporate Security Control Room</a> <span>Aviva Canada, Sep 2023 to Sep 2026</span></li>
@@ -170,7 +171,7 @@
 <li><a href="experience.html#software">Software Engineer</a> <span>Finarya Tech, May 2022 to Nov 2022</span></li>
 <li><a href="experience.html#software">Associate Professional Services</a> <span>CS Infocomm, Jul 2021 to Apr 2022</span></li>
 </ul></div>
-<div><h2>What I’ve studied</h2>
+<div data-half="1"><h2>What I’ve studied</h2>
 <ul>
 <li><a href="education.html#cybersecurity">Post-Graduate Certificate in Offensive Cybersecurity</a> <span>York University, 2024 to 2025</span></li>
 <li><a href="education.html#cybersecurity">Post-Graduate Certificate in Cybersecurity Operations</a> <span>York University, 2023</span></li>
@@ -179,18 +180,20 @@
 <li><a href="education.html#labs">Hands-on labs and capture the flag challenges</a> <span>TryHackMe, independent practice</span></li>
 </ul></div>
 </div>
+<div class="halves" role="group" aria-label="Parts of this card"><a href="#experience">Work</a><a href="#education">Education</a></div>
 </div>
-<div class="card" data-for="skills">
+<div class="card" data-for="skills more-skills">
 <h2>What I work with</h2>
 <div class="groups">
-<div><h3>Security Operations</h3><ul><li><a href="demos/threat-hunter.html">Security monitoring</a></li><li><a href="demos/alert-triage.html">Incident triage</a></li><li><a href="demos/threat-hunter.html">Log analysis</a></li></ul></div>
-<div><h3>Offensive Security</h3><ul><li><a href="writeups/edtech-assessment.html">Vulnerability assessment</a></li><li><a href="tools/header-scanner.html">Web application testing</a></li><li><a href="writeups/restaurant-chain-pentest.html">Threat modelling</a></li></ul></div>
-<div><h3>Frameworks</h3><ul><li><a href="writeups/edtech-assessment.html">OWASP Top 10</a></li><li><a href="writeups/restaurant-chain-pentest.html">MITRE ATT&amp;CK</a></li><li><a href="writeups/edtech-assessment.html">STRIDE</a></li><li>NIST CSF</li></ul></div>
-<div><h3>SIEM and Security Tools</h3><ul><li><a href="demos/alert-triage.html">Splunk</a></li><li><a href="demos/alert-triage.html">Microsoft Sentinel</a></li><li><a href="writeups/restaurant-chain-pentest.html">Nmap</a></li><li>Burp Suite</li><li>Wireshark</li><li>Nessus</li></ul></div>
-<div><h3>Programming</h3><ul><li><a href="experience.html#software">Java</a></li><li><a href="experience.html#software">Spring Boot</a></li><li><a href="demos/threat-hunter.html">Python</a></li><li><a href="demos/access-lab.html">SQL</a></li><li>Git</li></ul></div>
-<div><h3>IT and Delivery</h3><ul><li><a href="writeups/restaurant-chain-pentest.html">Linux</a></li><li>Windows</li><li>Jira</li><li><a href="experience.html#software">Requirements gathering</a></li><li><a href="experience.html#software">QA testing</a></li><li><a href="experience.html#security">Documentation</a></li></ul></div>
+<div data-half="0"><h3>Security Operations</h3><ul><li><a href="demos/threat-hunter.html">Security monitoring</a></li><li><a href="demos/alert-triage.html">Incident triage</a></li><li><a href="demos/threat-hunter.html">Log analysis</a></li></ul></div>
+<div data-half="0"><h3>Offensive Security</h3><ul><li><a href="writeups/edtech-assessment.html">Vulnerability assessment</a></li><li><a href="tools/header-scanner.html">Web application testing</a></li><li><a href="writeups/restaurant-chain-pentest.html">Threat modelling</a></li></ul></div>
+<div data-half="1"><h3>Frameworks</h3><ul><li><a href="writeups/edtech-assessment.html">OWASP Top 10</a></li><li><a href="writeups/restaurant-chain-pentest.html">MITRE ATT&amp;CK</a></li><li><a href="writeups/edtech-assessment.html">STRIDE</a></li><li>NIST CSF</li></ul></div>
+<div data-half="0"><h3>SIEM and Security Tools</h3><ul><li><a href="demos/alert-triage.html">Splunk</a></li><li><a href="demos/alert-triage.html">Microsoft Sentinel</a></li><li><a href="writeups/restaurant-chain-pentest.html">Nmap</a></li><li>Burp Suite</li><li>Wireshark</li><li>Nessus</li></ul></div>
+<div data-half="1"><h3>Programming</h3><ul><li><a href="experience.html#software">Java</a></li><li><a href="experience.html#software">Spring Boot</a></li><li><a href="demos/threat-hunter.html">Python</a></li><li><a href="demos/access-lab.html">SQL</a></li><li>Git</li></ul></div>
+<div data-half="1"><h3>IT and Delivery</h3><ul><li><a href="writeups/restaurant-chain-pentest.html">Linux</a></li><li>Windows</li><li>Jira</li><li><a href="experience.html#software">Requirements gathering</a></li><li><a href="experience.html#software">QA testing</a></li><li><a href="experience.html#security">Documentation</a></li></ul></div>
 </div>
-<p>Underlined skills open the work that shows them. <a href="skills.html">See all skills</a></p>
+<p><span>Underlined skills open the work that shows them.</span> <a href="skills.html">See all skills</a></p>
+<div class="halves" role="group" aria-label="Parts of this card"><a href="#skills">Security</a><a href="#more-skills">More skills</a></div>
 </div>
 <div class="card" data-for="contact">
 <h2>Let’s talk.</h2>

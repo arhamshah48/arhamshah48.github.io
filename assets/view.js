@@ -46,15 +46,23 @@
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = [...document.querySelectorAll('.view')], sections = [...document.querySelectorAll('main section')];
     const cards = [...document.querySelectorAll('.folder .card')], tabs = [...document.querySelectorAll('.folder nav a')];
+    const halves = [...document.querySelectorAll('.halves a')];
     let open = 'intro';
 
-    // Each card names the sections it stands for. In the classic view, a section's address opens its card.
+    const mark = (link, on) => { if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); };
+
+    // Each card names the sections it stands for. In the classic view, a section's address opens its card. Phones show one
+    // half of a card at a time, and the address says which.
     function show(id) {
       const names = cards.find((card) => card.dataset.for.split(' ').includes(id))?.dataset.for.split(' ');
       if (view === 'colourful' || !names) { document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); return; }
       open = id;
-      cards.forEach((card) => card.classList.toggle('on', card.dataset.for === names.join(' ')));
-      tabs.forEach((tab) => { if (names.includes(tab.hash.slice(1))) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current'); });
+      cards.forEach((card) => {
+        card.classList.toggle('on', card.dataset.for === names.join(' '));
+        card.dataset.open = names.indexOf(id);
+      });
+      tabs.forEach((tab) => mark(tab, names.includes(tab.hash.slice(1))));
+      halves.forEach((half) => mark(half, half.hash.slice(1) === id));
       scrollTo({ top: 0, behavior: 'instant' });
     }
     function follow() { if (view === 'classic' && cards.length) show(location.hash.slice(1) || 'intro'); }
@@ -74,7 +82,7 @@
     loaded().then(follow);
     addEventListener('hashchange', follow);
     // A second click on the same link changes no address.
-    tabs.forEach((tab) => tab.addEventListener('click', () => { if (tab.hash === location.hash) follow(); }));
+    [...tabs, ...halves].forEach((link) => link.addEventListener('click', () => { if (link.hash === location.hash) follow(); }));
 
     buttons.forEach((button) => {
       button.setAttribute('aria-checked', String(view === 'classic'));
