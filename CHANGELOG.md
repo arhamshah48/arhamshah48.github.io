@@ -2,6 +2,19 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.23.0 (2026-12-28)
+
+### Added
+- The classic view of the homepage is a folder of five cards: About, Projects, Experience, Skills and Contact. The first card tells my story along a line of years, with one step for each. On computers and tablets every card fills one screen.
+- The address of a section, such as `#projects`, opens its card, and the browser's back button returns to the previous one
+
+### Changed
+- The classic view is black, ivory and red, on every page, and in the typeface Sora
+- The texts of the classic homepage are in the first person
+
+### Removed
+- The security report of the previous classic view
+
 ## 3.22.1 (2026-12-28)
 
 ### Fixed

@@ -1,5 +1,5 @@
 // The site has two views: the colourful one, and a classic one without the extras. Each stylesheet marked with data-view
-// belongs to one of them. The classic homepage is a report, which is part of the page and hidden in the colourful view.
+// belongs to one of them. The classic homepage is a set of cards, which are part of the page and hidden in the colourful view.
 // This runs before the page is drawn, so the other view never flashes up.
 // The choice is kept in the browser. A link that ends in ?view=classic opens the site in that view.
 (() => {
@@ -14,7 +14,7 @@
   function apply() {
     root.dataset.view = view;
     sheets.forEach((sheet) => { sheet.media = sheet.dataset.view === view ? 'all' : 'not all'; });
-    if (colour) colour.content = view === 'classic' ? '#ffffff' : usual;
+    if (colour) colour.content = view === 'classic' ? '#131316' : usual;
     document.querySelectorAll('.view').forEach((button) => button.setAttribute('aria-checked', String(view === 'classic')));
     dispatchEvent(new CustomEvent('viewchange', { detail: view }));
   }
@@ -45,33 +45,36 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = [...document.querySelectorAll('.view')], sections = [...document.querySelectorAll('main section')];
-    const parts = [...document.querySelectorAll('[data-for]')];
+    const cards = [...document.querySelectorAll('.folder .card')], tabs = [...document.querySelectorAll('.folder nav a')];
+    let open = 'intro';
 
-    // Each part of the report names the sections it stands for.
+    // Each card names the sections it stands for. In the classic view, a section's address opens its card.
     function show(id) {
-      const part = parts.find((one) => one.dataset.for.split(' ').includes(id)), sheet = part?.closest('.sheet');
-      if (view === 'colourful' || !part) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
-      else (sheet.offsetHeight <= innerHeight + 2 ? sheet : part).scrollIntoView({ behavior: 'instant' });
+      const names = cards.find((card) => card.dataset.for.split(' ').includes(id))?.dataset.for.split(' ');
+      if (view === 'colourful' || !names) { document.getElementById(id)?.scrollIntoView({ behavior: 'instant' }); return; }
+      open = id;
+      cards.forEach((card) => card.classList.toggle('on', card.dataset.for === names.join(' ')));
+      tabs.forEach((tab) => { if (names.includes(tab.hash.slice(1))) tab.setAttribute('aria-current', 'true'); else tab.removeAttribute('aria-current'); });
+      scrollTo({ top: 0, behavior: 'instant' });
     }
-    // In the report, the address of a section leads to its part.
-    function follow() { if (view === 'classic' && parts.length && location.hash) show(location.hash.slice(1)); }
+    function follow() { if (view === 'classic' && cards.length) show(location.hash.slice(1) || 'intro'); }
 
     async function change() {
-      // The visitor stays in the section they were reading. Where parts stand side by side, the first one counts.
-      const all = view === 'classic' && parts.length ? parts : sections, tops = all.map((one) => one.getBoundingClientRect().top);
-      const here = all[tops.indexOf(Math.max(...tops.filter((top) => top < innerHeight / 4)))];
+      // The visitor stays in the section they were reading.
+      const above = sections.filter((section) => section.getBoundingClientRect().top < innerHeight / 4);
+      const here = view === 'classic' ? open : above.at(-1)?.id;
       view = view === 'classic' ? 'colourful' : 'classic';
       remember();
       await loaded();
       apply();
-      if (here) show(here.id || here.dataset.for.split(' ')[0]);
+      if (here && cards.length) show(here);
       // The switch that was pressed belongs to the view that is gone. Its counterpart takes over the focus.
       buttons.find((button) => button.getClientRects().length)?.focus({ preventScroll: true });
     }
     loaded().then(follow);
     addEventListener('hashchange', follow);
     // A second click on the same link changes no address.
-    document.querySelector('.report')?.addEventListener('click', ({ target }) => { if (target.closest('a[href^="#"]')?.hash === location.hash) follow(); });
+    tabs.forEach((tab) => tab.addEventListener('click', () => { if (tab.hash === location.hash) follow(); }));
 
     buttons.forEach((button) => {
       button.setAttribute('aria-checked', String(view === 'classic'));

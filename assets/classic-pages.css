@@ -1,62 +1,86 @@
 /* The classic view of every page behind the homepage. It is loaded after the page's own styles and switched on by view.js.
-   It has the black, white and blue of the classic homepage. States such as "high risk" are always written out, so they
+   It has the black, ivory and red of the classic homepage. States such as "high risk" are always written out, so they
    don't need a colour of their own. */
-body[class],body:not([class]){--paper:#fff;--bg:#fff;--top:#fff;--line:#c4c6cf;--deep:#eceffe;--ink:#111;--text:#111;--soft:#111;--blue:#2340e0;--red:#111;--orange:#111;--amber:#2340e0;--green:#2340e0;--purple:#2340e0;--c:#111}
-/* The adjustment gives this typeface the size the pages were made for. */
-body{font-family:'Schibsted Grotesk',system-ui,sans-serif}
+html{background:#131316;color-scheme:dark}
+body[class],body:not([class]){--card:#212127;--paper:#131316;--bg:#131316;--top:#131316;--line:#4a4a52;--deep:#2c2c33;--ink:#f3f1ed;--text:#dedbd5;--soft:#cfccc6;--blue:#ff5b45;--red:#ff5b45;--orange:#f3f1ed;--amber:#f3f1ed;--green:#f3f1ed;--purple:#ff5b45;--c:#f3f1ed}
+body{font-family:Sora,system-ui,sans-serif;font-size:17px}
 button,input,.plot text,.replay button,.screen.paper{font-family:inherit}
-pre,code,textarea,.screen{font-size-adjust:none}
-a{text-decoration-thickness:1px;text-underline-offset:.2em}
+a{color:var(--ink);text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{color:var(--red)}
+b,strong,dt,th,label,legend,summary{font-weight:600}
+:focus-visible,.file:focus-within,a:focus-visible,button:focus-visible,textarea:focus-visible{outline-color:var(--ink)}
 
 /* The extras */
 .strip,.clip,.keys,.replay{display:none!important}
 
 /* The bar at the top */
-.topbar{display:flex;box-sizing:border-box;min-height:68px;align-items:center;padding:16px clamp(20px,5vw,96px);color:var(--ink);background:#fff;border:0;border-bottom:3px solid var(--ink)}
+.topbar{display:flex;box-sizing:border-box;min-height:64px;align-items:center;padding:14px clamp(16px,5vw,84px);color:var(--ink);background:var(--bg);border:0}
 .topbar .topbar-inner,.topbar .container{width:100%;max-width:none;padding:0}
 .topbar a,.topbar .name,.brand{color:var(--ink);font-size:16px;font-weight:400}
-.topbar>a:last-child,.topbar .name,.brand{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.topbar>a:last-child,.topbar .name,.brand{font-size:20px;font-weight:600;letter-spacing:-.03em}
 
 /* Headings and text */
 h1,h2,.pyrun h3{font-family:inherit}
-h1,article h1,.header h1{font-size:clamp(36px,4.6vw,66px);line-height:.98;letter-spacing:-.045em;font-weight:800}
-h2,.content h2,.glance h2{color:var(--ink);font-size:clamp(24px,2.1vw,30px);line-height:1.1;letter-spacing:-.035em;font-weight:800}
+h1,article h1,.header h1{color:var(--ink);font-size:clamp(34px,4.4vw,62px);line-height:1.1;letter-spacing:-.035em;font-weight:300}
+h2,.content h2,.glance h2,.scoreline h2,.pyrun h3{color:var(--ink);font-size:clamp(24px,2.2vw,32px);line-height:1.2;letter-spacing:-.03em;font-weight:300}
+h3{font-weight:600}
 .header{text-align:left}
 .header p{margin:0;max-width:34em}
-.groups h2{font-size:21px;border-bottom:3px solid var(--ink)}
-.verdict h2{color:inherit}
+.groups h2{font-size:22px;border-bottom:1px solid var(--line)}
 
-/* Straight edges and thin lines in place of coloured cards */
-button,.file,pre,textarea,input[type=text],.panel,.verdict,.feedback,.incident,.tags span,.sev,.tip,.glance dl,.hidden-attacks li,.stamps li,.address b{border-radius:0}
-.panel,.glance dl{padding-right:0;padding-left:0;background:none;border:0;border-top:1px solid var(--line)}
+/* Panels are cards like those on the homepage. */
+.panel,.glance dl,.pyrun,.scan-form,.summary,.numbers,.checks li,.lab .about,body>main .about{background:var(--card);border-color:var(--card);border-radius:18px}
+.main .panel,.panel .panel{background:none}
 .scan-form::before{display:none}
-.scan-form,.summary,.checks li,.lab .about,body>main .about{background:none}
+.wrap .checks li{padding-right:0;padding-left:0;background:none;border-color:var(--line);border-radius:0}
+.wrap>.about{background:none}
 .job+.job{border-top-width:1px}
-button,.file,input[type=text],.stamps li{border-width:1px;background:none}
-.main,.scan-form .main{color:#fff;background:var(--blue);border-color:var(--blue)}
-.main:hover{color:#fff;background:var(--ink);border-color:var(--ink)}
-.scan-form .main:hover{transform:none;box-shadow:none}
-textarea{background:var(--ink)}
-.scan-form textarea{background:var(--deep)}
-footer{padding-right:clamp(20px,5vw,96px);padding-left:clamp(20px,5vw,96px);background:var(--blue);color:#fff;border:0}
+pre,textarea,.screen,.pyrun pre{color:var(--ink);background:#0b0b0d;border-radius:12px}
+textarea,.scan-form textarea{color:var(--ink);background:#0b0b0d;border:1px solid #85858f;border-radius:12px}
+pre{border-color:var(--line)}
+p code,li code{color:var(--ink)}
+.feedback,.message{color:var(--ink);background:var(--deep);border-color:var(--deep);border-radius:12px}
+
+/* Buttons and fields */
+button,.file{color:var(--ink);background:none;border:1px solid var(--soft);border-radius:24px;font-weight:600}
+button:hover,.file:hover{color:var(--ink);background:var(--deep)}
+input[type=text]{color:var(--ink);background:#0b0b0d;border:1px solid #85858f;border-radius:12px}
+input{accent-color:var(--red)!important}
+.main,.scan-form .main{color:#131316;background:var(--red);border:1px solid var(--red)}
+.main:hover,.scan-form .main:hover{color:#131316;background:var(--ink);border-color:var(--ink);transform:none;box-shadow:none}
+.samples [data-example]{color:var(--ink);border-color:var(--soft)}
+.queue button,.options button{border-color:var(--line);border-radius:14px}
+.queue button[aria-current=true],.row [aria-pressed=true],.options [aria-pressed=true]{color:var(--ink);background:var(--deep);border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+
+/* Results */
+.verdict,.verdict.high,.verdict.care,.verdict.low,.verdict.info{color:var(--ink);background:var(--deep);border-left:6px solid var(--ink);border-radius:12px}
+.verdict.high{border-left-color:var(--red)}
+.verdict h2{color:inherit}
+.address b{color:#131316;background:var(--ink)}
+.tags span{color:var(--ink);background:none;box-shadow:inset 0 0 0 1px var(--soft);border-radius:14px;font-weight:400}
+.hidden-attacks li{border-radius:12px}
+.hidden-attacks .yes,.incident .n{color:#131316;background:var(--ink)}
+.tip{color:#131316;background:var(--ink)}
+.checks .tip{color:inherit;background:none}
+.stamps li{border-width:1px;border-radius:14px}
+.incident{border-color:var(--line);border-left-width:6px;border-radius:12px}
+.incident.critical,.incident.high{border-left-color:var(--red)}
+.incident.medium{border-left-color:var(--soft)}
+.route{border-left:2px solid var(--line)}
+.route li:before{left:-36px;background:var(--red);border:3px solid var(--card)}
+.good{fill:#77777f;background:#77777f}
+.bad-bar{fill:var(--red);background:var(--red)}
+.plot .rule{stroke:#f3f1ed26}
+.plot .hit:hover{fill:#f3f1ed1f}
+.plot .dot-n{fill:#131316}
+.sev{color:#131316;background:var(--red)}
+.sev.med,.sev.low{color:var(--ink);background:none;box-shadow:inset 0 0 0 1px var(--soft)}
+.ratings th,.glance dt a,.full td:before{color:var(--ink)}
+.kind,.content .fine{color:var(--soft)}
+
+footer{padding-right:clamp(16px,5vw,84px);padding-left:clamp(16px,5vw,84px);color:var(--soft);background:var(--card);border:0;border-top:3px solid var(--red)}
 footer .footer-inner,footer .container{max-width:none;padding:0}
-footer a{color:#fff;font-weight:400}
-.incident.critical,.incident.high,.incident.medium{border-left-color:var(--ink)}
-.incident{border-left-width:4px}
-.queue button[aria-current=true],.row [aria-pressed=true],.options [aria-pressed=true]{color:var(--ink);background:var(--deep);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
-.address b{background:#c9d0fb}
-.route{border-left-width:1px}
-.route li:before{left:-36px;background:var(--paper);border-width:1px}
-.good{fill:#7585ef;background:#7585ef}
-.bad-bar{fill:var(--ink);background:var(--ink)}
-.plot .rule{stroke:#11111126}
-.plot .hit:hover{fill:#11111114}
-.sev,.ratings th,.kind,.glance dt a,.full td:before,.content .fine{color:var(--ink)}
-.sev{color:var(--paper);background:var(--blue)}
-.sev.med,.sev.low{color:var(--ink);background:none;box-shadow:inset 0 0 0 1px var(--ink)}
-.kind,.content .fine{color:var(--ink)}
-.numbers{background:none}
-.message{background:var(--deep)}
+footer a{color:var(--ink);font-weight:400}
 @media (max-width:760px){
 .topbar{min-height:52px}
 }

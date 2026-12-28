@@ -1,191 +1,156 @@
-/* The classic view of the homepage: a security report about me, in black, white and one blue. It takes the place of
-   home.css and scenes.css, see view.js, and shows the part of the page marked as the report.
-   On computers and tablets each of its two sheets fills one screen. Every size follows from --size, which grows and
-   shrinks with the window. */
-:root{--blue:#2340e0;--ink:#111;--line:#c4c6cf;--mid:#7585ef;--pale:#c9d0fb;--size:clamp(13px,min(1.14vw,1.78vh),30px);--edge:max(clamp(20px,4vw,72px),50vw - var(--size)*46);--gap:calc(var(--size)*1.5)}
-html{scroll-snap-type:y proximity}
-body{margin:0;background:#fff;color:var(--ink);font:var(--size)/1.36 'Schibsted Grotesk',system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
-h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+/* The classic view of the homepage: a folder of five cards in black, ivory and red. It takes the place of home.css and
+   scenes.css, see view.js. The first card tells my story along a line of years, see story.js.
+   On computers and tablets the open card fills the screen. Every size follows from --size, which grows and shrinks with
+   the window. */
+:root{--black:#131316;--card:#212127;--ivory:#f3f1ed;--soft:#cfccc6;--red:#ff5b45;--line:#4a4a52;--size:clamp(13px,min(1.17vw,1.95vh),30px);--edge:max(clamp(16px,5vw,84px),50vw - var(--size)*42)}
+html{background:var(--black);color-scheme:dark}
+body{margin:0;color:var(--ivory);font:var(--size)/1.45 Sora,system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
 ul{list-style:none}
 i{font-style:normal}
-b,h3,dt{font-weight:600}
-h1,h2{font-weight:800;letter-spacing:-.04em;line-height:1}
-h1{font-size:5.1em;line-height:.94;white-space:nowrap}
-h2{font-size:1.75em}
-h3{font-size:1.15em;line-height:1.2}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
-a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+b,h3{font-weight:600}
+h2{font-size:2em;font-weight:300;line-height:1.12;letter-spacing:-.03em;text-wrap:balance}
+h3{font-size:1.15em;line-height:1.3}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+a:hover{color:var(--red)}
+button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid var(--ivory);outline-offset:3px}
 
 /* The colourful view */
 main>section,#up,.sound,#menu{display:none!important}
 
 /* The switch */
-.corner{position:fixed;z-index:1;top:0;right:var(--edge);height:calc(var(--size)*3.7);display:flex;align-items:center}
-.view{display:flex;align-items:center;gap:.6em;padding:8px 0;color:inherit;background:none;border:0;font:inherit;line-height:1;cursor:pointer}
+.corner{position:absolute;top:0;right:var(--edge);height:calc(var(--size)*4.4);display:flex;align-items:center}
+.view{display:flex;align-items:center;gap:.6em;padding:8px 0;line-height:1}
 .view[hidden]{display:none}
-.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:var(--blue)}
-.view i:before{content:'';position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#fff}
+.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:var(--red)}
+.view i:before{content:'';position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:var(--black)}
 
-/* The first sheet */
-.sheet{box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;gap:var(--gap) calc(var(--size)*3.4);padding:calc(var(--size)*1.3) var(--edge) 0;scroll-snap-align:start}
-.sheet:first-child{grid-template:auto minmax(0,1fr) auto/minmax(0,1.62fr) minmax(0,1fr)}
-header{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;row-gap:calc(var(--size)*1.1);padding-top:calc(var(--size)*.7)}
-header>h1{grid-row:1/span 2}
-header>div{grid-row:2;grid-column:2}
-header>div p:first-child{font-weight:600}
-dl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;border-top:3px solid var(--ink);padding-top:.7em}
-dl div{display:flex;gap:1.2em}
-.findings,.cases{display:flex;flex-direction:column}
-.findings ul{flex:1;display:grid;grid-auto-rows:1fr;margin-top:.7em;border-top:1px solid var(--line)}
-.findings li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 8.4em;gap:0 1.4em;align-items:center;border-bottom:1px solid var(--line);padding:.5em 0}
-.findings b{font-size:1.2em;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-.findings i{padding:.42em 0;background:var(--blue);color:#fff;font-weight:600;text-align:center}
-.findings li:last-child i{color:var(--blue);background:none;box-shadow:inset 0 0 0 2px var(--blue)}
-.cases{justify-content:space-between;gap:.9em}
-.cases p{margin-top:.25em}
-.cases .total{margin-top:.5em}
-.total b{margin-right:.12em;font-size:3em;line-height:.9;font-weight:800;letter-spacing:-.04em}
-/* One block for each finding, from the most to the least serious */
-.cases .severity{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:.4em 0 .45em}
-.severity span{height:1.9em;background:var(--c)}
-.critical{--c:var(--ink)}
-.high{--c:var(--blue)}
-.raised{--c:#4c62e8}
-.medium{--c:var(--mid)}
-.low{--c:var(--pale)}
-.advice{margin:0 calc(var(--edge)*-1);padding:calc(var(--size)*1.15) var(--edge);grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 2.4em;background:var(--blue);color:#fff}
-.advice p{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.5em}
-.advice .solid{padding:.6em 1.1em;background:#fff;color:var(--blue);font-weight:600;text-decoration:none}
-.advice .solid:hover{background:var(--ink);color:#fff}
-.advice .next{margin-left:auto}
+/* The folder */
+.folder{box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;grid-template:auto auto 1fr auto/minmax(0,1fr);padding:0 var(--edge)}
+h1{height:calc(var(--size)*4.4);display:flex;align-items:center;font-size:1.65em;font-weight:600;letter-spacing:-.03em}
+nav{display:flex;gap:.35em;padding:0 1.4em}
+nav a{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:.4em 1.35em;border-radius:.8em .8em 0 0;color:var(--soft);font-size:1.1em;text-decoration:none}
+nav a:hover{color:var(--ivory);background:#2f2f36}
+nav a:last-child{margin-left:auto}
+nav a:last-child:not([aria-current]){color:var(--black);background:var(--red);font-weight:600}
+nav a:last-child:not([aria-current]):hover{background:var(--ivory)}
+nav a[aria-current]{color:var(--ivory);background:var(--card);font-weight:600}
+.cards{display:grid}
+.card{display:none;position:relative;box-sizing:border-box;flex-direction:column;justify-content:space-between;gap:1.5em;padding:calc(var(--size)*2.6) calc(var(--size)*3);background:var(--card);border-radius:calc(var(--size)*1.4);box-shadow:0 calc(var(--size)*.45) 0 var(--red)}
+.card.on{display:flex}
+.card p{color:var(--soft)}
+.card p b,.card p a{color:var(--ivory)}
+.card p a:hover{color:var(--red)}
+.go{display:flex;flex-wrap:wrap;align-items:center;gap:.7em 1.6em;padding:calc(var(--size)*1.75) 0 calc(var(--size)*1.3)}
+.solid{padding:.75em 1.5em;border-radius:2em;color:var(--black);background:var(--ivory);font-weight:600;text-decoration:none}
+.solid:hover{color:var(--black);background:var(--red)}
 
-/* The second sheet */
-.sheet+.sheet{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
-.timeline{--names:43%;display:grid;grid-template-columns:var(--names) minmax(0,1fr)}
-.key{display:flex;flex-wrap:wrap;gap:.1em 1.4em}
-.timeline .key{align-self:end}
-.key li:before{content:'';display:inline-block;width:.8em;height:.8em;margin-right:.5em;background:var(--c)}
-.physical{--c:var(--mid)}
-.cyber{--c:var(--blue)}
-.software{--c:var(--ink)}
-.years{grid-column:2;display:grid;grid-template-columns:repeat(9,1fr);margin-top:.5em}
-.years span{padding-left:.35em;border-left:1px solid var(--line)}
-.bars{grid-column:1/-1;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100%/9)) no-repeat 100% 0/57% 100%}
-.bars li{display:grid;grid-template-columns:var(--names) minmax(0,1fr);align-items:center;border-top:1px solid var(--line);background:linear-gradient(#fff,#fff) no-repeat 0 0/42.9% 100%}
-.bars a{padding:.2em 1em .2em 0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bars a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
-.bars p{position:relative;height:1.1em;line-height:1.1;white-space:nowrap;padding-left:calc(var(--to) + .6em)}
-.bars p:before{content:'';position:absolute;top:0;bottom:0;left:var(--from);right:calc(100% - var(--to));background:var(--c)}
-.bars p span{position:relative;padding:0 .2em;background:#fff}
-.bars .before{padding:0 calc(100% - var(--from) + .6em) 0 0;text-align:right}
-.timeline>p:last-child{grid-column:1/-1;margin-top:.4em}
-.coverage{display:grid;grid-template-columns:var(--names) minmax(0,1fr);--names:43%;align-items:end}
-.coverage>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1em .8em;margin-top:.6em}
-.coverage h3{padding:.35em 0;border-top:3px solid var(--ink);font-size:1em}
-.coverage ul{display:grid;gap:3px}
-.coverage li{display:grid;line-height:1.2}
-.coverage li a,.coverage li:not(:has(a)){padding:.3em .55em;box-shadow:inset 0 0 0 1px var(--line)}
-.coverage li a{color:#fff;background:var(--blue);box-shadow:none;text-decoration:none}
-.coverage li a:hover{background:var(--ink)}
-.tries ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8em;margin-top:.6em}
-.tries li{display:flex;flex-direction:column;border-top:3px solid var(--ink);padding-top:.35em;line-height:1.28}
+/* The story. All steps share one place, so the line stays where it is. */
+.story{flex:1;display:grid;align-items:center}
+.step{grid-area:1/1;visibility:hidden}
+.step.on{visibility:visible}
+.step h2{max-width:11.5em;font-size:4em;line-height:1.1;letter-spacing:-.035em}
+.step p{max-width:31em;margin-top:.55em;font-size:1.25em;text-wrap:pretty}
+.step h2+p{margin-top:1.3em}
+.step:before{content:attr(data-year);content:attr(data-year)/'';position:absolute;z-index:0;right:calc(var(--size)*2.2);top:calc(50% - var(--size)*2.6);transform:translateY(-50%);color:#34343c;font-size:13.4em;font-weight:600;line-height:.8;letter-spacing:-.08em;pointer-events:none}
+.step>*{position:relative}
+.track{display:flex;align-items:end;gap:2.4em}
+.line{flex:1;display:grid;grid-template-columns:repeat(6,1fr) auto}
+.line button{position:relative;min-height:44px;padding:0 0 1.7em;color:var(--soft);font-size:1.1em;text-align:left}
+.line button:hover{color:var(--ivory)}
+.line button:before,.line button:after{content:'';position:absolute;left:0;background:#5d5d67}
+.line button:before{right:0;bottom:.5em;height:2px}
+.line button:after{bottom:.05em;width:1em;height:1em;border-radius:50%}
+.line button:last-child:before{display:none}
+.line button.done:before,.line button.done:after,.line button[aria-current]:after{background:var(--red)}
+.line button[aria-current]{color:var(--ivory);font-weight:600}
+.line button[aria-current]:after{box-shadow:0 0 0 .35em #ff5b454d}
+.onward{min-width:8em;padding:.7em 1.3em;border-radius:2em;box-shadow:inset 0 0 0 1px var(--soft)}
+.onward:hover{color:var(--black);background:var(--red);box-shadow:none}
+
+/* Two columns on a card */
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:3.4em}
+.pair>div{display:flex;flex-direction:column}
+.total{font-size:1.3em}
+.total b{margin-right:.06em;font-size:4.4em;line-height:.95;letter-spacing:-.06em}
+.pair h3{margin:.5em 0 .25em;font-size:1.3em}
+.tries{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1em 2.4em}
+.tries li{padding-top:.7em;border-top:1px solid var(--line)}
 .tries a{font-weight:600}
-.tries i{color:var(--blue)}
+.tries span{display:block;margin-top:.2em;color:var(--soft)}
+.tries i{display:none}
+.card>h2~h2{margin-top:.3em}
 
-/* The ratings come in one by one, as if someone were working down the list. */
-@media screen and (prefers-reduced-motion:no-preference){
-.findings i{animation:rate .3s .5s backwards}
-.findings li:nth-child(2) i{animation-delay:.68s}
-.findings li:nth-child(3) i{animation-delay:.86s}
-.findings li:nth-child(4) i{animation-delay:1.04s}
-.findings li:nth-child(5) i{animation-delay:1.22s}
-.findings li:nth-child(6) i{animation-delay:1.6s}
-}
-@keyframes rate{from{opacity:0;transform:scale(1.25)}}
+/* Experience and education */
+[data-for~=experience] .pair{flex:1}
+.pair ul{flex:1;display:grid;grid-template-rows:repeat(5,1fr);margin-top:1.2em}
+.pair li{align-content:center;padding:.6em 0;border-top:1px solid var(--line)}
+.pair li a{font-size:1.1em;font-weight:600;line-height:1.3;text-decoration-color:transparent}
+.pair li a:hover{text-decoration-color:currentColor}
+.pair li span{display:block;margin-top:.15em;color:var(--soft)}
 
-/* A low window, such as a small laptop: less air, and the demos without their descriptions */
-@media screen and (min-width:701px) and (min-aspect-ratio:1/1) and (max-height:719px){
-:root{--gap:.85em}
-.sheet{padding-top:.8em}
-.findings li{padding:.2em 0}
-.tries li span{display:none}
-.advice{padding-top:calc(var(--size)*.7);padding-bottom:calc(var(--size)*.7)}
-}
+.groups{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6em 2.8em}
+.groups>div{padding-top:1em;border-top:1px solid var(--line)}
+.groups ul{display:flex;flex-wrap:wrap;gap:.25em 1.2em;margin-top:.7em;color:var(--soft);font-size:1.12em}
 
-/* Narrower windows need more room for the names of the roles, and the key a line of its own. */
-@media (max-aspect-ratio:3/2),(max-width:1200px){
-.timeline{--names:49%}
-.bars{background-size:51% 100%}
-.bars li{background-size:48.9% 100%}
-.timeline .key{grid-column:1/-1;margin-top:.4em}
-.years{margin-top:.2em}
+[data-for=contact]{justify-content:center}
+[data-for=contact] h2{font-size:5.4em;letter-spacing:-.04em}
+[data-for=contact] p{max-width:34em;font-size:1.3em}
+[data-for=contact] .mail{max-width:none;margin-top:.3em;font-size:2.5em;font-weight:300;letter-spacing:-.03em}
+
+/* A window that is not much wider than tall: the year moves above the text */
+@media (min-width:761px) and (max-aspect-ratio:3/2){
+.step:before{top:calc(var(--size)*3);transform:none;font-size:9em}
 }
 
-/* A tablet held upright, or a sheet of paper: everything in one column, with the smaller parts side by side */
-@media (max-aspect-ratio:1/1){
-:root{--size:clamp(12.6px,min(1.72vw,1.3vh),24px);--edge:calc(var(--size)*3)}
-.sheet:first-child{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}
-header{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-header>h1{grid-row:auto;grid-column:1/-1;font-size:5em}
-header>div{grid-row:auto;grid-column:1/-1}
-.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em calc(var(--size)*2.4)}
-.cases h2,.cases>p{grid-column:1/-1}
-.cases>div{display:flex;flex-direction:column}
-.cases .total{margin-top:auto}
-.coverage>div,.tries ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-.bars a{white-space:normal;text-wrap:balance}
-.bars .late{padding:0 calc(100% - var(--from) + .6em) 0 0;text-align:right}
-.years{font-size:.92em}
-.years span{padding-left:.2em}
-.tries li span{display:none}
-.advice h2{width:100%}
+/* A tablet held upright */
+@media (min-width:761px) and (max-aspect-ratio:1/1){
+:root{--size:clamp(13px,min(2vw,1.5vh),26px);--edge:calc(var(--size)*2)}
+[data-for~=projects]{justify-content:center;gap:2.2em}
+.tries{gap:1.6em 2.4em}
 }
 
-/* Phones: one column, which scrolls like any document */
-@media screen and (max-width:700px){
-:root{--size:15.5px;--edge:20px}
-html{scroll-snap-type:none;scroll-padding-top:52px}
-.corner{left:0;right:0;height:52px;justify-content:flex-end;padding:0 var(--edge);background:#fff;border-bottom:1px solid var(--line)}
-.sheet,.sheet+.sheet{display:block;min-height:0;padding-top:0}
-.sheet:first-child{padding-top:76px}
-.sheet>div:not(.advice){padding:0 0 44px}
-header{display:block;padding:0}
-header>h1{font-size:min(9.1vw,56px)}
-header>div{margin:16px 0 18px}
-dl{display:block;margin-bottom:40px}
-dl div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:0}
-dl div+div{margin-top:.3em}
-.sheet+.sheet>.timeline{padding-top:44px}
-.findings li{grid-template-columns:minmax(0,1fr) auto;gap:.25em 1em;padding:.75em 0}
-.findings li span{grid-column:1/-1;grid-row:2}
-.findings i{padding:.25em .7em}
-.findings li:last-child b{max-width:9em}
-.cases{display:block}
-.cases>div{margin-top:1.1em}
-.cases>div+div{margin-top:1.9em}
-.cases>p{margin-top:1.6em}
-.advice{padding-top:26px;padding-bottom:28px}
-.advice h2{line-height:1.05}
-.advice .next{display:none}
-.timeline{display:block}
-.timeline .key{margin-top:.7em}
-.years{margin-top:1em;font-size:.84em}
-.years span{padding-left:.15em}
-.bars{background-size:100% 100%}
-.bars li{display:block;padding:.55em 0 .7em;background:none}
-.bars a{display:block;padding:0 0 .35em;white-space:normal}
-.bars a b,.bars a span{background:#fff}
-.coverage{display:block}
-.coverage>p{margin-top:.4em}
-.coverage>div{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1em}
-.tries ul{grid-template-columns:minmax(0,1fr)}
-.tries li{display:grid;grid-template-columns:minmax(0,1fr) auto}
-.tries li span{display:inline;grid-column:1/-1;grid-row:2}
+/* Small windows have no room for the year, which the line shows as well. */
+@media (max-width:380px),(max-width:1000px) and (max-height:620px){
+.step:before{display:none}
 }
 
-/* On paper, too, these are two sheets. */
-@media print{
-.sheet{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.corner,.advice .next{display:none}
+/* A low window, such as a small laptop: less air */
+@media (min-width:761px) and (max-height:700px){
+.card{gap:1em;padding-top:calc(var(--size)*1.7);padding-bottom:calc(var(--size)*1.7)}
+.go{padding:calc(var(--size)*1.3) 0 calc(var(--size)*.8)}
+.tries{gap:.6em 2.4em}
+.tries li{padding-top:.45em}
 }
+
+@media (max-width:760px){
+:root{--size:16px;--edge:12px}
+.corner{right:16px;height:56px}
+.view{font-size:15px}
+h1{height:56px;padding-left:8px;font-size:20px}
+nav{position:sticky;z-index:1;top:0;gap:2px;padding:0 8px;background:var(--black)}
+nav a{flex:1 1 auto;justify-content:center;padding:4px;border-radius:10px 10px 0 0;font-size:min(14px,3.7vw)}
+.card{gap:22px;padding:24px 20px;border-radius:18px}
+.go{gap:10px 18px;padding:20px 8px 12px;font-size:15px}
+.solid{padding:12px 18px}
+.story{align-items:start}
+.step h2{font-size:min(8.8vw,44px)}
+.step p{font-size:16px}
+.step:before{top:auto;bottom:154px;right:18px;transform:none;font-size:64px}
+.track{flex-direction:column;align-items:stretch;gap:16px}
+.line button{font-size:min(14px,3.7vw)}
+.onward{padding:11px}
+.pair,.tries,.groups{grid-template-columns:minmax(0,1fr);gap:26px}
+.tries,.groups{gap:18px}
+.pair ul{grid-template-rows:none;margin-top:16px}
+h2{font-size:30px}
+[data-for=contact] h2{font-size:52px}
+[data-for=contact] p{font-size:17px}
+[data-for=contact] .mail{font-size:min(6.3vw,30px)}
+}
+@media (prefers-reduced-motion:no-preference){
+.step.on>*{animation:rise .4s cubic-bezier(.2,.7,.2,1) backwards}
+.step.on>*+*{animation-delay:.07s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
