@@ -1,193 +1,191 @@
-/* The classic view of the homepage. It takes the place of home.css and scenes.css, see view.js. The text is the same, set
-   like a designed resume of two pages in navy, white and brass. A navy panel holds what a recruiter looks for twice: who
-   I am and how to reach me. On computers and tablets each page fills one screen, and every size follows from --size,
-   which grows and shrinks with the window. */
-:root{--navy:#13264a;--brass:#e2bd78;--bronze:#86590f;--line:#13264a33;--display:Marcellus,Georgia,serif;--wide:1.16vw;--size:clamp(13.8px,min(var(--wide),2.06vh),27px);--bar:calc(var(--size)*3.8);--edge:max(clamp(20px,4.6vw,84px),50vw - var(--size)*41);--panel:calc(var(--edge) + var(--size)*24.6)}
+/* The classic view of the homepage: a security report about me, in black, white and one blue. It takes the place of
+   home.css and scenes.css, see view.js, and shows the part of the page marked as the report.
+   On computers and tablets each of its two sheets fills one screen. Every size follows from --size, which grows and
+   shrinks with the window. */
+:root{--blue:#2340e0;--ink:#111;--line:#c4c6cf;--mid:#7585ef;--pale:#c9d0fb;--size:clamp(13px,min(1.14vw,1.78vh),30px);--edge:max(clamp(20px,4vw,72px),50vw - var(--size)*46);--gap:calc(var(--size)*1.5)}
 html{scroll-snap-type:y proximity}
-/* Narrow windows have more height to spare, so the text can be larger there. */
-@media (max-aspect-ratio:17/10){
-:root{--wide:1.2vw}
-}
-@media (max-aspect-ratio:3/2){
-:root{--wide:1.4vw}
-}
-body{margin:0;background:#fff;color:var(--navy);font:var(--size)/1.38 'Source Sans 3',system-ui,sans-serif;-webkit-text-size-adjust:100%}
-h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3,.motto,.stats b,.turn:first-child{font-family:var(--display);font-weight:400}
-strong,b,dt{font-weight:600}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.24em}
+body{margin:0;background:#fff;color:var(--ink);font:var(--size)/1.36 'Schibsted Grotesk',system-ui,sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0}
+ul{list-style:none}
+i{font-style:normal}
+b,h3,dt{font-weight:600}
+h1,h2{font-weight:800;letter-spacing:-.04em;line-height:1}
+h1{font-size:5.1em;line-height:.94;white-space:nowrap}
+h2{font-size:1.75em}
+h3{font-size:1.15em;line-height:1.2}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 a:hover{text-decoration-thickness:2px}
-a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
 
-/* The extras of the colourful view */
-.stage,.deck,.badge img,.clip,.film,.skyline,.sound,#up,#menu,.operator,.links a+a,.comma{display:none!important}
+/* The colourful view */
+main>section,#up,.sound,#menu{display:none!important}
 
 /* The switch */
-.corner{position:fixed;z-index:1;top:0;right:var(--edge);height:var(--bar);display:flex;align-items:center}
+.corner{position:fixed;z-index:1;top:0;right:var(--edge);height:calc(var(--size)*3.7);display:flex;align-items:center}
 .view{display:flex;align-items:center;gap:.6em;padding:8px 0;color:inherit;background:none;border:0;font:inherit;line-height:1;cursor:pointer}
 .view[hidden]{display:none}
-.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:currentColor}
+.view i{position:relative;box-sizing:border-box;width:38px;height:20px;border-radius:10px;background:var(--blue)}
 .view i:before{content:'';position:absolute;top:3px;right:3px;width:14px;height:14px;border-radius:50%;background:#fff}
 
-/* The two pages: a navy panel on the left, white on the right */
-.page{position:relative;box-sizing:border-box;min-height:100vh;min-height:100svh;padding:var(--bar) var(--edge) calc(var(--size)*1.6);display:grid;grid-template-columns:calc(var(--panel) - var(--edge)) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:calc(var(--size)*1.6) calc(var(--size)*3.2);background:linear-gradient(to right,var(--navy) var(--panel),#fff var(--panel));scroll-snap-align:start}
-/* The panel and the white side divide the height each in their own way. */
-.page+.page{grid-template-rows:4fr 1fr auto}
-section,section>.inner,.cards{display:flex;flex-direction:column}
-section>.inner,.cards{flex:1}
-#projects,#demos{scroll-margin-top:100vh}
-#experience,#education{scroll-margin-top:var(--bar)}
-#experience{grid-area:1/2}
-#education{grid-area:2/2/span 2}
-#skills{grid-area:1/1/span 2}
-#contact{grid-area:3/1}
-#projects,#demos,.turn{grid-column:2}
-#intro,#skills,#contact,.turn:first-child{padding-right:calc(var(--size)*3.2);color:#fff}
-.turn{text-align:right}
-/* On the second page my name stands at the top of the panel. */
-.turn:first-child{grid-column:1;position:absolute;top:0;left:0;height:var(--bar);display:flex;align-items:center;font-size:1.35em}
-.turn:first-child a{text-decoration:none}
-h2{font-size:1.95em;line-height:1.1}
+/* The first sheet */
+.sheet{box-sizing:border-box;min-height:100vh;min-height:100svh;display:grid;gap:var(--gap) calc(var(--size)*3.4);padding:calc(var(--size)*1.3) var(--edge) 0;scroll-snap-align:start}
+.sheet:first-child{grid-template:auto minmax(0,1fr) auto/minmax(0,1.62fr) minmax(0,1fr)}
+header{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;row-gap:calc(var(--size)*1.1);padding-top:calc(var(--size)*.7)}
+header>h1{grid-row:1/span 2}
+header>div{grid-row:2;grid-column:2}
+header>div p:first-child{font-weight:600}
+dl{grid-column:1/-1;display:grid;grid-template-columns:subgrid;border-top:3px solid var(--ink);padding-top:.7em}
+dl div{display:flex;gap:1.2em}
+.findings,.cases{display:flex;flex-direction:column}
+.findings ul{flex:1;display:grid;grid-auto-rows:1fr;margin-top:.7em;border-top:1px solid var(--line)}
+.findings li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 8.4em;gap:0 1.4em;align-items:center;border-bottom:1px solid var(--line);padding:.5em 0}
+.findings b{font-size:1.2em;line-height:1.15;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.findings i{padding:.42em 0;background:var(--blue);color:#fff;font-weight:600;text-align:center}
+.findings li:last-child i{color:var(--blue);background:none;box-shadow:inset 0 0 0 2px var(--blue)}
+.cases{justify-content:space-between;gap:.9em}
+.cases p{margin-top:.25em}
+.cases .total{margin-top:.5em}
+.total b{margin-right:.12em;font-size:3em;line-height:.9;font-weight:800;letter-spacing:-.04em}
+/* One block for each finding, from the most to the least serious */
+.cases .severity{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;margin:.4em 0 .45em}
+.severity span{height:1.9em;background:var(--c)}
+.critical{--c:var(--ink)}
+.high{--c:var(--blue)}
+.raised{--c:#4c62e8}
+.medium{--c:var(--mid)}
+.low{--c:var(--pale)}
+.advice{margin:0 calc(var(--edge)*-1);padding:calc(var(--size)*1.15) var(--edge);grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 2.4em;background:var(--blue);color:#fff}
+.advice p{display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.5em}
+.advice .solid{padding:.6em 1.1em;background:#fff;color:var(--blue);font-weight:600;text-decoration:none}
+.advice .solid:hover{background:var(--ink);color:#fff}
+.advice .next{margin-left:auto}
 
-/* The first page */
-#intro{grid-area:1/1/-1/2}
-.hero .copy,.about{flex:1;display:flex;flex-direction:column}
-h1{margin-left:-.03em;font-size:6.8em;line-height:.94;letter-spacing:-.02em}
-.motto{margin-top:1em;color:var(--brass);font-size:1.75em;line-height:1.2}
-.when{margin-top:auto;font-weight:600}
-.when span{display:block}
-.when .bar{display:none}
-.about p:not(.when,.motto){margin-top:.7em}
-.buttons{display:flex;flex-wrap:wrap;align-items:center;gap:.5em 1.6em}
-#intro .buttons{margin-top:1.4em}
-.buttons .solid{padding:.6em 1.2em;color:var(--navy);background:var(--brass);font-weight:600;text-decoration:none}
-.buttons .solid:hover{background:#fff}
-#projects .inner{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(0,1fr);column-gap:calc(var(--size)*2)}
-.intro{align-self:end}
-.cards{margin-top:.8em}
-#projects .cards{grid-column:1/-1;display:grid;grid-template-columns:subgrid;grid-template-rows:auto auto 1fr auto}
-.case,.case .text{display:grid;grid-row:span 4;grid-template-rows:subgrid}
-.case .text{border-top:2px solid var(--navy);padding-top:.7em}
-h3{font-size:1.4em;line-height:1.2;text-wrap:balance}
-.case .text>p{margin-top:.3em}
-.stats{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;column-gap:.9em;margin:0;padding:.9em 0 .6em;list-style:none}
-.stats li{display:flex;flex-direction:column}
-.stats b{font-size:3.7em;line-height:1}
-.links a,.go,.more,.turn:last-child a{color:var(--bronze);font-weight:600}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1em calc(var(--size)*2)}
-.tile,.card{color:inherit;text-decoration:none}
-.tile{border-top:1px solid var(--line);padding-top:.6em}
-.tile .text{display:flex;flex-direction:column;text-wrap:balance}
-.tile strong{font-size:1.1em}
-.tag{color:var(--bronze)}
-.tile:hover{border-color:var(--navy)}
-.tile:hover strong{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+/* The second sheet */
+.sheet+.sheet{grid-template:auto auto minmax(0,1fr) auto/minmax(0,1fr)}
+.timeline{--names:43%;display:grid;grid-template-columns:var(--names) minmax(0,1fr)}
+.key{display:flex;flex-wrap:wrap;gap:.1em 1.4em}
+.timeline .key{align-self:end}
+.key li:before{content:'';display:inline-block;width:.8em;height:.8em;margin-right:.5em;background:var(--c)}
+.physical{--c:var(--mid)}
+.cyber{--c:var(--blue)}
+.software{--c:var(--ink)}
+.years{grid-column:2;display:grid;grid-template-columns:repeat(9,1fr);margin-top:.5em}
+.years span{padding-left:.35em;border-left:1px solid var(--line)}
+.bars{grid-column:1/-1;border-bottom:1px solid var(--line);background:repeating-linear-gradient(to right,var(--line) 0 1px,transparent 1px calc(100%/9)) no-repeat 100% 0/57% 100%}
+.bars li{display:grid;grid-template-columns:var(--names) minmax(0,1fr);align-items:center;border-top:1px solid var(--line);background:linear-gradient(#fff,#fff) no-repeat 0 0/42.9% 100%}
+.bars a{padding:.2em 1em .2em 0;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bars a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em}
+.bars p{position:relative;height:1.1em;line-height:1.1;white-space:nowrap;padding-left:calc(var(--to) + .6em)}
+.bars p:before{content:'';position:absolute;top:0;bottom:0;left:var(--from);right:calc(100% - var(--to));background:var(--c)}
+.bars p span{position:relative;padding:0 .2em;background:#fff}
+.bars .before{padding:0 calc(100% - var(--from) + .6em) 0 0;text-align:right}
+.timeline>p:last-child{grid-column:1/-1;margin-top:.4em}
+.coverage{display:grid;grid-template-columns:var(--names) minmax(0,1fr);--names:43%;align-items:end}
+.coverage>div{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:1em .8em;margin-top:.6em}
+.coverage h3{padding:.35em 0;border-top:3px solid var(--ink);font-size:1em}
+.coverage ul{display:grid;gap:3px}
+.coverage li{display:grid;line-height:1.2}
+.coverage li a,.coverage li:not(:has(a)){padding:.3em .55em;box-shadow:inset 0 0 0 1px var(--line)}
+.coverage li a{color:#fff;background:var(--blue);box-shadow:none;text-decoration:none}
+.coverage li a:hover{background:var(--ink)}
+.tries ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.8em;margin-top:.6em}
+.tries li{display:flex;flex-direction:column;border-top:3px solid var(--ink);padding-top:.35em;line-height:1.28}
+.tries a{font-weight:600}
+.tries i{color:var(--blue)}
 
-/* The second page */
-.swipe,.wide .text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:calc(var(--size)*2)}
-.card,.card .text{display:flex;flex-direction:column}
-.card .text,.wide{flex:1}
-.wide .text{display:grid;grid-template-rows:minmax(0,1fr) auto}
-.wide .text>span:not(.go){display:flex;flex-direction:column}
-.card strong{font-size:1.1em}
-.card strong+.role,.card strong+span:not(.role)+.role{margin-top:.5em}
-.go{margin-top:.1em;align-self:flex-start;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
-.card:hover .go{text-decoration-thickness:2px}
-/* A timeline: the newest role on top, and a line that leads down to the one before */
-.role{position:relative;flex:1 1 auto;display:flex;flex-direction:column;padding:0 0 .55em 1.5em}
-.role:before{content:'';position:absolute;left:.3em;top:.55em;bottom:-.55em;border-left:1px solid var(--bronze)}
-.role:not(:has(+.role)):before{display:none}
-.role:after{content:'';position:absolute;left:0;top:.45em;width:.6em;height:.6em;border-radius:50%;background:var(--bronze)}
-.role>span{display:contents}
-.role b{line-height:1.3;text-wrap:balance}
-.date{order:-1;color:var(--bronze)}
-.heading{display:flex;justify-content:space-between;align-items:baseline}
-#skills .more{color:var(--brass)}
-#skills dl{flex:1;max-height:25.5em;display:flex;flex-direction:column;justify-content:space-between;gap:.3em;margin-top:.6em}
-#skills dt{color:var(--brass)}
-#skills dd span{white-space:nowrap}
-#skills dd span:not(:last-child):after{content:','}
-#contact{justify-content:flex-end}
-#contact h2{font-size:1.6em;text-wrap:balance}
-#contact .copy{display:flex;flex-direction:column;align-items:flex-start;gap:.6em}
-#contact .copy>p{max-width:22em}
+/* The ratings come in one by one, as if someone were working down the list. */
+@media screen and (prefers-reduced-motion:no-preference){
+.findings i{animation:rate .3s .5s backwards}
+.findings li:nth-child(2) i{animation-delay:.68s}
+.findings li:nth-child(3) i{animation-delay:.86s}
+.findings li:nth-child(4) i{animation-delay:1.04s}
+.findings li:nth-child(5) i{animation-delay:1.22s}
+.findings li:nth-child(6) i{animation-delay:1.6s}
+}
+@keyframes rate{from{opacity:0;transform:scale(1.25)}}
 
-/* A short window: the way back to the top gives its line to the rest. */
-@media screen and (min-width:701px) and (max-height:690px){
-.totop{display:none}
+/* A low window, such as a small laptop: less air, and the demos without their descriptions */
+@media screen and (min-width:701px) and (min-aspect-ratio:1/1) and (max-height:719px){
+:root{--gap:.85em}
+.sheet{padding-top:.8em}
+.findings li{padding:.2em 0}
+.tries li span{display:none}
+.advice{padding-top:calc(var(--size)*.7);padding-bottom:calc(var(--size)*.7)}
 }
 
-/* A tablet held upright, or a sheet of paper: the panel lies across the top of the first page and the bottom of the second one. */
+/* Narrower windows need more room for the names of the roles, and the key a line of its own. */
+@media (max-aspect-ratio:3/2),(max-width:1200px){
+.timeline{--names:49%}
+.bars{background-size:51% 100%}
+.bars li{background-size:48.9% 100%}
+.timeline .key{grid-column:1/-1;margin-top:.4em}
+.years{margin-top:.2em}
+}
+
+/* A tablet held upright, or a sheet of paper: everything in one column, with the smaller parts side by side */
 @media (max-aspect-ratio:1/1){
-:root{--size:clamp(14px,min(1.9vw,1.4vh),24px);--edge:calc(var(--size)*3)}
-.page,.page+.page{display:flex;flex-direction:column;gap:0;padding:0;background:none}
-h1{font-size:6.2em}
-.motto{margin-top:.6em}
-.about p.when{margin-top:auto;padding-top:.8em}
-.when span,.when .bar{display:inline}
-#intro,#skills,#contact{padding:0 var(--edge);background:var(--navy)}
-#intro{flex:3 1 auto;padding-top:var(--bar);padding-bottom:calc(var(--size)*1.6)}
-.corner{left:0;right:0;justify-content:flex-end;padding:0 var(--edge);color:#fff;background:var(--navy)}
-.view i:before{background:var(--navy)}
-#projects,#demos,#experience,#education{flex:2 1 auto;padding:calc(var(--size)*1.4) var(--edge) 0}
-#education{padding-bottom:calc(var(--size)*1.2)}
-.turn:not(:first-child){padding:calc(var(--size)*.9) var(--edge) calc(var(--size)*1.2)}
-.turn:first-child{z-index:2;left:var(--edge);padding:0}
-#skills{flex:1 1 auto;padding-top:calc(var(--size)*1.4)}
-#skills dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));max-height:none;gap:.5em calc(var(--size)*2);align-content:space-between}
-#contact{padding-top:calc(var(--size)*1.4);padding-bottom:calc(var(--size)*1.6)}
-#contact .copy{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6em calc(var(--size)*2)}
-#contact .buttons{grid-column:2;grid-row:1/span 2}
-#experience{padding-top:calc(var(--bar) + var(--size)*1.2)}
-#experience{scroll-margin-top:0}
-body{line-height:1.33}
-#skills h2,#education h2,#experience h2{font-size:1.75em}
-.role{padding-bottom:.4em}
-#skills dl,.cards{margin-top:.5em}
-.totop{display:none}
+:root{--size:clamp(12.6px,min(1.72vw,1.3vh),24px);--edge:calc(var(--size)*3)}
+.sheet:first-child{grid-template:auto minmax(0,1fr) auto auto/minmax(0,1fr)}
+header{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+header>h1{grid-row:auto;grid-column:1/-1;font-size:5em}
+header>div{grid-row:auto;grid-column:1/-1}
+.cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7em calc(var(--size)*2.4)}
+.cases h2,.cases>p{grid-column:1/-1}
+.cases>div{display:flex;flex-direction:column}
+.cases .total{margin-top:auto}
+.coverage>div,.tries ul{grid-template-columns:repeat(3,minmax(0,1fr))}
+.bars a{white-space:normal;text-wrap:balance}
+.bars .late{padding:0 calc(100% - var(--from) + .6em) 0 0;text-align:right}
+.years{font-size:.92em}
+.years span{padding-left:.2em}
+.tries li span{display:none}
+.advice h2{width:100%}
 }
 
 /* Phones: one column, which scrolls like any document */
 @media screen and (max-width:700px){
-:root{--size:16px;--bar:54px;--edge:22px}
-html{scroll-snap-type:none;scroll-padding-top:var(--bar)}
-.corner{left:0;right:0;justify-content:flex-end;padding:0 var(--edge);color:#fff;background:var(--navy)}
-.view i:before{background:var(--navy)}
-.page,.page+.page{display:block;min-height:0;padding:0;background:none}
-.turn{display:none!important}
-section{padding:34px var(--edge)}
-#projects,#demos,#experience,#education{scroll-margin-top:0;padding:34px var(--edge) 0}
-#education{padding-bottom:38px}
-#intro,#skills,#contact{padding-right:var(--edge);background:var(--navy)}
-#intro{min-height:calc(88vh - 60px);min-height:84svh;box-sizing:border-box;padding:calc(var(--bar) + 26px) var(--edge) 34px}
-#skills{padding:34px var(--edge) 0}
-#contact{padding:40px var(--edge) 34px}
-#contact .copy{display:flex;gap:.8em}
-#contact h2{font-size:1.85em}
-.totop{display:block}
-body{line-height:1.4}
-#skills h2,#education h2,#experience h2{font-size:1.95em}
-h1{font-size:min(25vw,132px)}
-#projects .inner,#projects .cards,.case,.case .text,.swipe,.wide .text{display:block}
-#projects .intro{margin-top:.5em}
-.case+.case,.swipe .card+.card,.wide .text>span+span{margin-top:28px}
-.stats{justify-content:start;column-gap:26px}
-.stats b{font-size:3.3em}
-.three{grid-template-columns:minmax(0,1fr);gap:.8em}
-.tile .text{display:grid;grid-template-columns:minmax(0,1fr) auto}
-.tile .text>span:not(.tag){grid-column:1/-1;grid-row:2}
-.role{padding-bottom:1em}
-.cards{margin-top:.8em}
-.go{display:inline-block}
-#skills dl{display:flex;max-height:none;gap:.85em}
-.when span{display:block}
-.when .bar{display:none}
+:root{--size:15.5px;--edge:20px}
+html{scroll-snap-type:none;scroll-padding-top:52px}
+.corner{left:0;right:0;height:52px;justify-content:flex-end;padding:0 var(--edge);background:#fff;border-bottom:1px solid var(--line)}
+.sheet,.sheet+.sheet{display:block;min-height:0;padding-top:0}
+.sheet:first-child{padding-top:76px}
+.sheet>div:not(.advice){padding:0 0 44px}
+header{display:block;padding:0}
+header>h1{font-size:min(9.1vw,56px)}
+header>div{margin:16px 0 18px}
+dl{display:block;margin-bottom:40px}
+dl div{display:grid;grid-template-columns:5em minmax(0,1fr);gap:0}
+dl div+div{margin-top:.3em}
+.sheet+.sheet>.timeline{padding-top:44px}
+.findings li{grid-template-columns:minmax(0,1fr) auto;gap:.25em 1em;padding:.75em 0}
+.findings li span{grid-column:1/-1;grid-row:2}
+.findings i{padding:.25em .7em}
+.findings li:last-child b{max-width:9em}
+.cases{display:block}
+.cases>div{margin-top:1.1em}
+.cases>div+div{margin-top:1.9em}
+.cases>p{margin-top:1.6em}
+.advice{padding-top:26px;padding-bottom:28px}
+.advice h2{line-height:1.05}
+.advice .next{display:none}
+.timeline{display:block}
+.timeline .key{margin-top:.7em}
+.years{margin-top:1em;font-size:.84em}
+.years span{padding-left:.15em}
+.bars{background-size:100% 100%}
+.bars li{display:block;padding:.55em 0 .7em;background:none}
+.bars a{display:block;padding:0 0 .35em;white-space:normal}
+.bars a b,.bars a span{background:#fff}
+.coverage{display:block}
+.coverage>p{margin-top:.4em}
+.coverage>div{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:1em}
+.tries ul{grid-template-columns:minmax(0,1fr)}
+.tries li{display:grid;grid-template-columns:minmax(0,1fr) auto}
+.tries li span{display:inline;grid-column:1/-1;grid-row:2}
 }
 
-/* On paper, too, these are two pages. */
+/* On paper, too, these are two sheets. */
 @media print{
-.page{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.corner,.turn:not(:first-child),.totop{display:none}
-#demos{padding-bottom:calc(var(--size)*1.4)}
-.turn:first-child{color:var(--navy)}
+.sheet{break-after:page;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.corner,.advice .next{display:none}
 }

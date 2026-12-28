@@ -1,5 +1,5 @@
-// The site has two views: the colourful one, and a classic one with the same text and without the extras. Each stylesheet
-// marked with data-view belongs to one of them. This runs before the page is drawn, so the other view never flashes up.
+// The site has two views: the colourful one, and a classic one without the extras. Each stylesheet marked with data-view
+// belongs to one of them. The classic homepage is a report, which is part of the page and hidden in the colourful view. This runs before the page is drawn, so the other view never flashes up.
 // The choice is kept in the browser. A link that ends in ?view=classic opens the site in that view.
 (() => {
   const root = document.documentElement, sheets = [...document.querySelectorAll('link[data-view]')];
@@ -13,7 +13,7 @@
   function apply() {
     root.dataset.view = view;
     sheets.forEach((sheet) => { sheet.media = sheet.dataset.view === view ? 'all' : 'not all'; });
-    if (colour) colour.content = view === 'classic' ? '#13264a' : usual;
+    if (colour) colour.content = view === 'classic' ? '#ffffff' : usual;
     document.querySelectorAll('.view').forEach((button) => button.setAttribute('aria-checked', String(view === 'classic')));
     dispatchEvent(new CustomEvent('viewchange', { detail: view }));
   }
@@ -40,19 +40,34 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const buttons = [...document.querySelectorAll('.view')], sections = [...document.querySelectorAll('main section')];
+    const parts = [...document.querySelectorAll('[data-for]')];
+
+    // Each part of the report names the sections it stands for.
+    function show(id) {
+      const part = parts.find((one) => one.dataset.for.split(' ').includes(id)), sheet = part?.closest('.sheet');
+      if (view === 'colourful' || !part) document.getElementById(id)?.scrollIntoView({ behavior: 'instant' });
+      else (sheet.offsetHeight <= innerHeight + 2 ? sheet : part).scrollIntoView({ behavior: 'instant' });
+    }
+    // In the report, the address of a section leads to its part.
+    function follow() { if (view === 'classic' && parts.length && location.hash) show(location.hash.slice(1)); }
+
     async function change() {
-      // The visitor stays in the section they were reading.
-      // On the pages of the classic view, sections stand side by side. The first one of the row counts.
-      const tops = sections.map((section) => section.getBoundingClientRect().top);
-      const here = sections[tops.indexOf(Math.max(...tops.filter((top) => top < innerHeight / 4)))];
+      // The visitor stays in the section they were reading. Where parts stand side by side, the first one counts.
+      const all = view === 'classic' && parts.length ? parts : sections, tops = all.map((one) => one.getBoundingClientRect().top);
+      const here = all[tops.indexOf(Math.max(...tops.filter((top) => top < innerHeight / 4)))];
       view = view === 'classic' ? 'colourful' : 'classic';
       remember();
       await loaded();
       apply();
-      here?.scrollIntoView({ behavior: 'instant' });
+      if (here) show(here.id || here.dataset.for.split(' ')[0]);
       // The switch that was pressed belongs to the view that is gone. Its counterpart takes over the focus.
       buttons.find((button) => button.getClientRects().length)?.focus({ preventScroll: true });
     }
+    loaded().then(follow);
+    addEventListener('hashchange', follow);
+    // A second click on the same link changes no address.
+    document.querySelector('.report')?.addEventListener('click', ({ target }) => { if (target.closest('a[href^="#"]')?.hash === location.hash) follow(); });
+
     buttons.forEach((button) => {
       button.setAttribute('aria-checked', String(view === 'classic'));
       button.hidden = false;

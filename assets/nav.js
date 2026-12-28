@@ -61,7 +61,9 @@
   addEventListener('viewchange', paint);
 
   new IntersectionObserver(([first]) => {
-    const past = !first.isIntersecting && first.boundingClientRect.top < 0;
+    // The classic view hides the section, which then measures 0 and counts as past, so the buttons are there after the
+    // switch to the colourful view.
+    const past = !first.isIntersecting && first.boundingClientRect.top <= 0;
     up.classList.toggle('on', past);
     menu.parentElement.classList.toggle('past', past);
   }, { rootMargin: '-25% 0px 0px' })

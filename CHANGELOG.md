@@ -2,6 +2,18 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.22.0 (2026-12-28)
+
+### Added
+- The classic view of the homepage is a security report about me, on two pages. The first page lists findings with their evidence and rating, and shows the severity of all 19 findings from the two client assessments. The second one has a timeline of my roles and education, a skills matrix in which every blue skill opens the work that shows it, and the demos.
+
+### Changed
+- The classic view is black, white and blue, and in the typeface Schibsted Grotesk
+- The address of a section, such as `#projects`, leads to its part of the report
+
+### Removed
+- The navy panel and the two pages of the previous classic view
+
 ## 3.21.0 (2026-12-28)
 
 ### Changed
