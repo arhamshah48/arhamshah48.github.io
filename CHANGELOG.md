@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.24.0 (2026-12-28)
+
+### Changed
+- The classic view is midnight blue, white and magenta. The homepage has white cards on a midnight blue page, and the other pages are white with a midnight blue bar at the top and bottom.
+
 ## 3.23.0 (2026-12-28)
 
 ### Added

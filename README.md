@@ -2,7 +2,7 @@
 
 The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music.
 
-A switch on the homepage turns the whole site into a classic view in black, ivory and red, without the drawings, music, game and film. The homepage then is a folder of five cards with tabs, and the first card tells my story along a line of years. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
+A switch on the homepage turns the whole site into a classic view in midnight blue, white and magenta, without the drawings, music, game and film. The homepage then is a folder of five cards with tabs, and the first card tells my story along a line of years. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
