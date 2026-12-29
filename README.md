@@ -25,7 +25,7 @@ Both assessments were authorized team projects at York University, carried out u
 ## How it works
 
 ```
-index.html, experience.html, education.html, skills.html, 404.html
+index.html, experience.html, education.html, skills.html, insights.html, 404.html
 assets/      Homepage styles, drawings, menu and the resume
   computer.js        The homepage computer: its menu, the music and the game, Spot the scam
   scam-rounds.js     The messages in the game

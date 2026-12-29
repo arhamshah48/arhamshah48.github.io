@@ -75,7 +75,7 @@ body.abilities{--bg:#ffe9df;--top:#f9a477;--line:#eab49d;--deep:#ffd9c8}
 @media(max-width:760px){.chapter{grid-template-columns:1fr;margin-top:48px}}
 /* Python and PostgreSQL demos */
 body.hunter{--bg:#efeafc;--top:#b8a6ee;--line:#cdbff2;--deep:#ded4f8}
-body.letters{--bg:#fff6d6;--top:#ffe27a;--line:#e8d38a;--deep:#fbeeb8}
+body.letters,body.insights{--bg:#fff6d6;--top:#ffe27a;--line:#e8d38a;--deep:#fbeeb8}
 body.lab{--bg:#ffe9df;--top:#f9a477;--line:#eab49d;--deep:#ffd9c8}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
 .tags span{background:var(--ink);color:#fff;border-radius:4px;padding:2px 10px;font-size:15px;font-weight:700}
