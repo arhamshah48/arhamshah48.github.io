@@ -5,7 +5,7 @@ The first number changes with a redesign, the second with new features and the t
 ## 3.32.2 (2026-12-29)
 
 ### Changed
-- The resume is one page now, in a new layout with justified text and a blue heading for each section.
+- The resume is one page now, in a new layout with justified text and a blue heading for each section. It includes my phone number again.
 
 ## 3.32.1 (2026-12-29)
 
