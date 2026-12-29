@@ -2,6 +2,15 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.33.0 (2026-12-29)
+
+### Added
+- Classic view: a whole keyboard in the middle of the first screen, in place of the keypad with six keys. The six section keys are red with large initials, and a line joins each one to its section. Enter is the key for the resume.
+- Classic view: the first screen now holds all roles, courses, projects, demos and skills on a computer, and the main point of each section on a phone.
+
+### Changed
+- Classic view: Experience is called Work experience there, so that every section has a letter of its own. The sections follow the order of a resume, the title line has straight edges on both sides, and the shadows on the table are lighter.
+
 ## 3.32.2 (2026-12-29)
 
 ### Changed

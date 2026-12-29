@@ -1,8 +1,8 @@
 /* The classic view of every page behind the homepage. It is loaded after the page's own styles, and view.js switches it off in the colourful view.
    It has the light table, blue-black and deep red of the classic homepage, with everything to read or use on white panels. States such as "high risk" are always
    written out, so they don't need a colour of their own. */
-html{background:#e0e4ed}
-body[class],body:not([class]){--accent:#b6170a;--paper:#fff;--bg:#e0e4ed;--top:#eef0f5;--line:#c4cad8;--deep:#eef1f7;--code:#eef1f7;--ink:#080f2b;--on:#fff;--text:#262c40;--soft:#454d66;--blue:#080f2b;--red:#b6170a;--orange:#080f2b;--amber:#080f2b;--green:#080f2b;--purple:#b6170a;--c:#080f2b}
+html{background:#e6eaf3}
+body[class],body:not([class]){--accent:#b6170a;--paper:#fff;--bg:#e6eaf3;--top:#eef0f5;--line:#c4cad8;--deep:#eef1f7;--code:#eef1f7;--ink:#080f2b;--on:#fff;--text:#262c40;--soft:#454d66;--blue:#080f2b;--red:#b6170a;--orange:#080f2b;--amber:#080f2b;--green:#080f2b;--purple:#b6170a;--c:#080f2b}
 body{font-family:Sora,system-ui,sans-serif;font-size:17px}
 button,input,.plot text,.replay button,.screen.paper{font-family:inherit}
 a{color:var(--ink);text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:.24em}
