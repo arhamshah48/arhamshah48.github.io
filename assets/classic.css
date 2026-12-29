@@ -138,7 +138,7 @@ header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh
 .jobs .when{grid-area:1/2}
 .jobs .did{grid-column:1/-1}
 .jobs .did span{color:inherit}
-.jobs div span{margin-left:.35em}
+.jobs div b{margin-right:.35em}
 .less{display:none}
 #my-experience{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
 #my-experience .one{width:min(170%,104vh);margin:-14vh -35%}
@@ -241,7 +241,7 @@ header p{margin-top:.3em;font-size:clamp(16px,4.2vw,30px)}
 .rows b{grid-column:1/-1}
 .rows .when{grid-area:2/2}
 .jobs div{display:contents}
-.jobs div span{margin:0}
+.jobs div b{margin:0}
 .jobs .did{grid-column:1/-1;color:var(--ink);font-size:max(12.5px,.9em);line-height:1.35}
 .groups{grid-template-columns:1fr;gap:9px;font-size:15px}
 .groups div{padding-top:7px;line-height:1.35}
