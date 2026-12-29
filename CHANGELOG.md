@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.32.2 (2026-12-29)
+
+### Changed
+- The resume is one page now, in a new layout with a blue heading for each section.
+
 ## 3.32.1 (2026-12-29)
 
 ### Changed
