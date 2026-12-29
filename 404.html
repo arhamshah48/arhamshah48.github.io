@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Page not found, Arham Shah</title>
 <link rel="icon" type="image/png" href="/assets/icon/a.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;700&display=swap" media="not all" data-view="colourful">
 <style>
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; background: #f9a477; color: #2b1d52; font: 20px/1.5 'Rethink Sans', system-ui, sans-serif; }
 main { flex: 1; box-sizing: border-box; width: 100%; max-width: 1160px; margin: 0 auto; padding: clamp(36px, 8vw, 110px) clamp(20px, 4vw, 40px); }
@@ -15,12 +15,12 @@ p { margin: 0 0 28px; }
 a { display: inline-block; padding: 12px 22px; border-radius: 6px; background: #2b1d52; color: #fff; font-weight: 700; text-decoration: none; }
 a:focus-visible { outline: 4px solid #2b1d52; outline-offset: 3px; }
 .keys { display: block; width: 100%; height: 140px; }
-:root[data-view=classic] body { background: #e0e4ed; }
-:root[data-view=classic] a { background: #b6170a; color: #ffffff; border-radius: 12px; font-weight: 600; }
+:root:not([data-view=colourful]) body { background: #e0e4ed; }
+:root:not([data-view=colourful]) a { background: #b6170a; color: #ffffff; border-radius: 12px; font-weight: 600; }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" media="not all" data-view="classic">
-<link rel="stylesheet" href="/assets/classic-pages.css?v=3.28" media="not all" data-view="classic">
-<script src="/assets/view.js?v=3.28"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" data-view="classic">
+<link rel="stylesheet" href="/assets/classic-pages.css?v=3.28" data-view="classic">
+<script src="/assets/view.js?v=3.32"></script>
 <script src="/assets/icon.js" defer></script>
 </head>
 <body>

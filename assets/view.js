@@ -1,11 +1,11 @@
-// The site has two views: the colourful one, and a classic one without the extras. Each stylesheet marked with data-view
-// belongs to one of them. The classic homepage is a keypad, which is part of the page and hidden in the colourful view.
-// This runs before the page is drawn, so the other view never flashes up.
-// The choice is kept in the browser. A link that ends in ?view=classic opens the site in that view.
+// The site has two views: a classic one, which new visitors get, and a colourful one with the extras. Each stylesheet marked
+// with data-view belongs to one of them. The classic homepage is a keypad, which is part of the page and hidden in the
+// colourful view. This runs before the page is drawn, so the other view never flashes up.
+// The choice is kept in the browser. A link that ends in ?view=colourful or ?view=classic opens the site in that view.
 (() => {
   const root = document.documentElement, sheets = [...document.querySelectorAll('link[data-view]')];
-  const colour = document.querySelector('meta[name=theme-color]'), usual = colour?.content;
-  let view = 'colourful';
+  const colour = document.querySelector('meta[name=theme-color]');
+  let view = 'classic';
 
   // Some browsers block storage. The switch then works for the page that is open.
   function remember() { try { localStorage.setItem('view', view); } catch { /* Nothing to do. */ } }
@@ -14,7 +14,7 @@
   function apply() {
     root.dataset.view = view;
     sheets.forEach((sheet) => { sheet.media = sheet.dataset.view === view ? 'all' : 'not all'; });
-    if (colour) colour.content = view === 'classic' ? '#e0e4ed' : usual;
+    if (colour) colour.content = view === 'classic' ? '#e0e4ed' : '#f9a477';
     document.querySelectorAll('.view').forEach((button) => button.setAttribute('aria-checked', String(view === 'classic')));
     dispatchEvent(new CustomEvent('viewchange', { detail: view }));
   }
@@ -27,16 +27,16 @@
   }
 
   const address = new URL(location.href), asked = address.searchParams.get('view');
-  view = (asked || remembered()) === 'classic' ? 'classic' : 'colourful';
+  view = (asked || remembered()) === 'colourful' ? 'colourful' : 'classic';
   if (asked) {
     remember();
     address.searchParams.delete('view');
     history.replaceState(null, '', address);
   }
-  if (view === 'classic') {
-    apply();
-    // Until its stylesheets are there, nothing shows, instead of a page without any style. After three seconds the page
-    // shows in any case.
+  apply();
+  if (view === 'colourful') {
+    // Its stylesheets start switched off and can arrive late. Until they are there, nothing shows, instead of a page
+    // without any style. After three seconds the page shows in any case.
     const reveal = () => { root.style.visibility = ''; };
     root.style.visibility = 'hidden';
     loaded().then(reveal);

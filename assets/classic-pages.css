@@ -1,4 +1,4 @@
-/* The classic view of every page behind the homepage. It is loaded after the page's own styles and switched on by view.js.
+/* The classic view of every page behind the homepage. It is loaded after the page's own styles, and view.js switches it off in the colourful view.
    It has the light table, blue-black and deep red of the classic homepage, with everything to read or use on white panels. States such as "high risk" are always
    written out, so they don't need a colour of their own. */
 html{background:#e0e4ed}

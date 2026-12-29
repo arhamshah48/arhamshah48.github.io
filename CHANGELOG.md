@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.32.0 (2026-12-29)
+
+### Changed
+- New visitors get the classic view first, and the colourful view is one switch away. Visitors who have already chosen a view keep it. The classic view also shows without JavaScript now.
+
 ## 3.31.0 (2026-12-29)
 
 ### Added

@@ -12,8 +12,10 @@ for (const page of pages) {
     const html = readFileSync(new URL(page, root), 'utf8');
     const classic = [...html.matchAll(/<link [^>]*data-view="classic"[^>]*>/g)];
     assert.ok(classic.some(([link]) => link.includes('/classic') || link.includes('assets/classic')), 'the classic stylesheet');
-    // Without JavaScript the colourful view is the one that shows.
-    assert.ok(classic.every(([link]) => link.includes('media="not all"')), 'classic stylesheets start switched off');
+    // New visitors get the classic view, and so does everyone without JavaScript.
+    const colourful = [...html.matchAll(/<link [^>]*data-view="colourful"[^>]*>/g)];
+    assert.ok(classic.every(([link]) => !link.includes('media=')), 'classic stylesheets start switched on');
+    assert.ok(colourful.length && colourful.every(([link]) => link.includes('media="not all"')), 'colourful stylesheets start switched off');
     // The script has to come after the stylesheets it switches, and before the page is drawn.
     const script = html.search(/<script src="[^"]*assets\/view\.js/);
     assert.ok(script > html.lastIndexOf('data-view="classic"') && script < html.indexOf('</head>'), 'view.js at the end of the head');
