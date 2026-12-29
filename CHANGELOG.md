@@ -2,6 +2,18 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.37.1 (2026-12-29)
+
+### Changed
+- Classic view: corrected texts in the introduction, Work experience, Projects, Skills and the NDA line.
+- Education shows when each qualification was completed: December 2025, September 2023, June 2021 and May 2018.
+- Network case study: the seven findings are split into five security concerns and two positive observations. The number and the ratings are the same.
+- Web application case study: the critical finding explains its evidence, its impact, the reason for the rating and what was not tested.
+- HeaderHound is described as a JavaScript tool that analyzes the response headers a visitor pastes.
+
+### Fixed
+- Classic view: sentences that had one version for computers and one for phones were in the page twice, so programs that read its text saw doubled words. Each sentence is now there once.
+
 ## 3.37.0 (2026-12-29)
 
 ### Changed

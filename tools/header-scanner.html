@@ -4,8 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<meta name="description" content="HeaderHound checks which security headers a website sends and explains each one.">
-<title>HeaderHound, a security header checker | Arham Shah</title>
+<meta name="description" content="HeaderHound is a JavaScript tool that analyzes the HTTP response headers you paste, scores the security headers and explains each one.">
+<title>HeaderHound, a security header analysis tool | Arham Shah</title>
 <link rel="icon" type="image/png" href="../assets/icon/key.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,8 @@
 <nav class="topbar"><div class="container"><a href="../index.html">Back to home</a><div class="brand">HeaderHound</div></div></nav>
 <main>
 <header class="header"><div class="container">
-<h1>Check a website’s security headers</h1>
-<p>Response headers tell the browser how to handle a website. The right configuration helps protect its visitors.</p>
+<h1>Analyze a website’s security headers</h1>
+<p>Response headers tell the browser how to handle a website. The right configuration helps protect its visitors. Paste a website’s headers below, and HeaderHound scores them.</p>
 </div></header>
 <div class="scanner container">
 <form class="scan-form" id="form">
@@ -46,7 +46,7 @@
 <pre><code>curl -sIL https://example.com</code></pre>
 <p>In a browser, open the developer tools, choose Network, reload the page, select the first request and copy its response headers.</p>
 <h2>How it works</h2>
-<p>Nine rules score the headers in your browser. Nothing you paste is sent anywhere. The grade covers headers only, so a good grade doesn’t mean a website has no other weaknesses.</p>
+<p>HeaderHound is written in JavaScript. Nine rules score the headers you paste, in your browser. It doesn’t request headers from a website, and nothing you paste is sent anywhere. The grade covers headers only, so a good grade doesn’t mean a website has no other weaknesses.</p>
 </section>
 </div>
 </main>
