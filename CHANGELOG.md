@@ -2,6 +2,12 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.36.0 (2026-12-29)
+
+### Changed
+- Classic view: a calmer menu bar. My name is on the left, the sections are plain words in the middle, and one red key glides to the section on the screen. The resume is a dark key on the right, next to an arrow back to the top. The bar no longer lets the page show through, and the dark plate behind the keys is gone.
+- On phones, the bar has a white key for each letter and spreads over the whole width. Tablets show the whole words.
+
 ## 3.35.0 (2026-12-29)
 
 ### Changed

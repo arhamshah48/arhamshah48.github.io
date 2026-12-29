@@ -1,7 +1,7 @@
 // The keyboard of the classic homepage. The links work without this file. It lets the same letters on a real keyboard press
-// the keys, and marks the part on the screen on the small keypad at the top.
+// the keys, and marks the part on the screen in the menu bar.
 (() => {
-  const keypad = document.querySelector('.keypad'), bar = keypad.querySelector('.bar');
+  const keypad = document.querySelector('.keypad'), bar = keypad.querySelector('.bar'), list = bar.querySelector('ul');
   const parts = [...keypad.querySelectorAll('.part')], links = [...bar.querySelectorAll('li a')], keys = [...keypad.querySelectorAll('.board a')];
   const classic = () => document.documentElement.dataset.view === 'classic';
 
@@ -13,6 +13,9 @@
     const here = current();
     bar.classList.toggle('on', scrollY > innerHeight * 0.6);
     links.forEach((link, i) => { if (i === here) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); });
+    if (here < 0) return;
+    list.style.setProperty('--left', `${links[here].offsetLeft}px`);
+    list.style.setProperty('--wide', `${links[here].offsetWidth}px`);
   }
 
   function press(i) {
