@@ -157,15 +157,14 @@ header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh
 .tools a:hover img{box-shadow:0 1px 1px #080f2b33;transform:translateY(3px)}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,3.4vw,64px);margin-top:clamp(16px,4vh,56px)}
-.blocks{display:grid;gap:7px;align-content:end;height:clamp(110px,24vh,240px);margin-bottom:1.1em}
-.blocks div{display:flex;align-items:center;gap:7px;font-size:max(14px,.8em);color:var(--soft)}
-.blocks i{width:min(clamp(19px,4vh,44px),2.3vw);aspect-ratio:1;border-radius:22%;background:#fff;box-shadow:inset 0 -.18em 0 #0002,0 3px 6px -2px #080f2b4d}
-.blocks span{margin-left:.5em;white-space:nowrap}
-.blocks .critical i{background:var(--red)}
-.blocks .high i{background:var(--ink)}
-.blocks .medium i{background:#7f8db8}
-.net{grid-template-columns:repeat(8,auto);justify-content:start}
-.two>div{display:flex;flex-direction:column;align-items:flex-start}
+.nums{display:flex;gap:clamp(18px,2.6vw,52px);margin:.5em 0 .7em}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.nums dd{margin:0 0 .06em -.03em;font-size:clamp(46px,min(5.6vw,11vh),112px);font-weight:600;letter-spacing:-.05em;line-height:1}
+.nums dt{color:var(--soft);font-size:max(14px,.84em);line-height:1.3;text-wrap:balance}
+.nums div:first-child{white-space:nowrap}
+.two p{text-wrap:balance}
+.nums .critical{color:var(--red)}
+.two>div{display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(9px,1.6vh,18px);border-top:1px solid var(--line)}
 .two p{margin:.3em 0 .6em;font-size:.92em}
 .two a{margin-top:auto}
 .say .note{font-size:.86em}
@@ -251,9 +250,8 @@ header p{margin-top:.3em;font-size:clamp(16px,4.2vw,30px)}
 .tools img{margin-bottom:.4em;border-radius:9px}
 .tools a>span{font-size:13px;letter-spacing:-.015em}
 .two{grid-template-columns:1fr;gap:18px;margin-top:6px}
-.blocks{gap:5px;height:auto;margin-bottom:.6em}
-.blocks i{width:clamp(16px,2.6vh,30px)}
-.net{grid-template-columns:repeat(11,auto)}
+.nums{gap:26px;margin:.3em 0 .5em}
+.nums dd{font-size:clamp(42px,8vh,76px)}
 .two p{margin:.2em 0 .4em}
 .say .note{margin-top:.8em;font-size:13px}
 .bar{grid-template-columns:1fr auto;font-size:15px}
@@ -272,8 +270,6 @@ body{font-size:clamp(17px,2.4vw,26px)}
 .rows li{padding:.75em 0}
 .groups{gap:2vh}
 .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:4vh}
-.net{grid-template-columns:repeat(8,auto)}
-.blocks i{width:min(3.6vw,34px)}
 .tools a{font-size:.9em}
 .tools img{max-height:18vh}
 }
@@ -298,7 +294,7 @@ header{min-height:min(27vw,15.5vh)}
 .rows{display:grid}
 .rows li,.groups div{align-content:center}
 .groups div{display:grid}
-/* Taller phones get larger text and blocks instead of holes. */
+/* Taller phones get larger text instead of holes. */
 .jobs{font-size:clamp(14px,1.95vh,16.5px)}
 #my-education .rows,.groups{font-size:clamp(14px,2.05vh,17.5px)}
 .tools a{font-size:clamp(14px,1.95vh,16.5px)}
@@ -307,8 +303,6 @@ header{min-height:min(27vw,15.5vh)}
 .two{font-size:clamp(15px,2.1vh,18px)}
 .two p{font-size:.95em}
 .two h3{font-size:1.06em}
-.blocks{gap:clamp(5px,.9vh,8px)}
-.blocks i{width:min(clamp(16px,3.7vh,32px),6.4vw)}
 .two a{margin-top:0}
 .say .to{margin-top:14px}
 #my-experience .to{flex-wrap:nowrap;justify-content:space-between;gap:12px;white-space:nowrap}
@@ -354,8 +348,8 @@ header p{font-size:15px}
 .say .to{margin-top:8px}
 .say .solid{padding:.65em 1.2em}
 .two{gap:12px}
-.blocks{gap:5px}
-.blocks i{width:clamp(16px,2.6vh,30px)}
+.nums{margin:.2em 0 .3em}
+.nums dd{font-size:clamp(34px,6.3vh,44px)}
 .two p{margin:.15em 0 .3em;font-size:14px;line-height:1.4}
 }
 

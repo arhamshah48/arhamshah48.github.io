@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/scenes.css" media="not all" data-view="colourful">
 <link rel="stylesheet" href="assets/home.css?v=3.32.1" media="not all" data-view="colourful">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" data-view="classic">
-<link rel="stylesheet" href="assets/classic.css?v=3.36" data-view="classic">
+<link rel="stylesheet" href="assets/classic.css?v=3.37" data-view="classic">
 <script src="assets/view.js?v=3.33"></script>
 <script src="assets/intro.js?v=3.34"></script>
 <script src="assets/icon.js?v=2" defer></script>
@@ -244,16 +244,17 @@
 <header><h2>Projects</h2><p>Two authorized security assessments</p></header>
 <div class="two">
 <div>
-<div class="blocks" aria-hidden="true">
-<div class="critical"><i></i><span>1 critical</span></div>
-<div class="high"><i></i><i></i><i></i><i></i><i></i><span>5 high</span></div>
-<div class="medium"><i></i><i></i><i></i><i></i><i></i><span>5 medium</span></div>
-<div><i></i><span>1 low</span></div>
+<h3>Web application</h3>
+<dl class="nums"><div><dt>findings</dt><dd>12</dd></div><div><dt>critical</dt><dd class="critical">1</dd></div></dl>
+<p>The team assessed a Next.js and Supabase application before launch and prioritized the fixes.</p>
+<a href="writeups/edtech-assessment.html">View the web application case study</a>
 </div>
-<h3>Web application</h3><p>The team assessed <span class="more">a Next.js and Supabase</span><span class="less">an</span> application before launch and reported 12 findings with prioritized fixes.</p><a href="writeups/edtech-assessment.html">View the web application case study</a></div>
 <div>
-<div class="blocks net" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<h3>External network</h3><p>No reachable services on the 22 public IPs in scope. Phishing was the greater risk, so the team advised MFA and staff training.</p><a href="writeups/restaurant-chain-pentest.html">View the network case study</a></div>
+<h3>External network</h3>
+<dl class="nums"><div><dt>public IPs</dt><dd>22</dd></div><div><dt>reachable services in scope</dt><dd>0</dd></div></dl>
+<p>Phishing was the greater risk, so the team advised MFA and staff training.</p>
+<a href="writeups/restaurant-chain-pentest.html">View the network case study</a>
+</div>
 </div>
 <p class="to"><a href="insights.html">Lessons learned from these projects</a></p>
 <p class="note">Authorized academic <span class="more">engagements completed in a team of four at York University. Client names are</span><span class="less">work, clients</span> under NDA.</p>
