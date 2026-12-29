@@ -6,6 +6,7 @@ The first number changes with a redesign, the second with new features and the t
 
 ### Added
 - What I Learned, a page with three short lessons from the two assessments and the control room. Each one links to the case study or demo behind it, and the Projects section links to the page.
+- Classic view: what I did in each role, what each demo does and what came of the two assessments. The last screen has a button for the resume.
 
 ## 3.30.0 (2026-12-29)
 
