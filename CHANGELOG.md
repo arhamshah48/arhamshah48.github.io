@@ -2,6 +2,14 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.38.0 (2026-12-29)
+
+### Added
+- A preview image, which LinkedIn and messaging apps show when someone shares a link to the site.
+
+### Changed
+- Resume, still one page in the same layout: my location, the month of each qualification, a shorter summary, clearer skill groups, and the technologies I used at Finarya. The texts match the site.
+
 ## 3.37.1 (2026-12-29)
 
 ### Changed
