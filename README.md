@@ -34,6 +34,7 @@ assets/      Homepage styles, drawings, menu and the resume
   view.js            Switches between the colourful and the classic view
   classic.css        The classic homepage, a keypad, in place of home.css and scenes.css
   keypad.js, keypad/ The keypad's keys, and its pictures, which are rendered in Blender
+  icon.js, icon/     The tab icon, keys that spell ARHAM
   classic-pages.css  The classic view of all other pages, on top of their own styles
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker

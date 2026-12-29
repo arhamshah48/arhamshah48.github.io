@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.30.0 (2026-12-29)
+
+### Changed
+- The tab icon is a key instead of my photo. It spells ARHAM, one letter every two seconds, and each key is pressed before the next one comes. In Safari and for visitors who prefer less motion it stays on the first key.
+
 ## 3.29.0 (2026-12-29)
 
 ### Changed
