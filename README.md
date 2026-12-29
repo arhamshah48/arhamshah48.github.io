@@ -1,6 +1,6 @@
 # Arham Shah: Cybersecurity Portfolio
 
-The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage is a keyboard on a table with a red key for each section: Work experience, Education, Projects, Demos, Skills and Contact. The first screen shows all six sections around the keyboard, and each key leads to a screen with more.
+The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage is a keyboard on a table with a red key for each section: Work experience, Education, Projects, Demos, Skills and Contact. The first screen lists all six sections beside the keyboard, and each key leads to a screen with more. When the page opens, the red keys drop onto the keyboard and bring their sections with them.
 
 This is the classic view, in white, blue-black and deep red. A switch on the homepage turns the whole site into a colourful view with drawings and music. Its homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music. [`?view=colourful`](https://arhamshah48.github.io/?view=colourful) at the end of an address opens the site that way, and `?view=classic` leads back.
 
@@ -33,6 +33,7 @@ assets/      Homepage styles, drawings, menu and the resume
   song.js, music.js  The tune, and the code that plays it without audio files
   view.js            Switches between the colourful and the classic view
   classic.css        The classic homepage, a keyboard, in place of home.css and scenes.css
+  intro.js           The arrival of the classic homepage: the keys drop onto the keyboard
   keypad.js, keypad/ The keyboard's keys, and its pictures, which are rendered in Blender
   icon.js, icon/     The tab icon, keys that spell ARHAM
   classic-pages.css  The classic view of all other pages, on top of their own styles

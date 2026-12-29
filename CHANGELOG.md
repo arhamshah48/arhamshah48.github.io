@@ -4,8 +4,11 @@ The first number changes with a redesign, the second with new features and the t
 
 ## 3.34.0 (2026-12-29)
 
+### Added
+- Classic view: when the page opens, the red keys drop out of the air onto the keyboard, and the section of each key appears as it lands. Visitors who prefer less motion, or who come back from another page of the site, see the finished screen at once.
+
 ### Changed
-- Classic view: the first screen on a computer has about half the words, in larger text, with softer lines and shadows. The two latest roles and the results of the two assessments stand out, and the details are on the screens below.
+- Classic view: on a computer, the first screen has the name and the keyboard on the left and one list with the six sections on the right, with less than half the words. The lines between the keys and the sections are gone, and the shadows on the table are softer.
 
 ## 3.33.0 (2026-12-29)
 
