@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.28.1 (2026-12-29)
+
+### Fixed
+- The pictures of the six demos in the classic view show whole charts, tables and texts instead of cutting them off at the edge. On phones and tablets the H key no longer slides under them.
+
 ## 3.28.0 (2026-12-29)
 
 ### Changed
