@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.34.0 (2026-12-29)
+
+### Changed
+- Classic view: the first screen on a computer has about half the words, in larger text, with softer lines and shadows. The two latest roles and the results of the two assessments stand out, and the details are on the screens below.
+
 ## 3.33.0 (2026-12-29)
 
 ### Added

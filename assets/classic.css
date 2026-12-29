@@ -34,13 +34,13 @@ main>section,#up,.corner,#menu{display:none!important}
    picture. The case and the keys lie at fixed places in the picture, so the lines can be worked out from it. */
 .keypad{container-type:inline-size}
 .landing{--h:100vh;--full:100vw;position:relative;overflow:hidden;font-size:var(--f);line-height:1.36;letter-spacing:-.005em;
---f:clamp(12.4px,min(1.07vw,2vh),30px);--need:47.6;
---w:min(var(--full) - var(--f)*7.6,var(--f)*108);--gap:calc(var(--f)*3);
---l:calc((var(--w) - var(--gap)*2)*.34);--c:calc((var(--w) - var(--gap)*2)*.375);--r:calc((var(--w) - var(--gap)*2)*.285);--mid:calc(var(--l) + var(--gap));
+--f:clamp(12.6px,min(1.17vw,2.42vh),36px);--need:41.2;
+--w:min(var(--full) - var(--f)*6,var(--f)*96);--gap:calc(var(--f)*2.6);
+--l:calc((var(--w) - var(--gap)*2)*.355);--c:calc((var(--w) - var(--gap)*2)*.38);--r:calc((var(--w) - var(--gap)*2)*.265);--mid:calc(var(--l) + var(--gap));
 --free:max(0px,var(--h) - var(--f)*var(--need));
---t:calc(var(--f)*6.4 + var(--free)*.15);--b:calc(var(--t) + var(--f)*26.4 + var(--free)*.38);
---k:calc(min(var(--c)*.92,var(--f)*27)/.9);--x:calc(var(--mid) + (var(--c) - var(--k)*.9)/2 - var(--k)*0.035);--y:calc(var(--b) - var(--f)*1.1 - var(--k)*0.3706)}
-.landing:before,.part:before{content:'';position:absolute;z-index:-1;inset:0;background:url(keypad/light-2.webp) 50%/cover;opacity:.55;-webkit-mask:linear-gradient(#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(#0000,#000 16%,#000 84%,#0000)}
+--t:calc(var(--f)*6.4 + var(--free)*.15);--b:calc(var(--t) + var(--f)*22 + var(--free)*.45);
+--k:calc(min(var(--c)*.92,var(--f)*24)/.9);--x:calc(var(--mid) + (var(--c) - var(--k)*.9)/2 - var(--k)*0.035);--y:calc(var(--b) - var(--f)*1.1 - var(--k)*0.3706)}
+.landing:before,.part:before{content:'';position:absolute;z-index:-1;inset:0;background:url(keypad/light-2.webp) 50%/cover;opacity:.4;-webkit-mask:linear-gradient(#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(#0000,#000 16%,#000 84%,#0000)}
 .landing:before{-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
 .landing{isolation:isolate}
 .stage{position:relative;width:var(--w);height:max(var(--h),var(--f)*var(--need));margin:0 auto}
@@ -51,7 +51,8 @@ h1{font-size:calc(var(--l)/5.86);white-space:nowrap}
 .hello p{font-size:calc(var(--c)/28.3);line-height:1.5}
 .hello p span{display:block;text-align:justify;text-align-last:justify;white-space:nowrap}
 .hello .to{display:flex;justify-content:space-between;align-items:center}
-.hello .view,.hello .solid{font-size:1.02em}
+.hello .view,.hello .solid{font-size:calc(var(--r)/22.4)}
+.hello .solid{padding-right:1.15em;padding-left:1.15em}
 
 .board{position:absolute;top:var(--y);left:var(--x);width:var(--k);aspect-ratio:40/17;background:url(keypad/board.webp) 0 0/100% 100%}
 .board a{position:absolute;-webkit-tap-highlight-color:transparent}
@@ -86,33 +87,28 @@ h1{font-size:calc(var(--l)/5.86);white-space:nowrap}
 .facts a{text-decoration-color:#7682a6}
 .facts a:hover{text-decoration-color:currentColor}
 .facts p,.facts span,.facts dd{color:var(--soft);text-wrap:pretty}
-.facts h3{margin-bottom:.4em}
-.facts p+h3,.facts div>p+p,.facts .to+div{margin-top:.6em}
+.facts div>p+p,.facts .to+p{margin-top:.5em}
 .facts .fact{color:var(--ink);font-size:1.22em;font-weight:600;letter-spacing:-.025em}
+.facts .strong{color:var(--ink);font-weight:600;letter-spacing:-.02em}
 .facts .to{display:flex;gap:1.3em}
 .facts .fact+.to{margin-top:.3em}
 .list li{display:grid;grid-template-columns:1fr auto;column-gap:1em}
-.list li+li{margin-top:.5em}
+.list li+li{margin-top:calc(.6em + var(--free)*.02)}
 .list b,.list p{grid-column:1/-1}
-.list b{letter-spacing:-.02em}
+.list b{letter-spacing:-.025em}
 .courses b{grid-column:1}
-/* What only a taller window has room for */
-@media (min-aspect-ratio:9/5){.tall{display:none}}
-@media (min-aspect-ratio:13/8){.taller{display:none!important}}
-.tiles{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:.5em 1em}
-.facts dl{margin-bottom:0}
-.facts dl div{display:grid;grid-template-columns:7em 1fr}
-.facts dl div+div{margin-top:.25em}
-.facts dt{font-weight:600}
-.facts dd{margin:0}
-.caps{display:flex;gap:.24em;margin-bottom:.4em}
+.courses li:nth-child(2){margin-top:.15em}
+.tiles{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:calc(.5em + var(--free)*.02) 1em}
+.facts .big{color:var(--ink);font-size:1.9em;font-weight:600;line-height:1.15;letter-spacing:-.035em}
+.facts p+.big{margin-top:.55em}
+.facts .caps{display:flex;gap:.24em;margin:.45em 0 .5em}
 .caps i{flex:0 1 1.05em;aspect-ratio:1;border-radius:24%;background:#fff;box-shadow:inset 0 -.15em 0 #0002,0 2px 4px -1px #080f2b4d}
 .caps .critical{background:var(--red)}
 .caps .high{background:var(--ink)}
 .caps .medium{background:#7f8db8}
 
 /* The lines */
-.facts>li:before,.facts>li:after{content:'';position:absolute;z-index:1;box-sizing:border-box;border:0 solid var(--ink);pointer-events:none}
+.facts>li:before,.facts>li:after{content:'';position:absolute;z-index:1;box-sizing:border-box;border:0 solid #8791b0;pointer-events:none}
 .facts{--low:calc(var(--y) + var(--k)*0.0714 - var(--f)*.8);--edge:calc(var(--gap)*.45)}
 .facts>li:nth-child(1):before{top:0;left:0;width:calc(var(--l) + var(--edge));height:calc(var(--low) - var(--t));border-width:1.5px 1.5px 0 0}
 .facts>li:nth-child(1):after{top:calc(var(--low) - var(--t));left:calc(var(--l) + var(--edge) - 1px);width:calc(var(--x) + var(--k)*0.2356 - var(--l) - var(--edge) + 1px);height:calc(var(--y) + var(--k)*0.1227 - var(--low));border-width:1.5px 1.5px 0 0}
@@ -203,6 +199,7 @@ header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh
 @media (max-width:1120px) and (min-aspect-ratio:1/1){
 .landing{--gap:calc(var(--f)*2.2);--w:calc(var(--full) - var(--f)*4)}
 .hello p{font-size:calc(var(--c)/17.4)}
+.hello .view,.hello .solid{font-size:max(12.6px,var(--r)/20)}
 .hello .more{display:none}
 .hello .less{display:inline}
 }
@@ -235,7 +232,7 @@ h1{font-size:calc(var(--w)*.63/5.86)}
 .facts>li+li{border-top:1px solid #080f2b24}
 .facts>li:nth-child(n):before,.facts>li:nth-child(n):after{display:none}
 .facts h2{margin:0;font-size:.96em;letter-spacing:0}
-.facts div>p+p{margin:0}
+.facts div>p+p,.facts .to+p{margin:0}
 .facts h2 a{color:var(--soft);font-weight:400}
 /* The whole row opens the section, apart from the links in it. */
 .facts h2 a:after{content:'';position:absolute;inset:0}
