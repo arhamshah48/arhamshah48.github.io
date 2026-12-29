@@ -2,6 +2,13 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.29.0 (2026-12-29)
+
+### Changed
+- The keypad of the classic view has a key for each section of the menu, in the same order: Projects, Demos, Experience, Education, Skills and Contact. Each key shows the first letter of its title, and its screen has exactly that title. Before, five keys spelled my name, so some of their titles were used nowhere else on the site.
+- Experience and Education have a screen each, and the Skills screen lists the skills by category.
+- On a computer the small keypad at the top shows the whole titles. On a phone the key of the current screen does.
+
 ## 3.28.1 (2026-12-29)
 
 ### Fixed

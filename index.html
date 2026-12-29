@@ -16,7 +16,7 @@
 <link rel="stylesheet" href="assets/scenes.css" data-view="colourful">
 <link rel="stylesheet" href="assets/home.css?v=3.28" data-view="colourful">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" media="not all" data-view="classic">
-<link rel="stylesheet" href="assets/classic.css?v=3.28.1" media="not all" data-view="classic">
+<link rel="stylesheet" href="assets/classic.css?v=3.29" media="not all" data-view="classic">
 <script src="assets/view.js?v=3.28"></script>
 </head>
 <body>
@@ -126,28 +126,29 @@
 </div>
 </div></section>
 
-<!-- The classic view: a keypad that spells my name. The first screen has the facts, and each key has a screen of its own. -->
+<!-- The classic view: a keypad with a key for each section of the menu. The first screen has the facts, and each key has a screen of its own. -->
 <div class="keypad">
 <nav class="bar" aria-label="Keys">
 <ul>
-<li><a href="#about" aria-label="About">A</a></li>
-<li><a href="#resume" aria-label="Resume">R</a></li>
-<li><a href="#hands-on" aria-label="Hands-on">H</a></li>
-<li><a href="#assessments" aria-label="Assessments">A</a></li>
-<li><a href="#message" aria-label="Message">M</a></li>
+<li><a href="#my-projects" aria-label="Projects">P<span>rojects</span></a></li>
+<li><a href="#my-demos" aria-label="Demos">D<span>emos</span></a></li>
+<li><a href="#my-experience" aria-label="Experience">E<span>xperience</span></a></li>
+<li><a href="#my-education" aria-label="Education">E<span>ducation</span></a></li>
+<li><a href="#my-skills" aria-label="Skills">S<span>kills</span></a></li>
+<li><a href="#my-contact" aria-label="Contact">C<span>ontact</span></a></li>
 </ul>
-<span class="now" aria-hidden="true"></span>
-<a class="top" href="#top">Back to top</a>
+<a class="top" href="#top"><span class="more">Back to </span>top</a>
 <a class="get" href="assets/Arham-Shah-Resume.pdf" download>Download resume</a>
 </nav>
 <div class="landing" id="top">
 <div class="stage">
 <div class="scene" aria-hidden="true">
-<a href="#about" title="About" tabindex="-1"><i></i></a>
-<a href="#resume" title="Resume" tabindex="-1"><i></i></a>
-<a href="#hands-on" title="Hands-on" tabindex="-1"><i></i></a>
-<a href="#assessments" title="Assessments" tabindex="-1"><i></i></a>
-<a href="#message" title="Message" tabindex="-1"><i></i></a>
+<a href="#my-projects" title="Projects" tabindex="-1"><i></i></a>
+<a href="#my-demos" title="Demos" tabindex="-1"><i></i></a>
+<a href="#my-experience" title="Experience" tabindex="-1"><i></i></a>
+<a href="#my-education" title="Education" tabindex="-1"><i></i></a>
+<a href="#my-skills" title="Skills" tabindex="-1"><i></i></a>
+<a href="#my-contact" title="Contact" tabindex="-1"><i></i></a>
 </div>
 <div class="hello">
 <button type="button" class="view" role="switch" aria-checked="false" hidden>Classic view<i></i></button>
@@ -156,71 +157,31 @@
 <p class="to"><a href="assets/Arham-Shah-Resume.pdf" download class="solid">Download resume</a> <a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a> <a href="https://github.com/arhamshah48">GitHub</a></p>
 </div>
 <ul class="facts">
-<li><h2><a href="#about" data-key="A">About</a></h2>
-<p class="fact">Two post-graduate certificates in cybersecurity</p>
-<p><a href="education.html">York University</a><span class="more">, after a degree in computer engineering.</span></p></li>
-<li><h2><a href="#resume" data-key="R">Resume</a></h2>
-<p class="fact">Security Site Supervisor, Corporate</p>
-<p><a href="experience.html#security">Allied Universal</a><span class="more">, since Sep 2026</span>. Before: <span class="more">Aviva Canada and </span><a href="experience.html#software">software engineering</a>.</p></li>
-<li><h2><a href="#hands-on" data-key="H">Hands-on</a></h2>
-<p class="fact">Six security tools you can try</p>
-<p>I work with Splunk, Microsoft Sentinel, Burp Suite<span class="more">, Nmap, Wireshark</span> and <a href="skills.html">more</a>.</p></li>
-<li><h2><a href="#assessments" data-key="A">Assessments</a></h2>
+<li><h2><a href="#my-projects" data-key="P">Projects</a></h2>
 <p class="fact">12 findings in a <a href="writeups/edtech-assessment.html">web app</a>, one of them critical</p>
 <p>Also <a href="writeups/restaurant-chain-pentest.html">22 public IPs</a> checked<span class="more">, with no reachable services within scope</span>.</p></li>
-<li><h2><a href="#message" data-key="M">Message</a></h2>
+<li><h2><a href="#my-demos" data-key="D">Demos</a></h2>
+<p class="fact">Six security tools you can try</p>
+<p>Start with <a href="demos/threat-hunter.html">Threat Hunter</a><span class="more"> or <a href="demos/email-forensics.html">Email Forensics</a>, both in Python</span>.</p></li>
+<li><h2><a href="#my-experience" data-key="E">Experience</a></h2>
+<p class="fact">Security Site Supervisor, Corporate</p>
+<p><a href="experience.html#security">Allied Universal</a>, since Sep 2026<span class="more">. Before: Aviva Canada and <a href="experience.html#software">software engineering</a></span>.</p></li>
+<li><h2><a href="#my-education" data-key="E">Education</a></h2>
+<p class="fact">Two post-graduate certificates in cybersecurity</p>
+<p><a href="education.html">York University</a><span class="more">, after a degree in computer engineering</span>.</p></li>
+<li><h2><a href="#my-skills" data-key="S">Skills</a></h2>
+<p class="fact">Splunk, Microsoft Sentinel, Nmap and Burp Suite</p>
+<p>Also Java, Python, SQL and <a href="skills.html">more</a>.</p></li>
+<li><h2><a href="#my-contact" data-key="C">Contact</a></h2>
 <p class="fact"><a href="mailto:shah.arhamm@gmail.com">shah.arhamm<wbr>@gmail.com</a></p>
-<p>I’m pursuing roles in security operations, vulnerability assessment and <span class="more">security </span>consulting.</p></li>
+<p>I’m pursuing roles in security operations<span class="more">, vulnerability assessment</span> and <span class="more">security </span>consulting.</p></li>
 </ul>
 </div>
 </div>
-<div class="part flip" id="about" data-for="skills more-skills">
+<div class="part flip" id="my-projects" data-for="projects">
 <div class="one"></div>
 <div class="say">
-<h2>Before I protected systems, I built them.</h2>
-<p>I started in software engineering, then studied offensive security at York University, to learn how systems break and how to keep them standing.</p>
-<p>I work with Splunk, Microsoft Sentinel, Nmap, Burp Suite, Wireshark and Nessus, and write Java, Python and SQL. <a href="skills.html">See all skills</a></p>
-<p>Off duty, I play keyboard, sing and enjoy a good coffee.</p>
-</div>
-</div>
-<div class="part" id="resume" data-for="experience education">
-<div class="one"></div>
-<div class="say">
-<h2>Software first, then security</h2>
-<div class="lists">
-<div><h3><a href="experience.html">Work</a></h3>
-<ul>
-<li><b>Security Site Supervisor, Corporate</b><span>Allied Universal, Sep 2026 to present</span></li>
-<li><b>Security Operator, Corporate Security Control Room</b><span>Aviva Canada, Sep 2023 to Sep 2026</span></li>
-<li><b>Tech Associate</b><span>Z Nation Global, Oct 2023 to Jan 2024</span></li>
-<li><b>Software Engineer</b><span>Finarya Tech, May 2022 to Nov 2022</span></li>
-<li><b>Associate Professional Services</b><span>CS Infocomm, Jul 2021 to Apr 2022</span></li>
-</ul></div>
-<div><h3><a href="education.html">Studies</a></h3>
-<ul>
-<li><b>Offensive Cybersecurity</b><span>York University, 2024 to 2025</span></li>
-<li><b>Cybersecurity Operations</b><span>York University, 2023</span></li>
-<li><b>BTech, Computer Engineering</b><span>Nirma University, 2018 to 2021</span></li>
-</ul></div>
-</div>
-<a href="assets/Arham-Shah-Resume.pdf" download class="solid">Download resume</a>
-</div>
-</div>
-<div class="part" id="hands-on" data-for="demos">
-<div class="lead"><div class="one"></div><h2>Six tools I built. <br>Try them.</h2></div>
-<ul class="tools">
-<li><a href="demos/threat-hunter.html"><img src="assets/keypad/threat-hunter.webp?v=2" alt="" width="1206" height="804" loading="lazy">Threat Hunter</a></li>
-<li><a href="demos/email-forensics.html"><img src="assets/keypad/email-forensics.webp?v=2" alt="" width="1206" height="804" loading="lazy">Email Forensics</a></li>
-<li><a href="demos/access-lab.html"><img src="assets/keypad/access-lab.webp?v=2" alt="" width="1206" height="804" loading="lazy">Access Control Lab</a></li>
-<li><a href="demos/link-checker.html"><img src="assets/keypad/link-checker.webp?v=2" alt="" width="1206" height="804" loading="lazy">Link and QR Code Checker</a></li>
-<li><a href="demos/alert-triage.html"><img src="assets/keypad/alert-triage.webp?v=2" alt="" width="1206" height="804" loading="lazy">Mobile Alert Triage</a></li>
-<li><a href="tools/header-scanner.html"><img src="assets/keypad/header-hound.webp?v=2" alt="" width="1206" height="804" loading="lazy">HeaderHound</a></li>
-</ul>
-</div>
-<div class="part flip" id="assessments" data-for="projects">
-<div class="one"></div>
-<div class="say">
-<h2>Two security assessments with my team at York</h2>
+<header><h2>Projects</h2><p>Two security assessments with my team at York</p></header>
 <div class="two">
 <div>
 <div class="blocks" aria-hidden="true">
@@ -237,12 +198,66 @@
 <p class="note">Authorized academic engagements<span class="more"> at York University, in a team of four</span>. Client names are under NDA.</p>
 </div>
 </div>
-<div class="part" id="message" data-for="contact">
+<div class="part" id="my-demos" data-for="demos hands-on">
+<div class="lead"><div class="one"></div><header><h2>Demos</h2><p>Six tools I built. Try them.</p></header></div>
+<ul class="tools">
+<li><a href="demos/threat-hunter.html"><img src="assets/keypad/threat-hunter.webp?v=2" alt="" width="1206" height="804" loading="lazy">Threat Hunter</a></li>
+<li><a href="demos/email-forensics.html"><img src="assets/keypad/email-forensics.webp?v=2" alt="" width="1206" height="804" loading="lazy">Email Forensics</a></li>
+<li><a href="demos/access-lab.html"><img src="assets/keypad/access-lab.webp?v=2" alt="" width="1206" height="804" loading="lazy">Access Control Lab</a></li>
+<li><a href="demos/link-checker.html"><img src="assets/keypad/link-checker.webp?v=2" alt="" width="1206" height="804" loading="lazy">Link and QR Code Checker</a></li>
+<li><a href="demos/alert-triage.html"><img src="assets/keypad/alert-triage.webp?v=2" alt="" width="1206" height="804" loading="lazy">Mobile Alert Triage</a></li>
+<li><a href="tools/header-scanner.html"><img src="assets/keypad/header-hound.webp?v=2" alt="" width="1206" height="804" loading="lazy">HeaderHound</a></li>
+</ul>
+</div>
+<div class="part flip" id="my-experience" data-for="experience">
 <div class="one"></div>
 <div class="say">
-<h2>Let’s talk.</h2>
+<header><h2>Experience</h2><p>Software first, then security</p></header>
+<ul class="rows">
+<li><b>Security Site Supervisor, Corporate</b><span>Allied Universal</span><span class="when">Sep 2026 to present</span></li>
+<li><b>Security Operator, Corporate Security Control Room</b><span>Aviva Canada</span><span class="when">Sep 2023 to Sep 2026</span></li>
+<li><b>Tech Associate</b><span>Z Nation Global</span><span class="when">Oct 2023 to Jan 2024</span></li>
+<li><b>Software Engineer</b><span>Finarya Tech</span><span class="when">May 2022 to Nov 2022</span></li>
+<li><b>Associate Professional Services</b><span>CS Infocomm</span><span class="when">Jul 2021 to Apr 2022</span></li>
+</ul>
+<p class="to"><a href="assets/Arham-Shah-Resume.pdf" download class="solid">Download resume</a> <a href="experience.html">What I did in each role</a></p>
+</div>
+</div>
+<div class="part" id="my-education" data-for="education">
+<div class="one"></div>
+<div class="say">
+<header><h2>Education</h2><p>First I learned how computers work. Then I learned how they break.</p></header>
+<ul class="rows">
+<li><b>Post-Graduate Certificate in Offensive Cybersecurity</b><span>York University, Toronto</span><span class="when">2024 to 2025</span></li>
+<li><b>Post-Graduate Certificate in Cybersecurity Operations</b><span>York University, Toronto</span><span class="when">2023</span></li>
+<li><b>Bachelor of Technology in Computer Engineering</b><span>Nirma University, India</span><span class="when">2018 to 2021</span></li>
+<li><b>Diploma in Computer Engineering</b><span>Uka Tarsadia University, India</span></li>
+</ul>
+<p class="to"><a href="education.html">More about my studies</a></p>
+</div>
+</div>
+<div class="part flip" id="my-skills" data-for="skills more-skills">
+<div class="one"></div>
+<div class="say">
+<header><h2>Skills</h2><p>Before I protected systems, I built them.</p></header>
+<dl class="groups">
+<div><dt>Security Operations</dt><dd>Security monitoring, incident triage, log analysis</dd></div>
+<div><dt>Offensive Security</dt><dd>Vulnerability assessment, web application testing, threat modelling</dd></div>
+<div><dt>SIEM and Security Tools</dt><dd>Splunk, Microsoft Sentinel, Nmap, Burp Suite, Wireshark, Nessus</dd></div>
+<div><dt>Frameworks</dt><dd>OWASP Top 10, MITRE ATT&amp;CK, STRIDE, NIST CSF</dd></div>
+<div><dt>Programming</dt><dd>Java, Spring Boot, Python, SQL, Git</dd></div>
+<div><dt>IT and Delivery</dt><dd>Linux, Windows, Jira, requirements gathering, QA testing, documentation</dd></div>
+</dl>
+<p class="to"><a href="skills.html">See all skills</a></p>
+</div>
+</div>
+<div class="part" id="my-contact" data-for="contact">
+<div class="one"></div>
+<div class="say">
+<header><h2>Contact</h2><p>Let’s talk.</p></header>
 <p class="mail"><a href="mailto:shah.arhamm@gmail.com">shah.arhamm@gmail.com</a></p>
 <p>I’m based in Toronto and pursuing roles in security operations, vulnerability assessment and security consulting.</p>
+<p>Off duty, I play keyboard, sing and enjoy a good coffee.</p>
 <div class="to"><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="https://github.com/arhamshah48">GitHub</a><button type="button" class="view" role="switch" aria-checked="false" hidden>Classic view<i></i></button></div>
 </div>
 </div>
@@ -264,7 +279,7 @@
 <script type="module" src="assets/computer.js?v=3.20"></script>
 <script type="module" src="assets/film.js?v=3.18"></script>
 <script src="assets/home.js"></script>
-<script src="assets/keypad.js"></script>
+<script src="assets/keypad.js?v=3.29"></script>
 <script src="assets/nav.js?v=3.22"></script>
 </body>
 </html>
