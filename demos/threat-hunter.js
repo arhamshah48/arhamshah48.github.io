@@ -42,13 +42,13 @@ function show(r) {
   const s = r.score;
   if (s) {
     const extra = s.false_alarms, done = !s.missed.length && !extra;
-    $('score').textContent = done ? 'All 4 attacks caught, with no false alarms. Nicely tuned.'
-      : `${s.caught.length} of 4 attacks caught, with ${extra || 'no'} false alarm${extra === 1 ? '' : 's'}`;
+    $('score').textContent = done ? 'All 4 attacks detected, with no false alarms.'
+      : `${s.caught.length} of 4 attacks detected, with ${extra || 'no'} false alarm${extra === 1 ? '' : 's'}`;
     $('score').classList.toggle('won', done);
   } else $('score').textContent = r.incidents.length ? `${r.incidents.length} incident${r.incidents.length > 1 ? 's' : ''} found in your log` : 'Nothing suspicious found in your log';
   $('counts').textContent = `${many(r.events, 'event')}, ${many(r.accounts, 'account')} and ${many(r.addresses, 'address')}. ${many(r.alerts, 'alert')} joined into ${many(r.incidents.length, 'incident')}.${r.skipped ? ` ${many(r.skipped, 'line')} could not be read, because the format is unknown.` : ''}`;
   $('attacks').hidden = !s;
-  $('attacks').replaceChildren(...(s ? NAMES.map((n) => el('li', { class: s.caught.includes(n) ? 'yes' : 'no' }, el('strong', {}, s.caught.includes(n) ? 'Caught' : 'Missed'), n)) : []));
+  $('attacks').replaceChildren(...(s ? NAMES.map((n) => el('li', { class: s.caught.includes(n) ? 'yes' : 'no' }, el('strong', {}, s.caught.includes(n) ? 'Detected' : 'Missed'), n)) : []));
   $('found').textContent = `Incidents (${r.incidents.length})`;
   const open = $('incidents').querySelector('details[open]')?.dataset.title;
   $('incidents').replaceChildren(...r.incidents.map((i, n) => incident(i, n, open ? open === i.title : n === 0)));
@@ -88,8 +88,8 @@ $('hint').addEventListener('click', async () => {
     : score.missed.includes('Password spraying') ? 'One attacker tries many accounts, slowly. Lower the number of accounts, or look back over more minutes.'
       : score.missed.length ? 'A limit is too high for one of the attacks. Lower it a little at a time.'
         : score.false_alarms && !settings().trusted_ips.length ? 'Two people seem to reach Vancouver in minutes. Look at the address they used.'
-          : score.false_alarms ? 'Someone’s phone still has an old password, and Monday-morning typing isn’t perfect. Raise a limit slightly.'
-            : 'Nothing left to fix. Try a new day, because good rules should keep working.';
+          : score.false_alarms ? 'One phone still uses an old password, and some users mistype theirs. Raise a limit slightly.'
+            : 'No further tuning is needed. Generate a new day to confirm that the rules still work.';
 });
 
 $('run').addEventListener('click', async () => {

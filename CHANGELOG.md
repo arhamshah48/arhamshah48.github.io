@@ -2,6 +2,15 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.32.1 (2026-12-29)
+
+### Changed
+- More professional wording in the classic homepage, the pages behind both views, the demos and the two case studies. No facts changed.
+- What I Learned is now called Lessons Learned.
+
+### Removed
+- The line about being based in Toronto, from the homepage, the page title and the link preview.
+
 ## 3.32.0 (2026-12-29)
 
 ### Changed

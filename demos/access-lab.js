@@ -6,12 +6,12 @@ const OPTIONS = [
   { name: 'No protection', says: 'Row Level Security is off',
     sql: '-- Row Level Security is off, so the table is open to every role.\nalter table tickets disable row level security;',
     after: 'Anyone on the internet can read, change and delete every ticket, without an account.' },
-  { name: 'Switched on, no policies', says: 'The door is locked, and nobody has a key',
+  { name: 'Switched on, no policies', says: 'All access is refused, including for employees',
     sql: '-- Security is on, but no policy says who may do what.\nalter table tickets enable row level security;',
-    after: 'PostgreSQL refuses everyone, so strangers are kept out and the app is broken for its own employees. The danger is the next step. Under deadline pressure, the quick fix is often to switch security off or allow everything.' },
+    after: 'PostgreSQL refuses everyone, so outsiders are blocked, but employees also lose access. The risk lies in the next step. Under deadline pressure, the quick fix is often to disable security or allow everything.' },
   { name: 'The quick fix', says: 'One policy that allows everything',
     sql: '-- "Just make it work." It does, for everyone.\nalter table tickets enable row level security;\ncreate policy quick_fix on tickets for all using (true) with check (true);',
-    after: 'The dashboard now shows security switched on with a policy in place, and the data is wide open. This is why a review reads the policies and doesn’t stop at the switch.' },
+    after: 'The dashboard now shows security enabled with a policy in place, yet the data is fully exposed. A review must therefore examine the policies, not only the setting.' },
   { name: 'Proper policies', says: 'Employees reach only their own tickets',
     sql: `-- One policy for each action, tied to the signed-in person.
 alter table tickets enable row level security;
@@ -62,7 +62,7 @@ $('ask').addEventListener('click', async () => {
 async function trick(fixed) {
   try {
     const r = await ask({ action: 'hijack', fixed });
-    $('urgent').replaceChildren(el('div', { class: 'verdict ' + (r.worked ? 'high' : 'low') }, el('h2', {}, r.worked ? 'The trick worked' : 'The trick failed'),
+    $('urgent').replaceChildren(el('div', { class: 'verdict ' + (r.worked ? 'high' : 'low') }, el('h2', {}, r.worked ? 'The exploit succeeded' : 'The exploit failed'),
       el('p', {}, r.worked ? 'Ava’s own is_manager() ran inside the trusted function, and the database marked the ticket urgent.' : `The function now looks only in the schemas it names. PostgreSQL answered: “${r.answer}”.`)),
     ...(fixed ? [el('pre', {}, 'alter function mark_urgent(int) set search_path = public, pg_catalog;')] : []));
   } catch (error) { $('urgent').replaceChildren(el('p', {}, error.message)); }

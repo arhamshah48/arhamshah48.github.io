@@ -21,13 +21,13 @@
 <main>
 <header class="header"><div class="container">
 <h1>Check a website’s security headers</h1>
-<p>Headers are small instructions a website sends to your browser. The right ones help keep visitors safe.</p>
+<p>Response headers tell the browser how to handle a website. The right configuration helps protect its visitors.</p>
 </div></header>
 <div class="scanner container">
 <form class="scan-form" id="form">
 <label for="headers">Response headers</label>
 <textarea id="headers" rows="8" placeholder="HTTP/2 200&#10;content-type: text/html&#10;x-frame-options: DENY" autocomplete="off" autocapitalize="off" spellcheck="false" required></textarea>
-<div class="samples" id="samples"><button type="submit" class="main">Check them</button><span>Or try:</span>
+<div class="samples" id="samples"><button type="submit" class="main">Check headers</button><span>Or try:</span>
 <button type="button" data-example="strong">a strong example</button>
 <button type="button" data-example="weak">a weak example</button></div>
 <div class="message" id="message" role="alert" hidden></div>

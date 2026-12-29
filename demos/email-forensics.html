@@ -21,7 +21,7 @@
 <main class="wrap">
 <p class="tags"><span>Python</span><span>Phishing analysis</span></p>
 <h1>Email Forensics</h1>
-<p class="intro">Every email carries its travel history. This tool reads the parts an inbox hides, then explains in plain words why a message looks genuine or suspicious.</p>
+<p class="intro">Every email records the route it took. This tool analyzes the headers an inbox hides and explains in plain language why a message appears genuine or suspicious.</p>
 <p class="engine" id="status" role="status">Starting…</p>
 <noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py">Python code</a> is on GitHub.</p></noscript>
 
@@ -33,7 +33,7 @@
 <label for="company">Your organization’s domain, to spot imitations</label>
 <div class="row"><input type="text" id="company" value="maplebridge.example" autocomplete="off" spellcheck="false" autocapitalize="off"></div>
 <details><summary>See or edit the raw message</summary><label for="raw">Raw message</label><textarea id="raw" rows="14" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea></details>
-<div class="row"><button type="button" class="main" id="go">Examine this email</button></div>
+<div class="row"><button type="button" class="main" id="go">Analyze this email</button></div>
 </section>
 
 <section class="panel" id="report" tabindex="-1" aria-live="polite"><p>Reading the first email…</p></section>
@@ -44,7 +44,7 @@
 <section><h2>Run it on your computer</h2><pre>python email_forensics.py message.eml</pre><p>In most mail apps you can save a message as an .eml file, or choose “Show original” or “View source”.</p></section>
 <section><h2>Limits</h2><p>It trusts the check results recorded by the receiving server and doesn’t look anything up online. A low score means no warning signs were found, not that the email is safe.</p></section>
 </div>
-<p class="small">The practice emails are invented. This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
+<p class="small">The practice emails are fictional. This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
 </main>
 <footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
 <script type="module" src="email-forensics.js"></script>

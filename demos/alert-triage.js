@@ -59,7 +59,7 @@ function decisionForm(alert, answer) {
 function feedbackFor(alert) {
   const result = grade(alert);
   let heading = `This is a ${verdictName(alert.real).toLowerCase()}`;
-  if (result.verdict) heading = result.action ? 'Good decision' : 'Right call, but a different first step is better';
+  if (result.verdict) heading = result.action ? 'Good decision' : 'Correct classification, but a different first step is better';
 
   const next = ALERTS.findIndex((other) => !answers[other.id]);
   const button = allReviewed()

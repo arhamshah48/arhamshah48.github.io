@@ -106,4 +106,4 @@ The code is available under the [MIT License](LICENSE). The written content is Â
 
 ## Contact
 
-Toronto, Canada. [Email](mailto:shah.arhamm@gmail.com) or [LinkedIn](https://linkedin.com/in/arham-m-shah).
+[Email](mailto:shah.arhamm@gmail.com) or [LinkedIn](https://linkedin.com/in/arham-m-shah).
