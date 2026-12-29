@@ -2,7 +2,7 @@
 
 The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music.
 
-A switch on the homepage turns the whole site into a classic view in white, blue-black and deep red, without the drawings, music, game and film. The homepage then is a folder of five cards with tabs, and the first card tells my story along a line of years. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
+A switch on the homepage turns the whole site into a classic view in white, blue-black and deep red, without the drawings, music, game and film. The homepage then is a keypad on a table whose five keys spell my name. The first screen shows the main facts next to the keys, and each key leads to a screen with more. [`?view=classic`](https://arhamshah48.github.io/?view=classic) at the end of an address opens the site that way.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 
@@ -32,8 +32,8 @@ assets/      Homepage styles, drawings, menu and the resume
   film.js, desk/     Me at my desk at the end of the homepage, a film that plays when you get there
   song.js, music.js  The tune, and the code that plays it without audio files
   view.js            Switches between the colourful and the classic view
-  classic.css        The classic homepage, a folder of cards, in place of home.css and scenes.css
-  story.js           The line of years on the first card of the classic homepage
+  classic.css        The classic homepage, a keypad, in place of home.css and scenes.css
+  keypad.js, keypad/ The keypad's keys, and its pictures, which are rendered in Blender
   classic-pages.css  The classic view of all other pages, on top of their own styles
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker

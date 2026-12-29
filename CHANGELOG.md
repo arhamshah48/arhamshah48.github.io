@@ -2,6 +2,17 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.28.0 (2026-12-29)
+
+### Changed
+- The classic view of the homepage is a keypad on a light table whose five keys spell my name. The first screen shows the main facts next to the keys: education, current role, tools, assessments and email address. Each key, or its letter on a real keyboard, leads to a screen with more. It takes the place of the cards with tabs.
+- On phones the keypad stands upright, and the facts are printed on it.
+- The other pages have white panels on the same light table in the classic view, instead of blue-black cards.
+- Addresses of sections, such as `#projects`, lead to the matching screen of the classic homepage, and the switch between the views keeps the place.
+
+### Removed
+- The line of years, `assets/story.js`
+
 ## 3.27.0 (2026-12-28)
 
 ### Changed

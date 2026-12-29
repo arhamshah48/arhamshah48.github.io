@@ -6,8 +6,8 @@ a{color:inherit}
 a:hover{text-decoration-thickness:3px}
 a:focus-visible,button:focus-visible,pre:focus-visible,textarea:focus-visible{outline:4px solid currentColor;outline-offset:3px}
 section{position:relative}
-/* The folder of cards belongs to the classic view. */
-.folder{display:none}
+/* The keypad belongs to the classic view. */
+.keypad{display:none}
 .inner{max-width:1160px;margin:0 auto;box-sizing:border-box;padding:clamp(32px,3.6vw,46px) clamp(20px,4vw,40px)}
 .peach{background:var(--peach)}
 .yellow{background:var(--yellow)}

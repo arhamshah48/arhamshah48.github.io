@@ -14,10 +14,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="assets/scenes.css" data-view="colourful">
-<link rel="stylesheet" href="assets/home.css?v=3.23" data-view="colourful">
+<link rel="stylesheet" href="assets/home.css?v=3.28" data-view="colourful">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600&display=swap" media="not all" data-view="classic">
-<link rel="stylesheet" href="assets/classic.css?v=3.27" media="not all" data-view="classic">
-<script src="assets/view.js?v=3.27"></script>
+<link rel="stylesheet" href="assets/classic.css?v=3.28" media="not all" data-view="classic">
+<script src="assets/view.js?v=3.28"></script>
 </head>
 <body>
 <main>
@@ -126,82 +126,126 @@
 </div>
 </div></section>
 
-<!-- The classic view: five cards with tabs. view.js opens the card that belongs to a section, story.js runs the years. -->
-<div class="folder">
-<h1>Arham Shah</h1>
-<nav aria-label="Cards"><a href="#intro" aria-current="true">About</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></nav>
-<div class="cards">
-<div class="card on" data-for="intro">
-<div class="story" aria-live="polite">
-<div class="step on" data-year="AS"><h2>Before I <br>protected systems, I&nbsp;built&nbsp;them.</h2><p>I’m a cybersecurity professional in Toronto. I started in software engineering, then studied offensive security at York University, to learn how systems break and how to keep them standing.</p></div>
-<div class="step" data-year="2018"><h2>I learned how computers work.</h2><p><b>Bachelor of Technology in Computer Engineering</b>, Nirma University, 2018 to 2021</p><p><b>Diploma in Computer Engineering</b>, Uka Tarsadia University</p></div>
-<div class="step" data-year="2021"><h2>I learned how software gets made.</h2><p><b>Associate Professional Services</b>, CS Infocomm, Jul 2021 to Apr 2022</p><p>I gathered requirements, tested software and chased issues across teams until they had an owner.</p></div>
-<div class="step" data-year="2022"><h2>I helped build a platform for a bank.</h2><p><b>Software Engineer</b>, Finarya Tech, May 2022 to Nov 2022</p><p>The platform handles governance, risk and compliance at a major private bank.</p></div>
-<div class="step" data-year="2023"><h2>I moved from software to security.</h2><p><b>Post-Graduate Certificate in Cybersecurity Operations</b>, York University, 2023</p><p><b>Security Operator, Corporate Security Control Room</b>, Aviva Canada, Sep 2023 to Sep 2026. This was physical security.</p><p><b>Tech Associate</b>, Z Nation Global, Oct 2023 to Jan 2024. I ran risk and technical assessments for more than 10 startups.</p></div>
-<div class="step" data-year="2025"><h2>My team tested two real clients.</h2><p><b>Post-Graduate Certificate in Offensive Cybersecurity</b>, York University, 2024 to 2025</p><p>In a team of four, we reported <a href="writeups/edtech-assessment.html">12 findings in a web app</a> and <a href="writeups/restaurant-chain-pentest.html">7&nbsp;findings across 22 public IPs</a>.</p></div>
-<div class="step" data-year="2026"><h2>I lead a security team on site.</h2><p><b>Security Site Supervisor, Corporate</b>, Allied Universal, since Sep 2026</p><p>This is physical security. It taught me to stay calm and to sort the urgent from the merely loud, and that carries over to cybersecurity.</p></div>
-</div>
-<div class="track"><div class="line" role="group" aria-label="My story by year"><button type="button" aria-current="step">Start</button><button type="button">2018</button><button type="button">2021</button><button type="button">2022</button><button type="button">2023</button><button type="button">2025</button><button type="button">Now</button></div><button type="button" class="onward">Next</button></div>
-</div>
-<div class="card" data-for="projects demos">
-<h2 data-half="0">What my team tested</h2>
-<div class="pair" data-half="0">
-<div><p class="total"><b>12</b> findings</p><h3><a href="writeups/edtech-assessment.html">Web Application Security Assessment</a></h3><p>We tested a Next.js and Supabase app before its launch. One finding was critical.</p></div>
-<div><p class="total"><b>22</b> public IPs</p><h3><a href="writeups/restaurant-chain-pentest.html">External Network Security Assessment</a></h3><p>We found no externally reachable services within the assessed scope, so we modelled phishing attacks instead.</p></div>
-</div>
-<p data-half="0">Authorized academic engagements at York University, in a team of four. Client names are under NDA.</p>
-<h2 data-half="1">Try my work yourself</h2>
-<ul class="tries" data-half="1">
-<li><a href="demos/threat-hunter.html">Threat Hunter</a> <span>Catch four attacks in a day of sign-in logs.</span> <i>Python</i></li>
-<li><a href="demos/email-forensics.html">Email Forensics</a> <span>Trace a suspicious email to its real sender.</span> <i>Python</i></li>
-<li><a href="demos/access-lab.html">Access Control Lab</a> <span>Break and fix a real database’s rules.</span> <i>PostgreSQL</i></li>
-<li><a href="demos/link-checker.html">Link and QR Code Checker</a> <span>Check a link or code before you trust it.</span> <i>JavaScript</i></li>
-<li><a href="demos/alert-triage.html">Mobile Alert Triage</a> <span>Six alerts are waiting. Which ones are real?</span> <i>Simulation</i></li>
-<li><a href="tools/header-scanner.html">HeaderHound</a> <span>Grade the security headers of any website.</span> <i>JavaScript</i></li>
+<!-- The classic view: a keypad that spells my name. The first screen has the facts, and each key has a screen of its own. -->
+<div class="keypad">
+<nav class="bar" aria-label="Keys">
+<ul>
+<li><a href="#about" aria-label="About">A</a></li>
+<li><a href="#resume" aria-label="Resume">R</a></li>
+<li><a href="#hands-on" aria-label="Hands-on">H</a></li>
+<li><a href="#assessments" aria-label="Assessments">A</a></li>
+<li><a href="#message" aria-label="Message">M</a></li>
 </ul>
-<div class="halves" role="group" aria-label="Parts of this card"><a href="#projects">Assessments</a><a href="#demos">Demos</a></div>
+<span class="now" aria-hidden="true"></span>
+<a class="top" href="#top">Back to top</a>
+<a class="get" href="assets/Arham-Shah-Resume.pdf" download>Download resume</a>
+</nav>
+<div class="landing" id="top">
+<div class="stage">
+<div class="scene" aria-hidden="true">
+<a href="#about" title="About" tabindex="-1"><i></i></a>
+<a href="#resume" title="Resume" tabindex="-1"><i></i></a>
+<a href="#hands-on" title="Hands-on" tabindex="-1"><i></i></a>
+<a href="#assessments" title="Assessments" tabindex="-1"><i></i></a>
+<a href="#message" title="Message" tabindex="-1"><i></i></a>
 </div>
-<div class="card" data-for="experience education">
-<div class="pair">
-<div data-half="0"><h2>Where I’ve worked</h2>
+<div class="hello">
+<button type="button" class="view" role="switch" aria-checked="false" hidden>Classic view<i></i></button>
+<h1>Arham Shah</h1>
+<p>Cybersecurity professional in Toronto. <span>Before I protected systems, I&nbsp;built&nbsp;them.</span></p>
+<p class="to"><a href="assets/Arham-Shah-Resume.pdf" download class="solid">Download resume</a> <a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a> <a href="https://github.com/arhamshah48">GitHub</a></p>
+</div>
+<ul class="facts">
+<li><h2><a href="#about" data-key="A">About</a></h2>
+<p class="fact">Two post-graduate certificates in cybersecurity</p>
+<p><a href="education.html">York University</a><span class="more">, after a degree in computer engineering.</span></p></li>
+<li><h2><a href="#resume" data-key="R">Resume</a></h2>
+<p class="fact">Security Site Supervisor, Corporate</p>
+<p><a href="experience.html#security">Allied Universal</a><span class="more">, since Sep 2026</span>. Before: <span class="more">Aviva Canada and </span><a href="experience.html#software">software engineering</a>.</p></li>
+<li><h2><a href="#hands-on" data-key="H">Hands-on</a></h2>
+<p class="fact">Six security tools you can try</p>
+<p>I work with Splunk, Microsoft Sentinel, Burp Suite<span class="more">, Nmap, Wireshark</span> and <a href="skills.html">more</a>.</p></li>
+<li><h2><a href="#assessments" data-key="A">Assessments</a></h2>
+<p class="fact">12 findings in a <a href="writeups/edtech-assessment.html">web app</a>, one of them critical</p>
+<p>Also <a href="writeups/restaurant-chain-pentest.html">22 public IPs</a> checked<span class="more">, with no reachable services within scope</span>.</p></li>
+<li><h2><a href="#message" data-key="M">Message</a></h2>
+<p class="fact"><a href="mailto:shah.arhamm@gmail.com">shah.arhamm<wbr>@gmail.com</a></p>
+<p>I’m pursuing roles in security operations, vulnerability assessment and <span class="more">security </span>consulting.</p></li>
+</ul>
+</div>
+</div>
+<div class="part flip" id="about" data-for="skills more-skills">
+<div class="one"></div>
+<div class="say">
+<h2>Before I protected systems, I built them.</h2>
+<p>I started in software engineering, then studied offensive security at York University, to learn how systems break and how to keep them standing.</p>
+<p>I work with Splunk, Microsoft Sentinel, Nmap, Burp Suite, Wireshark and Nessus, and write Java, Python and SQL. <a href="skills.html">See all skills</a></p>
+<p>Off duty, I play keyboard, sing and enjoy a good coffee.</p>
+</div>
+</div>
+<div class="part" id="resume" data-for="experience education">
+<div class="one"></div>
+<div class="say">
+<h2>Software first, then security</h2>
+<div class="lists">
+<div><h3><a href="experience.html">Work</a></h3>
 <ul>
-<li><a href="experience.html#security">Security Site Supervisor, Corporate</a> <span>Allied Universal, Sep 2026 to present</span></li>
-<li><a href="experience.html#security">Security Operator, Corporate Security Control Room</a> <span>Aviva Canada, Sep 2023 to Sep 2026</span></li>
-<li><a href="experience.html#software">Tech Associate</a> <span>Z Nation Global, Oct 2023 to Jan 2024</span></li>
-<li><a href="experience.html#software">Software Engineer</a> <span>Finarya Tech, May 2022 to Nov 2022</span></li>
-<li><a href="experience.html#software">Associate Professional Services</a> <span>CS Infocomm, Jul 2021 to Apr 2022</span></li>
+<li><b>Security Site Supervisor, Corporate</b><span>Allied Universal, Sep 2026 to present</span></li>
+<li><b>Security Operator, Corporate Security Control Room</b><span>Aviva Canada, Sep 2023 to Sep 2026</span></li>
+<li><b>Tech Associate</b><span>Z Nation Global, Oct 2023 to Jan 2024</span></li>
+<li><b>Software Engineer</b><span>Finarya Tech, May 2022 to Nov 2022</span></li>
+<li><b>Associate Professional Services</b><span>CS Infocomm, Jul 2021 to Apr 2022</span></li>
 </ul></div>
-<div data-half="1"><h2>What I’ve studied</h2>
+<div><h3><a href="education.html">Studies</a></h3>
 <ul>
-<li><a href="education.html#cybersecurity">Post-Graduate Certificate in Offensive Cybersecurity</a> <span>York University, 2024 to 2025</span></li>
-<li><a href="education.html#cybersecurity">Post-Graduate Certificate in Cybersecurity Operations</a> <span>York University, 2023</span></li>
-<li><a href="education.html#engineering">Bachelor of Technology in Computer Engineering</a> <span>Nirma University, 2018 to 2021</span></li>
-<li><a href="education.html#engineering">Diploma in Computer Engineering</a> <span>Uka Tarsadia University</span></li>
-<li><a href="education.html#labs">Hands-on labs and capture the flag challenges</a> <span>TryHackMe, independent practice</span></li>
+<li><b>Offensive Cybersecurity</b><span>York University, 2024 to 2025</span></li>
+<li><b>Cybersecurity Operations</b><span>York University, 2023</span></li>
+<li><b>BTech, Computer Engineering</b><span>Nirma University, 2018 to 2021</span></li>
 </ul></div>
 </div>
-<div class="halves" role="group" aria-label="Parts of this card"><a href="#experience">Work</a><a href="#education">Education</a></div>
+<a href="assets/Arham-Shah-Resume.pdf" download class="solid">Download resume</a>
 </div>
-<div class="card" data-for="skills more-skills">
-<h2>What I work with</h2>
-<div class="groups">
-<div data-half="0"><h3>Security Operations</h3><ul><li><a href="demos/threat-hunter.html">Security monitoring</a></li><li><a href="demos/alert-triage.html">Incident triage</a></li><li><a href="demos/threat-hunter.html">Log analysis</a></li></ul></div>
-<div data-half="0"><h3>Offensive Security</h3><ul><li><a href="writeups/edtech-assessment.html">Vulnerability assessment</a></li><li><a href="tools/header-scanner.html">Web application testing</a></li><li><a href="writeups/restaurant-chain-pentest.html">Threat modelling</a></li></ul></div>
-<div data-half="1"><h3>Frameworks</h3><ul><li><a href="writeups/edtech-assessment.html">OWASP Top 10</a></li><li><a href="writeups/restaurant-chain-pentest.html">MITRE ATT&amp;CK</a></li><li><a href="writeups/edtech-assessment.html">STRIDE</a></li><li>NIST CSF</li></ul></div>
-<div data-half="0"><h3>SIEM and Security Tools</h3><ul><li><a href="demos/alert-triage.html">Splunk</a></li><li><a href="demos/alert-triage.html">Microsoft Sentinel</a></li><li><a href="writeups/restaurant-chain-pentest.html">Nmap</a></li><li>Burp Suite</li><li>Wireshark</li><li>Nessus</li></ul></div>
-<div data-half="1"><h3>Programming</h3><ul><li><a href="experience.html#software">Java</a></li><li><a href="experience.html#software">Spring Boot</a></li><li><a href="demos/threat-hunter.html">Python</a></li><li><a href="demos/access-lab.html">SQL</a></li><li>Git</li></ul></div>
-<div data-half="1"><h3>IT and Delivery</h3><ul><li><a href="writeups/restaurant-chain-pentest.html">Linux</a></li><li>Windows</li><li>Jira</li><li><a href="experience.html#software">Requirements gathering</a></li><li><a href="experience.html#software">QA testing</a></li><li><a href="experience.html#security">Documentation</a></li></ul></div>
 </div>
-<p><span>Underlined skills open the work that shows them.</span> <a href="skills.html">See all skills</a></p>
-<div class="halves" role="group" aria-label="Parts of this card"><a href="#skills">Security</a><a href="#more-skills">More skills</a></div>
+<div class="part" id="hands-on" data-for="demos">
+<div class="lead"><div class="one"></div><h2>Six tools I built. <br>Try them.</h2></div>
+<ul class="tools">
+<li><a href="demos/threat-hunter.html"><img src="assets/keypad/threat-hunter.webp" alt="" width="840" height="560" loading="lazy">Threat Hunter</a></li>
+<li><a href="demos/email-forensics.html"><img src="assets/keypad/email-forensics.webp" alt="" width="840" height="560" loading="lazy">Email Forensics</a></li>
+<li><a href="demos/access-lab.html"><img src="assets/keypad/access-lab.webp" alt="" width="840" height="560" loading="lazy">Access Control Lab</a></li>
+<li><a href="demos/link-checker.html"><img src="assets/keypad/link-checker.webp" alt="" width="840" height="560" loading="lazy">Link and QR Code Checker</a></li>
+<li><a href="demos/alert-triage.html"><img src="assets/keypad/alert-triage.webp" alt="" width="840" height="560" loading="lazy">Mobile Alert Triage</a></li>
+<li><a href="tools/header-scanner.html"><img src="assets/keypad/header-hound.webp" alt="" width="840" height="560" loading="lazy">HeaderHound</a></li>
+</ul>
 </div>
-<div class="card" data-for="contact">
+<div class="part flip" id="assessments" data-for="projects">
+<div class="one"></div>
+<div class="say">
+<h2>Two security assessments with my team at York</h2>
+<div class="two">
+<div>
+<div class="blocks" aria-hidden="true">
+<div class="critical"><i></i><span>1 critical</span></div>
+<div class="high"><i></i><i></i><i></i><i></i><i></i><span>5 high</span></div>
+<div class="medium"><i></i><i></i><i></i><i></i><i></i><span>5 medium</span></div>
+<div><i></i><span>1 low</span></div>
+</div>
+<h3>Web application</h3><p>We tested an app before its launch and reported 12 findings, one of them critical.</p><a href="writeups/edtech-assessment.html">Read the web app case study</a></div>
+<div>
+<div class="blocks net" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h3>External network</h3><p>We checked 22 public IPs and found no externally reachable services within scope, so we modelled phishing instead.</p><a href="writeups/restaurant-chain-pentest.html">Read the network case study</a></div>
+</div>
+<p class="note">Authorized academic engagements<span class="more"> at York University, in a team of four</span>. Client names are under NDA.</p>
+</div>
+</div>
+<div class="part" id="message" data-for="contact">
+<div class="one"></div>
+<div class="say">
 <h2>Let’s talk.</h2>
-<p>I’m based in Toronto and pursuing roles in security operations, vulnerability assessment and security consulting.</p>
 <p class="mail"><a href="mailto:shah.arhamm@gmail.com">shah.arhamm@gmail.com</a></p>
+<p>I’m based in Toronto and pursuing roles in security operations, vulnerability assessment and security consulting.</p>
+<div class="to"><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="https://github.com/arhamshah48">GitHub</a><button type="button" class="view" role="switch" aria-checked="false" hidden>Classic view<i></i></button></div>
 </div>
 </div>
-<p class="go"><a href="assets/Arham-Shah-Resume.pdf" download class="solid">Download resume</a> <a href="mailto:shah.arhamm@gmail.com">Email me</a> <a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a></p>
 </div>
 </main>
 <a href="#intro" id="up" aria-label="Back to the top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5.5 11.5L12 5l6.5 6.5"/></svg></a>
@@ -220,7 +264,7 @@
 <script type="module" src="assets/computer.js?v=3.20"></script>
 <script type="module" src="assets/film.js?v=3.18"></script>
 <script src="assets/home.js"></script>
-<script src="assets/story.js?v=3.23"></script>
+<script src="assets/keypad.js"></script>
 <script src="assets/nav.js?v=3.22"></script>
 </body>
 </html>
