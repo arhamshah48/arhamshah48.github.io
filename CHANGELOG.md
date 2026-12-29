@@ -2,6 +2,13 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.35.0 (2026-12-29)
+
+### Changed
+- Classic view on phones: the gaps between the screens are even. Each screen starts and ends at the same height, and the rows, pictures and text share the space in between. Contact starts with its title like the other screens.
+- Tab icon: a red key like the ones on the keyboard. A letter goes down, and the next one comes up in two steps. In a tab in the background, the letters change without the press.
+- The security policies of the 404 page and HeaderHound allow `data:` pictures, which the tab icon uses.
+
 ## 3.34.0 (2026-12-29)
 
 ### Added
