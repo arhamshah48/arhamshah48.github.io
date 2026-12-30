@@ -2,6 +2,18 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.43.0 (2026-12-30)
+
+### Added
+- Phones: a new menu for the homepage in the classic view, a drop of glass at the bottom of the screen, near the thumb. It names the section on the screen and opens the list of all sections, the resume and the way back to the top. It takes the place of the row of letters at the top.
+
+### Changed
+- The glass in the classic view is a lot clearer. The large keys lie further under the sheets and show through them, and the light behind the glass is stronger.
+- Phones: the bar at the top of the other pages is now two separate drops of glass.
+
+### Fixed
+- Phones: a long title in Demos no longer takes two lines, which made its picture smaller than the others.
+
 ## 3.42.0 (2026-12-30)
 
 ### Added

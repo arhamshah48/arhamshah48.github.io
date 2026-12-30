@@ -3,6 +3,7 @@
 (() => {
   const keypad = document.querySelector('.keypad'), bar = keypad.querySelector('.bar'), list = bar.querySelector('ul');
   const parts = [...keypad.querySelectorAll('.part')], links = [...bar.querySelectorAll('li a')], keys = [...keypad.querySelectorAll('.board a')];
+  const pick = bar.querySelector('.pick'), letter = pick.querySelector('b'), title = pick.querySelector('span');
   const board = keypad.querySelector('.board'), line = board.querySelector('.screen span'), hint = line.textContent;
   const still = matchMedia('(prefers-reduced-motion: reduce)'), LETTER = 24, READ = 320; // milliseconds
   let shown = hint, typing, leaving, ready = 0, through = false;
@@ -15,10 +16,32 @@
     if (!classic()) return;
     const here = current();
     bar.classList.toggle('on', scrollY > innerHeight * 0.6);
+    if (!bar.classList.contains('on')) unfold(false);
     links.forEach((link, i) => { if (i === here) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current'); });
     if (here < 0) return;
     list.style.setProperty('--left', `${links[here].offsetLeft}px`);
     list.style.setProperty('--wide', `${links[here].offsetWidth}px`);
+    name(keys[here].title, links[here].dataset.key);
+  }
+
+  // The menu of a phone: the button names the part on the screen and flows to the width of the title. It opens the list.
+  function name(text, key) {
+    if (title.textContent === text && pick.style.width) return;
+    const before = pick.offsetWidth;
+    title.textContent = text;
+    letter.textContent = key;
+    pick.setAttribute('aria-label', `${text}, all sections`);
+    pick.style.width = 'max-content';
+    const after = pick.offsetWidth;
+    if (!after) { pick.style.width = ''; return; } // hidden on a computer
+    pick.style.width = `${before}px`;
+    pick.getBoundingClientRect();
+    pick.style.width = `${after}px`;
+  }
+
+  function unfold(yes) {
+    bar.classList.toggle('open', yes);
+    pick.setAttribute('aria-expanded', yes);
   }
 
   function write(text) {
@@ -51,6 +74,16 @@
     }, current() < 0 ? ready - performance.now() : 0);
   }
 
+  pick.addEventListener('click', () => unfold(!bar.classList.contains('open')));
+  bar.addEventListener('click', ({ target }) => { if (target.closest('a')) unfold(false); });
+  bar.addEventListener('focusout', ({ relatedTarget }) => { if (relatedTarget && !bar.contains(relatedTarget)) unfold(false); });
+  addEventListener('pointerdown', ({ target }) => { if (!bar.contains(target)) unfold(false); });
+  bar.addEventListener('keydown', ({ key }) => {
+    if (key !== 'Escape' || !bar.classList.contains('open')) return;
+    unfold(false);
+    pick.focus();
+  });
+
   board.addEventListener('pointerover', ({ target }) => { const key = target.closest('a'); if (key) type(key.title); });
   board.addEventListener('click', (event) => {
     const i = keys.indexOf(event.target.closest('a'));
@@ -81,7 +114,7 @@
   ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((name) => addEventListener(name, () => { goal = null; }, { passive: true, capture: true }));
 
   addEventListener('scroll', mark, { passive: true });
-  addEventListener('resize', mark);
+  addEventListener('resize', () => { pick.style.width = ''; mark(); });
   addEventListener('viewchange', mark);
   addEventListener('load', mark);
 

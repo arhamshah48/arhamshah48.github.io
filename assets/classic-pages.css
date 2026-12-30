@@ -3,18 +3,18 @@
    written out, so they don't need a colour of their own. */
 html{background:#e6eaf3;scroll-padding-top:84px}
 /* The light on the table, which stays where it is while the page scrolls */
-body:before{content:'';position:fixed;z-index:-1;inset:0;background:radial-gradient(40% 52% at 4% 78%,#3f5bd62b,#3f5bd600),radial-gradient(44% 56% at 98% 22%,#3f5bd62b,#3f5bd600),radial-gradient(22% 30% at 100% 96%,#b6170a1c,#b6170a00)}
+body:before{content:'';position:fixed;z-index:-1;inset:0;background:radial-gradient(46% 56% at 6% 74%,#3f5bd642,#3f5bd600),radial-gradient(50% 60% at 94% 20%,#3f5bd642,#3f5bd600),radial-gradient(28% 36% at 98% 98%,#b6170a29,#b6170a00)}
 /* The glass, as on the classic homepage: see classic.css */
-:root{--sheet:linear-gradient(135deg,#ffffffd1,#ffffffa8 45%,#ffffffbf);
---clear:linear-gradient(135deg,#ffffff80,#ffffff2e 40%,#ffffff57);
---float:linear-gradient(180deg,#ffffffd6,#ffffffad);
---rim:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px #ffffffb3,inset 0 0 0 1px #ffffff73,inset 0 0 18px #ffffff80;
---lift:0 0 0 1px #080f2b0f,0 2px 4px #080f2b0d,0 22px 44px -18px #080f2b4d;
---tray:0 0 0 1px #080f2b0a,0 0 0 9px #ffffff4a,0 0 0 10px #ffffffb3,0 0 0 11px #080f2b0a,0 30px 50px -18px #080f2b4d;
+:root{--sheet:linear-gradient(135deg,#ffffff8a,#ffffff40 42%,#ffffff61);
+--clear:linear-gradient(135deg,#ffffff5c,#ffffff12 40%,#ffffff38);
+--float:linear-gradient(180deg,#ffffff94,#ffffff5c);
+--rim:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px #ffffffd9,inset 0 0 0 1px #ffffff80,inset 0 0 22px #ffffff66;
+--lift:0 0 0 1px #080f2b12,0 2px 4px #080f2b0d,0 26px 46px -20px #080f2b59;
+--tray:0 0 0 1px #080f2b0a,0 0 0 9px #ffffff2e,0 0 0 10px #ffffffa6,0 0 0 11px #080f2b0a,0 30px 50px -18px #080f2b4d;
 --red-glass:linear-gradient(180deg,#d2301f,#b6170a 55%,#a51408);
 --dark-glass:linear-gradient(180deg,#2a3565,#0d1638 55%,#080f2b);
 --edge:inset 0 1.2px .8px -.2px #ffffffb3,inset 0 -1.2px 1px -.2px #ffffff59,inset 0 0 0 1px #ffffff2e,inset 0 -7px 10px -7px #ff9a8a99}
-body[class],body:not([class]){--accent:#b6170a;--paper:#fff;--bg:#e6eaf3;--top:#eef0f5;--line:#c4cad8;--deep:#eef1f7;--code:#eef1f7;--ink:#080f2b;--on:#fff;--text:#262c40;--soft:#454d66;--blue:#080f2b;--red:#b6170a;--orange:#080f2b;--amber:#080f2b;--green:#080f2b;--purple:#b6170a;--c:#080f2b}
+body[class],body:not([class]){--accent:#b6170a;--paper:#fff;--bg:#e6eaf3;--top:#eef0f5;--line:#c4cad8;--deep:#eef1f7;--code:#eef1f7;--ink:#080f2b;--on:#fff;--text:#262c40;--soft:#3b425a;--blue:#080f2b;--red:#b6170a;--orange:#080f2b;--amber:#080f2b;--green:#080f2b;--purple:#b6170a;--c:#080f2b}
 body[class],body:not([class]){background:none}
 body{font-family:Sora,system-ui,sans-serif;font-size:17px}
 button,input,.plot text,.replay button,.screen.paper{font-family:inherit}
@@ -111,10 +111,14 @@ footer a{color:var(--ink);font-weight:400}
 /* Solid instead of glass, for visitors who prefer less transparency or more contrast */
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
 :root{--sheet:#fff;--float:#fff;--red-glass:#b6170a;--dark-glass:#080f2b}
-.topbar{-webkit-backdrop-filter:none;backdrop-filter:none}
+.topbar,.topbar a,.brand{-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (max-width:760px){
-.topbar{min-height:48px;padding:8px 16px}
+.topbar{min-height:44px;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+/* What scrolls behind the two drops of glass fades out before it reaches them. */
+.topbar:before{content:'';position:absolute;z-index:-1;inset:-8px calc(clamp(8px,4.2vw,70px)*-1) -22px;background:linear-gradient(#dfe4f2 52%,#dfe4f200)}
+.topbar a,.topbar .name,.brand{display:flex;align-items:center;box-sizing:border-box;height:44px;padding:0 17px;border-radius:22px;background:var(--float);box-shadow:var(--rim),0 0 0 1px #080f2b14,0 12px 24px -10px #080f2b73;-webkit-backdrop-filter:blur(12px) saturate(1.9);backdrop-filter:blur(12px) saturate(1.9);font-size:16px;text-decoration:none;pointer-events:auto}
+.topbar>a:last-child,.topbar .name,.brand{font-size:17px}
 :root{--tray:var(--lift)}
 .wrap{padding:24px 12px 26px}
 .container{padding:0 12px}

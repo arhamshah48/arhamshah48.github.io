@@ -23,7 +23,7 @@
 <link rel="stylesheet" href="assets/scenes.css" media="not all" data-view="colourful">
 <link rel="stylesheet" href="assets/home.css?v=3.32.1" media="not all" data-view="colourful">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap" data-view="classic">
-<link rel="stylesheet" href="assets/classic.css?v=3.42" data-view="classic">
+<link rel="stylesheet" href="assets/classic.css?v=3.43" data-view="classic">
 <script src="assets/view.js?v=3.33"></script>
 <script src="assets/intro.js?v=3.39"></script>
 <script src="assets/icon.js?v=4" defer></script>
@@ -139,17 +139,20 @@
 <div class="keypad">
 <nav class="bar" aria-label="Sections">
 <a class="name" href="#top">Arham Shah</a>
+<button class="pick" type="button" aria-expanded="false" aria-controls="sections"><b aria-hidden="true">W</b><span>Work experience</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 10.5l5-5 5 5"/></svg></button>
+<div class="list" id="sections">
 <ul>
-<li><a href="#my-experience" aria-label="Work experience">W<span>ork<i class="more"> experience</i></span></a></li>
-<li><a href="#my-education" aria-label="Education">E<span>ducation</span></a></li>
-<li><a href="#my-projects" aria-label="Projects">P<span>rojects</span></a></li>
-<li><a href="#my-demos" aria-label="Demos">D<span>emos</span></a></li>
-<li><a href="#my-skills" aria-label="Skills">S<span>kills</span></a></li>
-<li><a href="#my-contact" aria-label="Contact">C<span>ontact</span></a></li>
+<li><a href="#my-experience" data-key="W" aria-label="Work experience">Work<i class="more"> experience</i></a></li>
+<li><a href="#my-education" data-key="E">Education</a></li>
+<li><a href="#my-projects" data-key="P">Projects</a></li>
+<li><a href="#my-demos" data-key="D">Demos</a></li>
+<li><a href="#my-skills" data-key="S">Skills</a></li>
+<li><a href="#my-contact" data-key="C">Contact</a></li>
 </ul>
 <div class="keys">
 <a class="get" href="assets/Arham-Shah-Resume.pdf" download>Download resume</a>
 <a class="top" href="#top" title="Back to top" aria-label="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13.5v-11M3.2 7.2 8 2.5l4.8 4.7"/></svg></a>
+</div>
 </div>
 </nav>
 <div class="landing" id="top">
@@ -316,7 +319,7 @@
 <script type="module" src="assets/computer.js?v=3.39"></script>
 <script type="module" src="assets/film.js?v=3.18"></script>
 <script src="assets/home.js"></script>
-<script src="assets/keypad.js?v=3.40.1"></script>
+<script src="assets/keypad.js?v=3.43"></script>
 <script src="assets/nav.js?v=3.22"></script>
 <p id="new-tab" hidden>Opens in a new tab</p>
 </body>
