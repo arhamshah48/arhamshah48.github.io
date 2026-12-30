@@ -67,6 +67,19 @@
     if (target === keys.at(-1)) setTimeout(() => { if (shown === target.title) type(hint); }, 700);
   });
 
+  // When a second link is pressed while the page still glides to the first one, the browser sometimes stops at the first.
+  // Once the page rests, it goes on to the last link, unless the visitor has moved the page in the meantime.
+  let goal = null;
+  keypad.addEventListener('click', (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && !event.defaultPrevented) goal = document.querySelector(link.hash);
+  });
+  addEventListener('scrollend', () => {
+    if (goal && Math.abs(goal.getBoundingClientRect().top) > 2) goal.scrollIntoView();
+    goal = null;
+  });
+  ['wheel', 'touchmove', 'pointerdown', 'keydown'].forEach((name) => addEventListener(name, () => { goal = null; }, { passive: true, capture: true }));
+
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
   addEventListener('viewchange', mark);
