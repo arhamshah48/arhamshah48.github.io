@@ -3,7 +3,10 @@
    written out, so they don't need a colour of their own. */
 html{background:#e6eaf3;scroll-padding-top:84px}
 /* The light on the table, which stays where it is while the page scrolls */
-body:before{content:'';position:fixed;z-index:-1;inset:0;background:radial-gradient(46% 56% at 6% 74%,#3f5bd642,#3f5bd600),radial-gradient(50% 60% at 94% 20%,#3f5bd642,#3f5bd600),radial-gradient(28% 36% at 98% 98%,#b6170a29,#b6170a00)}
+body:before{content:'';position:fixed;z-index:-1;inset:0;background:url(keypad/wave-wide.webp) 50%/cover;opacity:.75}
+@media (max-aspect-ratio:1/1){
+body:before{background-image:url(keypad/wave-tall.webp)}
+}
 /* The glass, as on the classic homepage: see classic.css */
 :root{--sheet:linear-gradient(135deg,#ffffff8a,#ffffff40 42%,#ffffff61);
 --clear:linear-gradient(135deg,#ffffff5c,#ffffff12 40%,#ffffff38);

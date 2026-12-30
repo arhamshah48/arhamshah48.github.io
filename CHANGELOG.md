@@ -2,6 +2,16 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.44.0 (2026-12-30)
+
+### Added
+- Real liquid glass on the homepage in the classic view. Each sheet is now a thick slab with round edges that bends what lies behind it, the key and the light on the table, and catches the light on its outline. It is drawn once for each size of the window (`assets/glass.js`), so scrolling stays smooth. Without WebGL, or with less transparency or more contrast asked for, the plain sheets stay.
+
+### Changed
+- Soft folds of blue and red light lie on the table, on the homepage and on the other pages, and give the glass something to bend.
+- The keys lie further under the glass and show through it.
+- Phones: the menu button is in the bottom right corner, and its list opens from there. There is more room between the text and the edge of the glass.
+
 ## 3.43.0 (2026-12-30)
 
 ### Added
