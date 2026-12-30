@@ -2,6 +2,17 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.40.0 (2026-12-30)
+
+### Changed
+- New layout of the classic homepage on phones and tablets. The name and the sentence are as wide as the screen, the desk is larger, each section has one line in the list, and the resume and the switch are at the bottom, near the thumb.
+- Every screen has the same margins, and the title of each section stands beside its key at the same height.
+- The numbers of both projects stand in the same two columns, and Education has a column with the years.
+- LinkedIn and GitHub are buttons on the contact screen.
+
+### Fixed
+- On the smallest phones each section fits one screen too.
+
 ## 3.39.0 (2026-12-30)
 
 ### Added
