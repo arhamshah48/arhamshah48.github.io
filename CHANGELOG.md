@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.41.0 (2026-12-30)
+
+### Changed
+- Tab icon: a red key with an A and a cursor below it that blinks like the one on the monitor. The key no longer jumps, and the letter stays the same. In a tab in the background the cursor does not blink.
+
 ## 3.40.0, 3.40.1 (2026-12-30)
 
 ### Changed
