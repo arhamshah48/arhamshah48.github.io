@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Access Control Lab, with a live PostgreSQL database | Arham Shah</title>
 <meta name="description" content="Break and fix database access rules on a real PostgreSQL database that runs in your browser. Thirteen checks show what each rule really allows.">
-<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg">
+<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, above a white keyboard with red keys">
+<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, beside a monitor and a white keyboard with red keys">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/icon/key.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -64,13 +64,14 @@ select mark_urgent(1);</pre>
 
 <div class="about">
 <section><h2>What this demonstrates</h2><p>Row Level Security lets the database itself decide which rows each person can read or change. One missing or careless policy can block everyone or expose everything, so each rule has to be tested as each kind of user.</p><ul><li>PostgreSQL Row Level Security</li><li>Writing and testing access policies</li><li>Finding and fixing search_path problems</li><li>Explaining technical risk clearly</li></ul></section>
-<section><h2>Why I built this</h2><p>My team’s <a href="../writeups/edtech-assessment.html">web application assessment</a> reported missing access policies and an unfixed <code>search_path</code>. This lab demonstrates both issues with a fictional application and fictional data.</p></section>
+<section><h2>Why I built this</h2><p>My team’s <a href="../writeups/edtech-assessment.html" target="_blank" rel="noopener" aria-describedby="new-tab">web application assessment</a> reported missing access policies and an unfixed <code>search_path</code>. This lab demonstrates both issues with a fictional application and fictional data.</p></section>
 <section><h2>How it works</h2><p>PostgreSQL itself is compiled to WebAssembly and runs on your device. Each check switches to the visitor’s or employee’s database role, runs the query and rolls it back. Sign-in is simulated with the same kind of <code>auth.uid()</code> function that Supabase provides.</p></section>
 <section><h2>Limits</h2><p>Thirteen checks cover one table. A real review also covers storage, server code, keys and every other table.</p></section>
 </div>
 <p class="small">This is an independent practice project, separate from the assessment itself and from my work in corporate security.</p>
 </main>
-<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
+<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah" target="_blank" rel="noopener" aria-describedby="new-tab">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
 <script type="module" src="access-lab.js"></script>
+<p id="new-tab" hidden>Opens in a new tab</p>
 </body>
 </html>

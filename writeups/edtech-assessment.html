@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="A pre-production academic security assessment of a Next.js and Supabase web application, with 12 documented findings.">
-<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg">
+<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, above a white keyboard with red keys">
+<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, beside a monitor and a white keyboard with red keys">
 <meta name="twitter:card" content="summary_large_image">
 <title>Web Application Security Assessment | Arham Shah</title>
 <link rel="icon" type="image/png" href="../assets/icon/key.png">
@@ -62,7 +62,7 @@ Authorization: Bearer &lt;public key&gt;</p><p class="out">POST /auth/v1/token
 email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Documented only. No request was sent.</p></div></li><li data-note="12 findings: 1 critical, 5 high, 5 medium and 1 low."><p class="week">Week 4</p><h3>Deliver the report</h3><p>The team delivered ranked findings, developer guidance and a handoff guide for the next security team.</p><div class="screen paper"><div><span>Final report and presentation</span><span class="tag done">Delivered</span></div><div><span>Fixes for authentication, database and code</span><span class="tag done">Delivered</span></div><div><span>Checks to repeat every quarter and before each release</span><span class="tag done">Delivered</span></div></div></li></ol>
 <div class="board"><p aria-live="polite">0 of 12 findings.</p><div class="finds"><span class="critical" data-at="6"><b></b>Row Level Security enabled without policies</span><span class="high" data-at="6"><b></b>Function with no fixed search_path</span><span class="high" data-at="5"><b></b>Bot protection turned off</span><span class="high" data-at="5"><b></b>Leaked-password check turned off</span><span class="high" data-at="5"><b></b>No rate limits on sign-in</span><span class="high" data-at="6"><b></b>Outdated PostgreSQL version</span><span class="medium" data-at="5"><b></b>Login errors reveal real accounts</span><span class="medium" data-at="6"><b></b>Storage buckets not hardened</span><span class="medium" data-at="7"><b></b>Environment file committed to the repository</span><span class="medium" data-at="7"><b></b>Weak input validation</span><span class="medium" data-at="5"><b></b>No MFA for administrators</span><span class="low" data-at="7"><b></b>Source maps in the build</span></div></div></div>
 <p class="fine">This is a reconstruction. The steps and findings match the report. Names, screens and wording are simplified, and client details are removed.</p>
-<div class="pyrun"><h3>Explore the critical finding</h3><p>I built a small lab with a real PostgreSQL database and a fictional application. Change the protections and see what an unauthorized visitor can read.</p><p><a href="../demos/access-lab.html"><strong>Open the Access Control Lab</strong></a></p></div>
+<div class="pyrun"><h3>Explore the critical finding</h3><p>I built a small lab with a real PostgreSQL database and a fictional application. Change the protections and see what an unauthorized visitor can read.</p><p><a href="../demos/access-lab.html" target="_blank" rel="noopener" aria-describedby="new-tab"><strong>Open the Access Control Lab</strong></a></p></div>
 </section>
 <div class="container">
 <div class="content">
@@ -110,7 +110,7 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Doc
 <p><strong>Impact.</strong> The report concluded that unauthorized users might read or change sensitive data, which could lead to a full compromise of accounts or data. The team’s theoretical proof of concept was a single request to the database API with only the application’s public key.</p>
 <p><strong>Why critical.</strong> The gap was in the layer that protects user data, and it affected several tables. In the team’s threat model, both threats that follow from it were rated critical: changing another user’s data and gaining administrator rights.</p>
 <p><strong>What was not tested.</strong> The application was not live, so no request was sent and no data was accessed. The rating reflects the potential impact, not a confirmed breach.</p>
-<p><strong>How PostgreSQL behaves.</strong> With no policies, it refuses ordinary users by default, so this state alone may not expose data. The risk lies in the next step, because a rushed fix often disables security or allows everything. The <a href="../demos/access-lab.html">Access Control Lab</a> shows each case on a real database.</p>
+<p><strong>How PostgreSQL behaves.</strong> With no policies, it refuses ordinary users by default, so this state alone may not expose data. The risk lies in the next step, because a rushed fix often disables security or allows everything. The <a href="../demos/access-lab.html" target="_blank" rel="noopener" aria-describedby="new-tab">Access Control Lab</a> shows each case on a real database.</p>
 <h3>Authentication Security Weaknesses</h3>
 <p>Bot protection, leaked-password checks and rate limiting were turned off in Supabase Authentication. This increased the risk of brute-force attempts, credential stuffing and password-reset flooding.</p>
 <p>The login endpoint returned different messages for an unknown user and an incorrect password, which could reveal registered accounts.</p>
@@ -142,8 +142,9 @@ email=user@example.com  password=&lt;from a leaked list&gt;</p><p class="ok">Doc
 </article>
 </main>
 <footer>
-  <div class="footer-inner"><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a>, <a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a>, <a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></div>
+  <div class="footer-inner"><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a>, <a href="https://linkedin.com/in/arham-m-shah" target="_blank" rel="noopener" aria-describedby="new-tab">LinkedIn</a>, <a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></div>
 </footer>
 <script src="replay.js"></script>
+<p id="new-tab" hidden>Opens in a new tab</p>
 </body>
 </html>

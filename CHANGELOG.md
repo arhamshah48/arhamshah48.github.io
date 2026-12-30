@@ -2,6 +2,15 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.39.0 (2026-12-30)
+
+### Added
+- A monitor behind the keyboard of the classic homepage. It types the title of the key that is pressed, like a terminal, in the colours of the site. While the red keys drop onto the keyboard, it names each of them.
+
+### Changed
+- Links to other pages open in a new tab. Links back to the homepage stay in the same one.
+- The preview image for shared links shows the monitor too.
+
 ## 3.38.1 (2026-12-29)
 
 ### Fixed

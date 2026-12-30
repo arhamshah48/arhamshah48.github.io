@@ -56,7 +56,7 @@ function play() {
     fill(el('p', { class: 'score', tabindex: -1 }, `You spotted ${score} of ${PLAYED}.`),
       el('p', {}, score === PLAYED ? 'Nothing gets past you.' : 'These tricks work on everyone. That’s why my job exists.'),
       el('p', { class: 'after' }, el('button', { type: 'button', class: 'next', onclick: play }, 'Play again'),
-        el('a', { href: 'demos/alert-triage.html' }, 'Try a security shift')));
+        el('a', { href: 'demos/alert-triage.html', target: '_blank', rel: 'noopener', 'aria-describedby': 'new-tab' }, 'Try a security shift')));
   }
 
   ask(0);

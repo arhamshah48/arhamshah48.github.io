@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Threat Hunter, a Python detection engine | Arham Shah</title>
 <meta name="description" content="Hunt for attacks in a day of sign-in logs. A Python detection engine that runs in your browser, with rules you can tune or write yourself.">
-<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg">
+<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, above a white keyboard with red keys">
+<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, beside a monitor and a white keyboard with red keys">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/icon/key.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <h1>Threat Hunter</h1>
 <p class="intro">One day of sign-in logs contains four attacks. The default rules miss one and raise false alarms on legitimate users. Tune the rules to detect all four with no false alarms.</p>
 <p class="engine" id="status" role="status">Starting…</p>
-<noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py">Python code</a> is on GitHub.</p></noscript>
+<noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py" target="_blank" rel="noopener" aria-describedby="new-tab">Python code</a> is on GitHub.</p></noscript>
 
 <section class="panel" id="game" aria-busy="true">
 <div class="scoreline"><h2 id="score" aria-live="polite">Reading the logs…</h2><p id="counts" class="small"></p></div>
@@ -63,13 +63,14 @@
 
 <div class="about">
 <section><h2>What this demonstrates</h2><p>Detection engineering is a balance. Rules that are too strict miss attacks, and rules that are too sensitive overwhelm analysts with false alarms. This demo works through that balance with four common attacks on sign-in systems.</p><ul><li>Detection logic in Python</li><li>Reducing false positives</li><li>Alert correlation and triage</li><li>MITRE ATT&amp;CK mapping</li></ul></section>
-<section><h2>How it works</h2><p>Five Python rules use a sliding time window, great-circle distance and event order. A union-find step joins related alerts, and each incident gets a score, matching MITRE ATT&amp;CK techniques and first response steps.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py">Read the Python code</a></p></section>
+<section><h2>How it works</h2><p>Five Python rules use a sliding time window, great-circle distance and event order. A union-find step joins related alerts, and each incident gets a score, matching MITRE ATT&amp;CK techniques and first response steps.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/threat_hunter.py" target="_blank" rel="noopener" aria-describedby="new-tab">Read the Python code</a></p></section>
 <section><h2>Run it on your computer</h2><pre>python threat_hunter.py auth.log</pre><p>It needs Python 3.10 or later and nothing else.</p></section>
 <section><h2>Limits</h2><p>The people, addresses and attacks are fictional. A real detection platform handles far more data, and its rules need testing against an organization’s own activity.</p></section>
 </div>
 <p class="small">This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
 </main>
-<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
+<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah" target="_blank" rel="noopener" aria-describedby="new-tab">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
 <script type="module" src="threat-hunter.js"></script>
+<p id="new-tab" hidden>Opens in a new tab</p>
 </body>
 </html>

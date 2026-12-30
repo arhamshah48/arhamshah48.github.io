@@ -6,10 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Email Forensics, a Python phishing analyzer | Arham Shah</title>
 <meta name="description" content="Open a raw email and see who really sent it. A Python phishing analyzer that runs in your browser and never uploads your message.">
-<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg">
+<meta property="og:image" content="https://arhamshah48.github.io/assets/preview.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, above a white keyboard with red keys">
+<meta property="og:image:alt" content="Arham Shah, cybersecurity professional, beside a monitor and a white keyboard with red keys">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="../assets/icon/key.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -28,7 +28,7 @@
 <h1>Email Forensics</h1>
 <p class="intro">Every email records the route it took. This tool analyzes the headers an inbox hides and explains in plain language why a message appears genuine or suspicious.</p>
 <p class="engine" id="status" role="status">Starting…</p>
-<noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py">Python code</a> is on GitHub.</p></noscript>
+<noscript><p>This demo needs JavaScript. The <a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py" target="_blank" rel="noopener" aria-describedby="new-tab">Python code</a> is on GitHub.</p></noscript>
 
 <section class="panel">
 <h2>Choose an email</h2>
@@ -45,13 +45,14 @@
 
 <div class="about">
 <section><h2>What this demonstrates</h2><p>The sender name in an inbox is easy to fake. The hidden headers record which servers handled a message and whether it passed SPF, DKIM and DMARC, so that is where a phishing investigation starts.</p><ul><li>Email header analysis</li><li>SPF, DKIM and DMARC</li><li>Safe handling of hostile files</li><li>Reporting for non-technical readers</li></ul></section>
-<section><h2>How it works</h2><p>The Python code rebuilds the delivery route, reads the SPF, DKIM and DMARC results, and compares names with known brands using edit distance. It also checks where links really go and what attachments really are, from their first bytes.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py">Read the Python code</a></p></section>
+<section><h2>How it works</h2><p>The Python code rebuilds the delivery route, reads the SPF, DKIM and DMARC results, and compares names with known brands using edit distance. It also checks where links really go and what attachments really are, from their first bytes.</p><p><a href="https://github.com/arhamshah48/arhamshah48.github.io/blob/main/python/email_forensics.py" target="_blank" rel="noopener" aria-describedby="new-tab">Read the Python code</a></p></section>
 <section><h2>Run it on your computer</h2><pre>python email_forensics.py message.eml</pre><p>In most mail apps you can save a message as an .eml file, or choose “Show original” or “View source”.</p></section>
 <section><h2>Limits</h2><p>It trusts the check results recorded by the receiving server and doesn’t look anything up online. A low score means no warning signs were found, not that the email is safe.</p></section>
 </div>
 <p class="small">The practice emails are fictional. This is an independent practice project, separate from my academic engagements and my work in corporate security.</p>
 </main>
-<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
+<footer><div>Arham Shah</div><div><a href="mailto:shah.arhamm@gmail.com">Email</a><a href="https://linkedin.com/in/arham-m-shah" target="_blank" rel="noopener" aria-describedby="new-tab">LinkedIn</a><a href="../assets/Arham-Shah-Resume.pdf" download>Download resume</a></div></footer>
 <script type="module" src="email-forensics.js"></script>
+<p id="new-tab" hidden>Opens in a new tab</p>
 </body>
 </html>

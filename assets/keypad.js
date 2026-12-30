@@ -1,8 +1,11 @@
-// The keyboard of the classic homepage. The links work without this file. It lets the same letters on a real keyboard press
-// the keys, and marks the part on the screen in the menu bar.
+// The desk of the classic homepage. The links work without this file. It types the title of a key on the monitor, lets the
+// same letters on a real keyboard press the keys, and marks the part on the screen in the menu bar.
 (() => {
   const keypad = document.querySelector('.keypad'), bar = keypad.querySelector('.bar'), list = bar.querySelector('ul');
   const parts = [...keypad.querySelectorAll('.part')], links = [...bar.querySelectorAll('li a')], keys = [...keypad.querySelectorAll('.board a')];
+  const board = keypad.querySelector('.board'), line = board.querySelector('.screen span'), hint = line.textContent;
+  const still = matchMedia('(prefers-reduced-motion: reduce)'), LETTER = 24, READ = 320; // milliseconds
+  let shown = hint, typing, leaving, ready = 0, through = false;
   const classic = () => document.documentElement.dataset.view === 'classic';
 
   // The part on the screen, or -1 on the first screen.
@@ -18,10 +21,51 @@
     list.style.setProperty('--wide', `${links[here].offsetWidth}px`);
   }
 
+  function write(text) {
+    clearInterval(typing);
+    shown = line.textContent = text;
+  }
+
+  // Types the text on the monitor, unless it is there already.
+  function type(text) {
+    if (text === shown) return;
+    write(still.matches ? text : '');
+    shown = text;
+    ready = performance.now() + READ + (still.matches ? 0 : text.length * LETTER);
+    if (!still.matches) typing = setInterval(() => {
+      line.textContent = text.slice(0, line.textContent.length + 1);
+      if (line.textContent === text) clearInterval(typing);
+    }, LETTER);
+  }
+
+  // The page moves on once the title can be read.
   function press(i) {
     keys[i].classList.add('down');
     setTimeout(() => keys[i].classList.remove('down'), 190);
+    type(keys[i].title);
+    clearTimeout(leaving);
+    leaving = setTimeout(() => {
+      through = true;
+      keys[i].click();
+      through = false;
+    }, current() < 0 ? ready - performance.now() : 0);
   }
+
+  board.addEventListener('pointerover', ({ target }) => { const key = target.closest('a'); if (key) type(key.title); });
+  board.addEventListener('click', (event) => {
+    const i = keys.indexOf(event.target.closest('a'));
+    if (through || i < 0 || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    // The last key downloads the resume, so the page stays where it is.
+    if (i === parts.length) { type(keys[i].title); return; }
+    event.preventDefault();
+    press(i);
+  });
+  // While the keys land, see intro.js, the monitor names each of them.
+  board.addEventListener('animationend', ({ animationName, target }) => {
+    if (animationName !== 'cover') return;
+    write(target.title);
+    if (target === keys.at(-1)) setTimeout(() => { if (shown === target.title) type(hint); }, 700);
+  });
 
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
@@ -33,6 +77,5 @@
     const to = 'wepdsc'.indexOf(key.toLowerCase());
     if (to < 0 || key.length > 1) return;
     press(to);
-    parts[to].scrollIntoView();
   });
 })();

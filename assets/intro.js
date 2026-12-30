@@ -8,7 +8,7 @@
 
   function picture(name) {
     const image = new Image();
-    image.src = `assets/keypad/${name}.webp`;
+    image.src = `assets/keypad/${name}`;
     return image.decode();
   }
 
@@ -17,7 +17,7 @@
     played = true;
     root.classList.add('intro');
     // On a slow connection the sections do not wait any longer than this.
-    await Promise.race([Promise.allSettled([...['board', 'gaps', 'keys'].map(picture), document.fonts.load('600 1em Sora')]), pause(1500)]);
+    await Promise.race([Promise.allSettled([...['desk.webp', 'gaps.webp?v=3.39', 'keys.webp?v=3.39'].map(picture), document.fonts.load('600 1em Sora')]), pause(1500)]);
     // A tab that was opened in the background starts when it is looked at.
     if (document.hidden) await new Promise((done) => { document.addEventListener('visibilitychange', done, { once: true }); });
     root.classList.add('go');
