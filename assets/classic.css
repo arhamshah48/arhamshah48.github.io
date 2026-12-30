@@ -1,7 +1,17 @@
 /* The classic view of the homepage: a monitor and a keyboard with a red key for each section, in the order of a resume.
    It takes the place of home.css and scenes.css, see view.js. The first screen shows all that matters without a click, and
    each key leads to a screen of its own, see keypad.js. */
-:root{--ink:#080f2b;--soft:#454d66;--red:#b6170a;--line:#b9c0d0;--table:#e6eaf3;--bar:64px;--pad:clamp(20px,5.2vw,96px)}
+:root{--ink:#080f2b;--soft:#414961;--red:#b6170a;--line:#080f2b26;--table:#e6eaf3;--bar:64px;--pad:clamp(20px,5.2vw,96px);--tray:10px;
+/* The glass, in layers above the table: a tray of clear glass, a white sheet with the content on it, and red or dark glass for keys
+   and buttons. The light comes from the top left, so the edges there are bright. */
+--sheet:linear-gradient(135deg,#ffffffb3,#ffffff80 45%,#ffffff9c);
+--clear:linear-gradient(135deg,#ffffff80,#ffffff2e 40%,#ffffff57);
+--float:linear-gradient(180deg,#ffffffd6,#ffffffad);
+--rim:inset 1.5px 1.5px 1px -.5px #fff,inset -1.5px -1.5px 1px -.5px #ffffffb3,inset 0 0 0 1px #ffffff73,inset 0 0 18px #ffffff80;
+--lift:0 0 0 1px #080f2b0f,0 2px 4px #080f2b0d,0 22px 44px -18px #080f2b4d;
+--red-glass:linear-gradient(180deg,#d2301f,#b6170a 55%,#a51408);
+--dark-glass:linear-gradient(180deg,#2a3565,#0d1638 55%,#080f2b);
+--edge:inset 0 1.2px .8px -.2px #ffffffb3,inset 0 -1.2px 1px -.2px #ffffff59,inset 0 0 0 1px #ffffff2e,inset 0 -7px 10px -7px #ff9a8a99}
 html{-webkit-text-size-adjust:100%}
 /* home.js adds the class once the page has opened at the right place. */
 .glide{scroll-behavior:smooth}
@@ -16,9 +26,9 @@ a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.26em}
 a:hover{color:var(--red)}
 button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.solid{display:inline-block;padding:.8em 1.4em;border-radius:12px;color:#fff;background:var(--red);box-shadow:inset 0 -3px 0 #0003;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none}
-.solid:hover{color:#fff;background:var(--ink)}
-.solid:active{box-shadow:none;transform:translateY(2px)}
+.solid{display:inline-block;padding:.8em 1.4em;border-radius:14px;color:#fff;background:var(--red-glass);box-shadow:var(--edge),0 10px 18px -9px #b6170ab3,0 2px 4px #080f2b26;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none}
+.solid:hover{color:#fff;background:var(--dark-glass)}
+.solid:active{transform:translateY(1px) scale(.985)}
 
 /* The colourful view */
 main>section,#up,.corner,#menu{display:none!important}
@@ -26,8 +36,8 @@ main>section,#up,.corner,#menu{display:none!important}
 /* The switch */
 .view{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0;font-size:15px;line-height:1}
 .view[hidden]{display:none}
-.view i{position:relative;width:2.5em;height:1.3em;border-radius:1em;background:var(--red)}
-.view i:before{content:'';position:absolute;top:.18em;right:.18em;width:.94em;height:.94em;border-radius:50%;background:#fff}
+.view i{position:relative;width:2.6em;height:1.4em;border-radius:1em;background:var(--red-glass);box-shadow:inset 0 1px 3px #0005,inset 0 0 0 1px #ffffff26}
+.view i:before{content:'';position:absolute;top:.14em;right:.14em;width:1.45em;height:1.12em;border-radius:1em;background:linear-gradient(180deg,#fff,#ffffffd9);box-shadow:0 1px 3px #0005,inset 0 -2px 3px #b6170a33}
 
 /* The first screen: the name and a desk on one side, a list with the six sections on the other. --f is the size of
    the text. Every size follows from it, from the window and from --l, the width of the side with the name. */
@@ -38,7 +48,7 @@ main>section,#up,.corner,#menu{display:none!important}
 --free:max(0px,var(--h) - var(--f)*var(--need))}
 .landing:before,.part:before{content:'';position:absolute;z-index:-1;inset:0;background:url(keypad/light-2.webp) 50%/cover;opacity:.3;-webkit-mask:linear-gradient(#0000,#000 16%,#000 84%,#0000);mask:linear-gradient(#0000,#000 16%,#000 84%,#0000)}
 .landing:before{-webkit-mask:linear-gradient(#000 84%,#0000);mask:linear-gradient(#000 84%,#0000)}
-.landing{isolation:isolate}
+.landing{isolation:isolate;background:radial-gradient(24% 34% at 100% 88%,#b6170a1f,#b6170a00),radial-gradient(48% 62% at 66% 18%,#3f5bd62e,#3f5bd600),radial-gradient(34% 44% at 2% 90%,#3f5bd624,#3f5bd600)}
 .stage{display:grid;grid-template-columns:var(--l) 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:var(--gap);width:var(--w);height:max(var(--h),var(--f)*var(--need));margin:0 auto}
 
 /* The name, the sentence, the desk and the buttons are all as wide as --l, with straight edges on both sides. */
@@ -77,12 +87,19 @@ h1{grid-area:2/1;font-size:calc(var(--l)/5.84);line-height:1;white-space:nowrap}
 .board a:nth-child(7) i{background-image:url(keypad/press-resume.webp?v=3.39)}
 
 /* The sections */
-.facts{grid-area:1/2/-1;align-self:center}
+.facts{position:relative;grid-area:1/2/-1;align-self:center}
+/* A tray of clear glass, and on it the sheet with the content. Neither blurs what lies behind it: on a computer without a graphics
+   card, blurring areas of this size slows the page down while it scrolls. */
+.facts:before,.say:before,.tools:before{content:'';position:absolute;z-index:-2;border-radius:32px;background:var(--clear);box-shadow:var(--rim),var(--lift);pointer-events:none}
+.facts:after,.say:after,.tools:after{content:'';position:absolute;z-index:-1;border-radius:22px;background:var(--sheet);box-shadow:var(--rim),0 0 0 1px #080f2b0a,0 8px 18px -10px #080f2b40;pointer-events:none}
+.facts{--air:calc(var(--f)*.35);--side:calc(var(--f)*1.6)}
+.facts:after,.say:after,.tools:after{inset:calc(var(--air)*-1) calc(var(--side)*-1)}
+.facts:before,.say:before,.tools:before{inset:calc(var(--air)*-1 - var(--tray)) calc(var(--side)*-1 - var(--tray))}
 .facts>li{display:grid;grid-template-columns:14.2em 1fr;padding:calc(1.2em + var(--free)*.02) 0}
-.facts>li+li{border-top:1px solid #080f2b2e}
+.facts>li+li{border-top:1px solid #080f2b1f}
 .facts h2{margin-top:-.16em;font-size:1.22em;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
 .facts h2 a{display:inline-flex;align-items:center;gap:.6em;text-decoration:none}
-.facts h2 a:before{content:attr(data-key);content:attr(data-key)/'';display:grid;place-items:center;box-sizing:border-box;width:1.62em;height:1.6em;padding-bottom:.1em;border-radius:.36em;color:#fff;background:var(--red);box-shadow:inset 0 -.17em 0 #0003,0 .15em .3em -.1em #080f2b59;font-weight:700}
+.facts h2 a:before{content:attr(data-key);content:attr(data-key)/'';display:grid;place-items:center;box-sizing:border-box;width:1.62em;height:1.6em;padding-bottom:.1em;border-radius:.44em;color:#fff;background:var(--red-glass);box-shadow:var(--edge),0 .3em .5em -.22em #b6170acc;font-weight:700}
 .facts a{text-decoration-color:#7682a6}
 .facts a:hover{text-decoration-color:currentColor}
 .facts p,.facts span{color:var(--soft)}
@@ -97,21 +114,21 @@ h1{grid-area:2/1;font-size:calc(var(--l)/5.84);line-height:1;white-space:nowrap}
 
 /* The menu bar, which stays on top once the first screen is gone: my name, the sections, and two keys. The red key lies behind
    the section on the screen and glides to the next one; keypad.js gives its place. */
-.bar{position:fixed;z-index:5;inset:0 0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,1.6vw,28px);box-sizing:border-box;height:var(--bar);padding:0 var(--pad);background:#f3f5fa;box-shadow:0 1px 0 #080f2b1f,0 3px 14px #080f2b12;font-size:clamp(14px,1.08vw,17px);transform:translateY(-110%);visibility:hidden;transition:transform .25s,visibility .25s}
+.bar{position:fixed;z-index:5;inset:8px calc(var(--pad) - 14px) auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,1.6vw,28px);box-sizing:border-box;height:calc(var(--bar) - 10px);padding:0 7px 0 14px;border-radius:19px;background:var(--float);box-shadow:var(--rim),var(--lift);-webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8);font-size:clamp(14px,1.08vw,17px);transform:translateY(-130%);visibility:hidden;transition:transform .25s,visibility .25s}
 .bar.on{transform:none;visibility:visible}
-.bar a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:2.5em;border-radius:.62em;color:var(--ink);font-weight:500;text-decoration:none;white-space:pre}
+.bar a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:2.5em;border-radius:12px;color:var(--ink);font-weight:500;text-decoration:none;white-space:pre}
 .bar .name{justify-self:start;font-size:1.22em;font-weight:600;letter-spacing:-.025em}
 .bar .name:hover{color:var(--red)}
 .bar ul{position:relative;display:flex;gap:.15em}
-.bar ul:before{content:'';position:absolute;top:0;left:0;width:var(--wide);height:2.5em;border-radius:.62em;background:var(--red);box-shadow:inset 0 -.17em 0 #0003,0 .15em .4em -.1em #080f2b66;transform:translateX(var(--left));transition:transform .3s cubic-bezier(.3,.9,.35,1),width .3s cubic-bezier(.3,.9,.35,1)}
+.bar ul:before{content:'';position:absolute;top:0;left:0;width:var(--wide);height:2.5em;border-radius:12px;background:var(--red-glass);box-shadow:var(--edge),0 7px 12px -6px #b6170acc;transform:translateX(var(--left));transition:transform .3s cubic-bezier(.3,.9,.35,1),width .3s cubic-bezier(.3,.9,.35,1)}
 .bar li a{position:relative;padding:0 .9em .12em;transition:color .2s}
 .bar li a:hover{color:var(--red)}
 .bar li a[aria-current]{color:#fff}
-.bar .get,.bar .top{padding:0 1em .12em;color:#fff;background:var(--ink);box-shadow:inset 0 -.17em 0 #fff3,0 .15em .4em -.1em #080f2b66;font-weight:600}
-.bar .get:hover,.bar .top:hover{background:var(--red)}
+.bar .get,.bar .top{padding:0 1em .12em;color:#fff;background:var(--dark-glass);box-shadow:var(--edge),0 7px 12px -6px #080f2b99;font-weight:600}
+.bar .get:hover,.bar .top:hover{background:var(--red-glass)}
 .bar .get:active,.bar .top:active{transform:translateY(1px)}
 .bar .keys{display:flex;gap:.5em;justify-self:end}
-.bar .top{width:2.5em;padding:0 0 .12em;color:var(--ink);background:#fff;box-shadow:inset 0 -.17em 0 #cfd5e2,0 .15em .4em -.1em #080f2b66}
+.bar .top{width:2.5em;padding:0 0 .12em;color:var(--ink);background:var(--clear);box-shadow:var(--rim),0 0 0 1px #080f2b0f,0 6px 12px -7px #080f2b80}
 .bar .top:hover{color:#fff}
 .bar svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:1000px){
@@ -125,17 +142,21 @@ h1{grid-area:2/1;font-size:calc(var(--l)/5.84);line-height:1;white-space:nowrap}
 .part{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(20px,4vw,80px);align-items:center;box-sizing:border-box;min-height:100vh;padding:calc(var(--bar) + 20px) var(--pad) 28px;overflow:hidden}
 .part:nth-child(odd):before{background-image:url(keypad/light-1.webp)}
 .one{justify-self:center;width:min(150%,104vh);aspect-ratio:1;margin:-14vh -25%;background:50%/contain no-repeat;pointer-events:none}
+.part{background:radial-gradient(44% 58% at 8% 62%,#3f5bd62e,#3f5bd600),radial-gradient(30% 40% at 92% 40%,#3f5bd626,#3f5bd600)}
+.part:nth-child(even){background:radial-gradient(44% 58% at 92% 40%,#3f5bd62e,#3f5bd600),radial-gradient(30% 40% at 8% 66%,#3f5bd626,#3f5bd600)}
+.say,.tools{position:relative;z-index:0}
+.part{--air:clamp(14px,min(2.2vw,3.4vh),44px);--side:calc(var(--air)*1.1)}
 .flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
 .flip>.one{order:2}
 header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh),32px);line-height:1.35;text-wrap:balance}
 .say>p{max-width:34em;margin-top:1em;color:#262d45}
 .say .to{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;max-width:none;margin-top:clamp(12px,3vh,34px)}
-#my-projects .one{background-image:url(keypad/key-projects.webp)}
-#my-demos .one{background-image:url(keypad/key-demos.webp)}
-#my-experience .one{background-image:url(keypad/key-experience.webp)}
-#my-education .one{background-image:url(keypad/key-education.webp)}
-#my-skills .one{background-image:url(keypad/key-skills.webp)}
-#my-contact .one{background-image:url(keypad/key-contact.webp)}
+#my-projects .one{background-image:url(keypad/key-projects.webp?v=3.42)}
+#my-demos .one{background-image:url(keypad/key-demos.webp?v=3.42)}
+#my-experience .one{background-image:url(keypad/key-experience.webp?v=3.42)}
+#my-education .one{background-image:url(keypad/key-education.webp?v=3.42)}
+#my-skills .one{background-image:url(keypad/key-skills.webp?v=3.42)}
+#my-contact .one{background-image:url(keypad/key-contact.webp?v=3.42)}
 
 .rows{margin-top:clamp(12px,3vh,36px)}
 .rows li{display:grid;grid-template-columns:1fr auto;gap:0 1.5em;align-items:center;padding:clamp(5px,1.3vh,14px) 0;border-top:1px solid var(--line);font-size:.94em;line-height:1.4}
@@ -178,6 +199,13 @@ header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh
 #my-contact p{max-width:30em}
 #my-contact .mail{margin-top:.5em;font-size:clamp(23px,2.9vw,50px);font-weight:300;letter-spacing:-.02em}
 
+/* The key lies with one side under the glass. */
+@media (min-width:821px) and (min-aspect-ratio:1/1){
+.part>.one{z-index:-1;translate:3% 0}
+.flip>.one{translate:-3% 0}
+#my-experience>.one{translate:-1.4% 0}
+}
+
 /* Very wide and low windows */
 @media (min-aspect-ratio:21/10){
 .part{padding-right:max(var(--pad),50vw - 95vh);padding-left:max(var(--pad),50vw - 95vh)}
@@ -186,6 +214,7 @@ header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh
 /* Narrow windows */
 @media (max-width:1120px) and (min-aspect-ratio:1/1){
 .landing{--gap:calc(var(--f)*3);--w:calc(var(--full) - var(--f)*5);--l:calc(var(--w)*.32)}
+.facts{--side:calc(var(--f)*1.1)}
 .facts>li{grid-template-columns:13.4em 1fr}
 .hello p{font-size:calc(var(--l)/17.4)}
 .hello .more,#my-experience header .more{display:none}
@@ -198,6 +227,10 @@ header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh
 }
 
 /* Low windows */
+@media (min-width:821px) and (max-height:760px){
+:root{--tray:7px}
+.part{--air:10px;--side:24px}
+}
 @media (min-width:821px) and (max-height:700px){
 .two{margin-top:12px}
 .say .to{margin-top:10px}
@@ -211,6 +244,13 @@ h2{font-size:clamp(27px,7.4vw,54px);white-space:nowrap}
 /* What only a computer has room for */
 .more{display:none}
 .less{display:inline}
+
+/* There is room for one layer of glass, which lies behind the list, so that the key looks out from under it. */
+.say:before,.say:after,.facts:before,.tools:before{content:none}
+.rows,.groups,.two{position:relative}
+.facts:after,.rows:after,.groups:after,.two:after,.tools:after{content:'';position:absolute;z-index:-1;inset:-3px calc(var(--pad)*-.55);border-radius:20px;background:var(--sheet);box-shadow:var(--rim),var(--lift);pointer-events:none}
+.tools:after{inset:-9px calc(var(--pad)*-.55) -8px}
+.rows li:first-child,.groups div:first-child,.two>div:first-child{border-top-color:#0000}
 
 /* The first screen. The name, the sentence and the last row are as wide as the column, --w. The desk gets the height that
    the rest leaves. The resume and the switch are at the bottom, near the thumb. */
@@ -291,7 +331,7 @@ header p{margin-top:.25em;font-size:clamp(15px,4.1vw,28px)}
 #my-contact .mail+p{margin-top:.4em}
 #my-contact .to{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 #my-contact .to a{padding:.8em .3em;border-radius:12px;font-size:16px;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap}
-#my-contact .to a:not(.solid){grid-row:1;background:#fff;box-shadow:inset 0 -3px 0 #cfd5e2,0 2px 7px -2px #080f2b66;font-weight:600}
+#my-contact .to a:not(.solid){grid-row:1;background:var(--float);box-shadow:var(--rim),var(--lift);font-weight:600}
 #my-contact .view{justify-self:end;white-space:nowrap}
 
 .bar{grid-template-columns:1fr auto;font-size:15px}
@@ -309,10 +349,10 @@ body{font-size:clamp(17px,2.4vw,26px)}
 }
 /* Phones: the menu shows the letters of the keys, and only the one that is down has its whole title. */
 @media (max-width:599px){
-.bar{gap:14px;padding:0 var(--pad)}
+.bar{gap:14px;padding:0 7px}
 .bar ul:before{display:none}
-.bar li a{min-width:clamp(29px,8.6vw,40px);padding:0 0 .12em;background:#fff;box-shadow:inset 0 -.17em 0 #cfd5e2,0 .15em .4em -.1em #080f2b66;font-weight:600}
-.bar li a[aria-current]{padding:0 .65em;background:var(--red);box-shadow:inset 0 .12em 0 #0003}
+.bar li a{min-width:clamp(29px,8.6vw,40px);padding:0 0 .12em;background:var(--clear);box-shadow:var(--rim),0 0 0 1px #080f2b0f,0 5px 9px -6px #080f2b80;font-weight:600}
+.bar li a[aria-current]{padding:0 .65em;background:var(--red-glass);box-shadow:var(--edge),0 6px 10px -5px #b6170acc}
 .bar li a:not([aria-current]) span{display:none}
 /* The pictures share the height that is left, so that the gaps between them stay the same. */
 .tools{grid-auto-rows:1fr;gap:14px 12px;align-content:stretch}
@@ -421,6 +461,14 @@ h2{font-size:23px}
 }
 @keyframes shade{0%{opacity:0;transform:translate(35%,-25%) scale(2.2)}100%{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(1.4em)}to{opacity:1;transform:none}}
+/* Without the blur, or for visitors who prefer less transparency or more contrast, the sheets are solid. */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+:root{--float:linear-gradient(#f3f5fa,#f3f5fa)}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
+:root{--sheet:linear-gradient(#fff,#fff);--clear:linear-gradient(#f3f5fa,#f3f5fa);--float:linear-gradient(#fff,#fff);--red-glass:linear-gradient(#b6170a,#b6170a);--dark-glass:linear-gradient(#080f2b,#080f2b)}
+.bar{-webkit-backdrop-filter:none;backdrop-filter:none}
+}
 @media (prefers-reduced-motion:reduce){
 .glide{scroll-behavior:auto}
 *{transition:none!important}

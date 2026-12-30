@@ -2,6 +2,17 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.42.0 (2026-12-30)
+
+### Added
+- Layered glass in the classic view. The text of each section lies on a sheet in a tray of clear glass, and the menu bar floats above the page.
+- Visitors who prefer less transparency or more contrast get solid sheets.
+
+### Changed
+- The six large keys are new pictures: a red key inside clear glass, on a plate of blue glass. On a computer they lie partly under the sheet beside them.
+- Buttons, the switch, the letters in the list and the panels of all other pages are of glass too. The bar at the top of these pages stays in view.
+- Tab icon: the key with the A is of red glass on a plate of blue glass. The cursor still blinks.
+
 ## 3.41.0 (2026-12-30)
 
 ### Changed
