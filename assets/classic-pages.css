@@ -26,6 +26,7 @@ b,strong,dt,th,label,legend,summary{font-weight:600}
 .chapter,.wrap .groups,.wrap>.about{margin-top:38px;padding:34px 38px}
 .panel,.board,.scanner .about{margin-top:38px}
 .intro+*,.engine+.panel{margin-top:34px}
+.intro+.small{margin-top:0}
 .scan-form::before{display:none}
 .job+.job{border-top-width:1px}
 
@@ -62,6 +63,8 @@ pre,textarea,.screen,.pyrun pre,.scan-form textarea,.about pre{color:var(--ink);
 .scan-form textarea::placeholder{color:var(--soft)}
 p code,li code{color:var(--ink)}
 .feedback,.message{color:var(--ink);background:var(--deep);border-color:var(--deep);border-radius:12px}
+.board .panel{padding-top:24px;padding-bottom:26px}
+.board .feedback{scroll-margin-bottom:22px;padding:18px 26px;border-radius:20px;background:none;box-shadow:var(--in)}
 
 /* Buttons and fields */
 button,.file{color:var(--ink);background:var(--card);border:1px solid #0000;border-radius:22px;box-shadow:var(--low);font-weight:600}
@@ -70,6 +73,11 @@ button:active{box-shadow:var(--in)}
 input[type=text]{color:var(--ink);background:#eef0f6;border:1px solid #7d86a0;border-radius:16px;box-shadow:var(--in)}
 input{accent-color:var(--accent)!important;color-scheme:light}
 fieldset label:has(:checked){font-weight:600}
+/* Drawn here, because browsers fade a choice that is locked until it can hardly be seen */
+input[type=radio]{appearance:none;-webkit-appearance:none;box-sizing:border-box;border:1px solid #7d86a0;border-radius:50%;background:#eef0f6;box-shadow:var(--in)}
+input[type=radio]:checked{border:5px solid var(--accent);background:#fff;box-shadow:none}
+fieldset label:has(:disabled){cursor:default}
+fieldset label:has(:disabled:not(:checked)){color:var(--soft)}
 .main,.scan-form .main{color:#fff;background:var(--red-key);border:1px solid #0000;border-radius:22px;box-shadow:var(--glow)}
 .main:hover,.scan-form .main:hover{color:#fff;background:#a11207;transform:none;box-shadow:var(--glow)}
 .samples [data-example]{color:var(--ink);border-color:#0000}
@@ -111,6 +119,7 @@ footer a{color:var(--ink);font-weight:400}
 }
 @media (prefers-contrast:more),(forced-colors:active){
 .panel,.chapter,.wrap .groups,.wrap>.about,article header,.glance dl,.pyrun,.scan-form,.summary,.numbers,#results .checks li,.scanner .about,button,.file{border:1px solid}
+input[type=radio]{appearance:auto;-webkit-appearance:auto}
 }
 @media (max-width:760px){
 .topbar{min-height:44px;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
@@ -125,6 +134,7 @@ h1,article h1,.header h1{margin-bottom:12px;font-size:31px}
 .panel,.chapter,.wrap .groups,.wrap>.about,.scan-form,.scanner .about{margin-top:12px;padding:20px 18px}
 .scan-form{margin-top:0}
 .board,.chapter{gap:14px}
+.board .feedback{padding:18px}
 .wrap>.about{gap:22px}
 article header{margin:12px 0 26px;padding:24px 18px 14px}
 .article-meta{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin:18px 0;padding:16px 0}

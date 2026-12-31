@@ -2,6 +2,14 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.49.0 (2026-12-31)
+
+- Mobile Alert Triage has a new layout. The six alerts stand in a row above the open alert, the evidence and the decision are
+  side by side, and the feedback runs across the card. On most computers all of it fits on one screen. On phones, the alerts
+  stand in pairs.
+- On all demo pages, the texts about the demo fill their card evenly, without a gap in one of the columns.
+- Choices that are locked after an answer stay easy to see.
+
 ## 3.48.0 (2026-12-31)
 
 - The demos of the classic view show a picture of each tool again, in place of an icon. The pictures are new, come from the

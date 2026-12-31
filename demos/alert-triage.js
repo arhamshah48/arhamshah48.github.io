@@ -17,7 +17,7 @@ function showQueue() {
   $('queue').replaceChildren(...ALERTS.map((alert, i) => {
     const state = answers[alert.id] ? 'Reviewed' : 'New';
     return el('li', {}, el('button', { type: 'button', 'aria-current': i === current && 'true', onclick: () => open(i) },
-      el('strong', {}, alert.title), `${alert.id}, ${alert.time}. ${state}`));
+      el('strong', {}, alert.title), el('span', {}, `${alert.id}, ${alert.time}. ${state}`)));
   }));
   $('progress').firstChild.textContent = `${Object.keys(answers).length} of ${ALERTS.length} reviewed`;
 }
@@ -29,10 +29,12 @@ function choices(title, name, options, picked, locked) {
       el('span', {}, option))));
 }
 
+// On wide screens the queue and the alert fit on the screen together, so the page scrolls to the queue above the alert.
 function scrollToPanel(panel) {
   panel.focus({ preventScroll: true });
-  const { top } = panel.getBoundingClientRect();
-  if (top < 0 || top > innerHeight * 0.6) panel.scrollIntoView({ block: 'start' });
+  const place = (matchMedia('(min-width: 1041px)').matches && panel.closest('.board')) || panel;
+  const { top } = place.getBoundingClientRect();
+  if (top < 0 || top > innerHeight * 0.3) place.scrollIntoView({ block: 'start' });
 }
 
 function decisionForm(alert, answer) {
@@ -66,10 +68,11 @@ function feedbackFor(alert) {
     ? el('button', { class: 'main', type: 'button', onclick: () => scrollToPanel($('summary')) }, 'View shift report')
     : el('button', { class: 'main', type: 'button', onclick: () => open(next) }, 'Next alert');
   return el('div', { class: 'feedback', tabindex: -1 },
-    el('h3', {}, heading),
-    !result.action && el('p', {}, `Best first step: ${alert.actions[alert.best]}.`),
-    el('p', {}, alert.why),
-    alert.attack && el('p', {}, `MITRE ATT&CK: ${alert.attack}`),
+    el('div', {},
+      el('h3', {}, heading),
+      !result.action && el('p', {}, `Best first step: ${alert.actions[alert.best]}.`),
+      el('p', {}, alert.why),
+      alert.attack && el('p', {}, `MITRE ATT&CK: ${alert.attack}`)),
     button);
 }
 
@@ -78,13 +81,16 @@ function open(i, stay = false) {
   showQueue();
   const alert = ALERTS[i], answer = answers[alert.id], panel = $('alert');
   panel.replaceChildren(
-    el('h2', {}, alert.title),
-    el('p', { class: 'small' }, `${alert.id}, ${alert.time}. Source: ${alert.source}`),
+    el('div', { class: 'alert-head' },
+      el('h2', {}, alert.title),
+      el('p', { class: 'small' }, `${alert.id}, ${alert.time}. Source: ${alert.source}`)),
     el('p', {}, alert.story),
-    el('table', { class: 'table' }, el('tbody', {}, alert.facts.map(([name, value]) =>
-      el('tr', {}, el('th', { scope: 'row' }, name), el('td', {}, value))))),
-    el('details', {}, el('summary', {}, `Example ${alert.tool} search`), el('pre', {}, alert.query)),
-    decisionForm(alert, answer));
+    el('div', { class: 'case' },
+      el('div', {},
+        el('table', { class: 'table' }, el('tbody', {}, alert.facts.map(([name, value]) =>
+          el('tr', {}, el('th', { scope: 'row' }, name), el('td', {}, value))))),
+        el('details', {}, el('summary', {}, `Example ${alert.tool} search`), el('pre', {}, alert.query))),
+      decisionForm(alert, answer)));
   if (answer) panel.append(feedbackFor(alert));
   if (!stay) scrollToPanel(panel);
 }
