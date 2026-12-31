@@ -61,8 +61,8 @@
     }, LETTER);
   }
 
-  // The page moves on once the title can be read.
-  function press(i) {
+  // The page moves on once the title can be read, or after the longest wait.
+  function press(i, longest = Infinity) {
     keys[i].classList.add('down');
     setTimeout(() => keys[i].classList.remove('down'), 190);
     type(keys[i].title);
@@ -71,7 +71,7 @@
       through = true;
       keys[i].click();
       through = false;
-    }, current() < 0 ? ready - performance.now() : 0);
+    }, current() < 0 ? Math.min(longest, ready - performance.now()) : 0);
   }
 
   pick.addEventListener('click', () => unfold(!bar.classList.contains('open')));
@@ -92,6 +92,20 @@
     if (i === parts.length) { type(keys[i].title); return; }
     event.preventDefault();
     press(i);
+  });
+  // The list presses the same keys: a mouse holds the key of its row down, and a row that is pressed presses its key.
+  keypad.querySelectorAll('.facts > li').forEach((row, i) => {
+    row.addEventListener('pointerenter', ({ pointerType }) => {
+      if (pointerType !== 'mouse') return;
+      keys[i].classList.add('down');
+      type(keys[i].title);
+    });
+    row.addEventListener('pointerleave', () => keys[i].classList.remove('down'));
+    row.querySelector('h2 a').addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+      event.preventDefault();
+      press(i, 380);
+    });
   });
   // While the keys land, see intro.js, the monitor names each of them.
   board.addEventListener('animationend', ({ animationName, target }) => {

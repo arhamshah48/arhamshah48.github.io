@@ -2,7 +2,7 @@
 // with it. The page is complete without this file. It runs before the page is drawn, waits for the pictures, and gives the
 // start to the animation, which is at the end of classic.css.
 (() => {
-  const root = document.documentElement, [visit] = performance.getEntriesByType('navigation');
+  const root = document.documentElement;
   const pause = (time) => new Promise((done) => { setTimeout(done, time); });
   let played = false;
 
@@ -25,9 +25,8 @@
     root.classList.remove('intro', 'go');
   }
 
-  // Someone who comes back from another page of the site has seen it.
-  const back = visit?.type === 'back_forward' || (visit?.type === 'navigate' && document.referrer.startsWith(location.origin));
-  if (!back && !location.hash) play();
+  // An address that ends in a section opens there. The arrow that leads back to the top adds #top.
+  if (['', '#top', '#intro'].includes(location.hash)) play();
   // After a press on the switch, view.js first goes to the right place on the page.
   addEventListener('viewchange', () => queueMicrotask(play));
 })();

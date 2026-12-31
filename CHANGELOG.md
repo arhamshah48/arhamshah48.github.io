@@ -2,6 +2,15 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.47.0 (2026-12-31)
+
+- The sections of the classic view have no buttons below their cards any more. Each job, certificate and group of skills opens
+  its own details, and the resume and the profiles are together on the card of the contact section.
+- On phones, the monitor and the keyboard are larger, and the text on the monitor stays inside it. All sizes now follow the
+  height of the window while the bars of the browser show.
+- The red keys fall onto the keyboard each time the first screen opens, also after a visit to another page. The list on the
+  first screen presses the same keys.
+
 ## 3.46.0 (2026-12-31)
 
 ### Changed
