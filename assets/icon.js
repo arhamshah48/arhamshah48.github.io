@@ -1,6 +1,6 @@
-// The tab icon: a red glass key with the first letter of my name, on a plate of blue glass. The cursor below the letter blinks
-// as on the monitor of the classic homepage. Browsers show only the first picture of an animated GIF in a tab, so this file
-// changes the picture. The cursor stays on in Safari, in a tab in the background, and for visitors who prefer less motion.
+// The tab icon: a small monitor with the first letter of my name. The cursor behind the letter blinks as on the monitor of the
+// classic homepage. Browsers show only the first picture of an animated GIF in a tab, so this file changes the picture. The
+// cursor stays on in Safari, in a tab in the background, and for visitors who prefer less motion.
 (() => {
   const icon = document.querySelector('link[rel=icon]');
   const still = matchMedia('(prefers-reduced-motion: reduce)');

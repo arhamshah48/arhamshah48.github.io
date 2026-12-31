@@ -1,64 +1,73 @@
 /* The classic view of the homepage: a monitor and a keyboard with a red key for each section, in the order of a resume.
    It takes the place of home.css and scenes.css, see view.js. The first screen shows all that matters without a click, and
-   each key leads to a screen of its own, see keypad.js. */
-:root{--band:30;--frost:9;--ink:#080f2b;--soft:#414961;--red:#b6170a;--line:#080f2b26;--table:#e6eaf3;--bar:64px;--pad:clamp(20px,5.2vw,96px);--tray:10px;
-/* The glass, in layers above the table: a tray of clear glass, a white sheet with the content on it, and red or dark glass for keys
-   and buttons. The light comes from the top left, so the edges there are bright. */
---sheet:linear-gradient(135deg,#ffffff70,#ffffff1f 42%,#ffffff47);
---clear:linear-gradient(135deg,#ffffff5c,#ffffff12 40%,#ffffff38);
---float:linear-gradient(180deg,#ffffffc2,#ffffff66);
---rim:inset 0 0 0 1px #ffffffe6,inset 2px 3px 3px -1px #fff,inset -3px -4px 7px -3px #4a5a8c73,inset 0 -9px 14px -10px #7f8fc05c;
---lift:0 0 0 1px #080f2b1f,0 3px 6px #080f2b14,10px 30px 50px -18px #080f2b66;
---red-glass:linear-gradient(180deg,#d2301f,#b6170a 55%,#a51408);
---dark-glass:linear-gradient(180deg,#2a3565,#0d1638 55%,#080f2b);
---edge:inset 0 1.2px .8px -.2px #ffffffb3,inset 0 -1.2px 1px -.2px #ffffff59,inset 0 0 0 1px #ffffff2e,inset 0 -7px 10px -7px #ff9a8a99}
+   each key leads to a screen of its own, see keypad.js.
+   Everything has one material: a card has the colour of the table and stands out only through soft light from the top left and
+   a soft shadow at the bottom right. There are no lines or frames. Red marks the keys and what is on or most important. */
+:root{--ink:#080f2b;--soft:#545c74;--red:#b6170a;--table:#e9ecf3;--bar:64px;
+--card:linear-gradient(145deg,#eef0f6,#e7eaf2);
+--up:-10px -10px 26px #fff,14px 18px 38px #a3acc56b,2px 3px 6px #a3acc52e;
+--low:-4px -4px 9px #fff,5px 6px 13px #a3acc58c;
+--in:inset 4px 4px 9px #a3acc57a,inset -4px -4px 9px #fff;
+--glow:-3px -3px 8px #ffffffb3,4px 7px 15px -2px #b6170a7a}
 html{-webkit-text-size-adjust:100%}
 /* home.js adds the class once the page has opened at the right place. */
 .glide{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);background:var(--table);font:400 clamp(16px,min(1.3vw,2.15vh),26px)/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,p,ul{margin:0;padding:0;list-style:none}
-h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.035em;text-wrap:balance}
-h2{font-size:clamp(30px,min(4.1vw,7.4vh),72px)}
-h3{font-size:1em;font-weight:600;line-height:1.3}
-b{font-weight:600}
+body{margin:0;color:var(--ink);background:var(--table);font:400 16px/1.45 Sora,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,dl,dd{margin:0;padding:0;list-style:none}
+h1,h2{font-weight:600;line-height:1.06;letter-spacing:-.035em}
+h3,b,dt{font-weight:600;letter-spacing:-.015em}
 i{font-style:normal}
-a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.26em}
+a{color:inherit;text-decoration:none}
 a:hover{color:var(--red)}
 button{color:inherit;background:none;border:0;font:inherit;cursor:pointer}
+svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}
-.solid{display:inline-block;padding:.8em 1.4em;border-radius:14px;color:#fff;background:var(--red-glass);box-shadow:var(--edge),0 10px 18px -9px #b6170ab3,0 2px 4px #080f2b26;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none}
-.solid:hover{color:#fff;background:var(--dark-glass)}
-.solid:active{transform:translateY(1px) scale(.985)}
 
 /* The colourful view */
 main>section,#up,.corner,#menu{display:none!important}
 
+/* The most important button is red, the others have the colour of the table. */
+.solid,.plain{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:.86em 1.45em;border-radius:1.6em;font-size:max(15px,1em);font-weight:600;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;transition:box-shadow .15s}
+.solid,.solid:hover{color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509);box-shadow:var(--glow)}
+.plain{background:var(--card);box-shadow:var(--low)}
+.solid:active{box-shadow:inset 3px 3px 8px #6b0a02}
+.plain:active,.bar .get:active,.bar .top:active{box-shadow:var(--in)}
+
 /* The switch */
-.view{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0;font-size:15px;line-height:1}
+.view{display:inline-flex;align-items:center;gap:.7em;min-height:44px;padding:0;font-size:max(15px,1em);line-height:1;white-space:nowrap}
 .view[hidden]{display:none}
-.view i{position:relative;width:2.6em;height:1.4em;border-radius:1em;background:var(--red-glass);box-shadow:inset 0 1px 3px #0005,inset 0 0 0 1px #ffffff26}
-.view i:before{content:'';position:absolute;top:.14em;right:.14em;width:1.45em;height:1.12em;border-radius:1em;background:linear-gradient(180deg,#fff,#ffffffd9);box-shadow:0 1px 3px #0005,inset 0 -2px 3px #b6170a33}
+.view i{position:relative;width:3em;height:1.7em;border-radius:1em;background:linear-gradient(145deg,#a91408,#c62a1c);box-shadow:inset 2px 2px 5px #6b0a0299,-2px -2px 5px #fff,2px 2px 5px #a3acc566}
+.view i:before{content:'';position:absolute;top:.17em;right:.17em;width:1.36em;height:1.36em;border-radius:1em;background:linear-gradient(145deg,#fff,#e4e7ef);box-shadow:1px 2px 4px #6b0a0280}
 
-/* The first screen: the name and a desk on one side, a list with the six sections on the other. --f is the size of
-   the text. Every size follows from it, from the window and from --l, the width of the side with the name. */
+/* Every screen has the same layout: the title and a picture on one side, one card on the other. --f is the size of the text.
+   Every size follows from it, from the window and from --l, the width of the side with the title. */
 .keypad{container-type:inline-size}
-.landing{--h:100vh;--full:100vw;position:relative;overflow:hidden;font-size:var(--f);line-height:1.38;letter-spacing:-.005em;
---f:clamp(12.6px,min(1.1vw,2.44vh),36px);--need:39.6;--gap:calc(var(--f)*5.4);
---w:min(var(--full) - var(--f)*10.6,var(--f)*84);--l:calc(var(--w)*.33);--b:calc(var(--l)/.84);
---free:max(0px,var(--h) - var(--f)*var(--need))}
-.landing{isolation:isolate}
-.stage{display:grid;grid-template-columns:var(--l) 1fr;grid-template-rows:1fr auto auto auto auto 1fr;column-gap:var(--gap);width:var(--w);height:max(var(--h),var(--f)*var(--need));margin:0 auto}
-
-/* The name, the sentence, the desk and the buttons are all as wide as --l, with straight edges on both sides. */
-.hello{display:contents}
-h1{grid-area:2/1;font-size:calc(var(--l)/5.84);line-height:1;white-space:nowrap}
-.hello p{grid-area:3/1;margin-top:.95em;font-size:calc(var(--l)/28.3);line-height:1.5;text-align:justify;text-align-last:justify;white-space:nowrap}
-.hello .to{grid-area:5/1;display:flex;justify-content:space-between;align-items:center}
-.hello .view,.hello .solid{font-size:1.05em}
-.hello .solid{padding-right:1.2em;padding-left:1.2em}
+.landing,.part{--h:100vh;--full:100vw;
+--f:clamp(13px,min(1.12vw,2.25vh),34px);--w:min(var(--full) - var(--f)*8,var(--f)*82);--l:calc(var(--w)*.31);--air:calc(var(--f)*2.6);
+position:relative;isolation:isolate;display:grid;grid-template-columns:var(--l) minmax(0,1fr);grid-template-rows:1fr auto auto minmax(46px,auto) 1fr;column-gap:calc(var(--f)*5);box-sizing:border-box;min-height:var(--h);padding:0 calc((var(--full) - var(--w))/2);font-size:var(--f);overflow:hidden}
+.part{padding-top:var(--bar)}
+.card{grid-area:1/2/-1;align-self:center;padding:var(--air);border-radius:calc(var(--f)*2.2);background:var(--card);box-shadow:var(--up)}
+.card span,.card dd,.card p,header p{color:var(--soft)}
+.rows,.groups,.reach{font-size:1.05em}
+.less{display:none}
+/* Above the light around the card */
+.hello,header,.one,.to{position:relative;z-index:1}
+.hello,header{grid-area:2/1}
+h1{font-size:calc(var(--l)/5.84);line-height:1;white-space:nowrap}
+.hello p{margin-top:.75em;font-size:calc(var(--l)/17.4);line-height:1.4;text-align:justify;text-align-last:justify;white-space:nowrap}
+h2{font-size:calc(var(--l)/8.1);white-space:nowrap}
+header p{min-height:2.8em;margin-top:.6em;font-size:1.22em;line-height:1.4}
+.to{grid-area:4/1;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.one{grid-area:3/1;aspect-ratio:680/580;width:92%;margin:calc(var(--f)*1.6) 0 calc(var(--f)*.6) -5%;background:0 0/100% 100%;pointer-events:none}
+#my-projects .one{background-image:url(keypad/key-projects.webp?v=3.46)}
+#my-demos .one{background-image:url(keypad/key-demos.webp?v=3.46)}
+#my-experience .one{background-image:url(keypad/key-experience.webp?v=3.46)}
+#my-education .one{background-image:url(keypad/key-education.webp?v=3.46)}
+#my-skills .one{background-image:url(keypad/key-skills.webp?v=3.46)}
+#my-contact .one{background-image:url(keypad/key-contact.webp?v=3.46)}
 
 /* The desk, a monitor and a keyboard. --b is the width of its picture, which has room for the shadows. */
-.board{position:relative;z-index:1;grid-area:4/1;width:var(--b);aspect-ratio:160/107;margin:calc(var(--f)*.5) 0 0 calc(var(--b)*-.03);background:url(keypad/desk.webp) 0 0/100% 100%}
+.board{--b:calc(var(--l)/.84);position:relative;z-index:1;grid-area:3/1;width:var(--b);aspect-ratio:160/107;margin:calc(var(--f)*1.2) 0 calc(var(--f)*.6) calc(var(--b)*-.03);background:url(keypad/desk.webp) 0 0/100% 100%}
 /* The monitor shows the title of the key that is pressed, like a terminal. */
 .screen{position:absolute;left:4.57%;top:6.89%;display:flex;flex-direction:column;justify-content:center;box-sizing:border-box;width:80.86%;height:37.57%;padding:0 0 .4em 1.2em;color:#fff;font:500 max(12.5px,calc(var(--b)*.056))/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,'DejaVu Sans Mono',monospace;letter-spacing:-.02em;white-space:pre;pointer-events:none}
 .screen:before{content:'arham@portfolio:~';color:#8f9bc0;font-size:.5em}
@@ -84,363 +93,313 @@ h1{grid-area:2/1;font-size:calc(var(--l)/5.84);line-height:1;white-space:nowrap}
 .board a:nth-child(7){left:72.49%;top:68.45%;width:11.84%;height:8.86%}
 .board a:nth-child(7) i{background-image:url(keypad/press-resume.webp?v=3.39)}
 
-/* The sections */
-.facts{position:relative;grid-area:1/2/-1;align-self:center}
-/* The slabs of glass that glass.js draws in place of the plain sheets below */
-.slab{position:absolute;z-index:-1;box-shadow:var(--lift);pointer-events:none}
-.glass :is(.facts,.say,.tools,.rows,.groups,.two):before,.glass :is(.facts,.say,.tools,.rows,.groups,.two):after{background:none;box-shadow:none}
-/* A tray of clear glass, and on it the sheet with the content. Neither blurs what lies behind it: on a computer without a graphics
-   card, blurring areas of this size slows the page down while it scrolls. */
-.facts:before,.say:before,.tools:before{content:'';position:absolute;z-index:-2;border-radius:32px;background:var(--clear);box-shadow:var(--rim),var(--lift);pointer-events:none}
-.facts:after,.say:after,.tools:after{content:'';position:absolute;z-index:-1;border-radius:22px;background:var(--sheet);box-shadow:var(--rim),0 0 0 1px #080f2b0a,0 8px 18px -10px #080f2b40;pointer-events:none}
-.facts{--air:calc(var(--f)*1.1);--side:calc(var(--f)*2.5)}
-.facts:after,.say:after,.tools:after{inset:calc(var(--air)*-1) calc(var(--side)*-1)}
-.facts:before,.say:before,.tools:before{inset:calc(var(--air)*-1 - var(--tray)) calc(var(--side)*-1 - var(--tray))}
-.facts>li{display:grid;grid-template-columns:13.7em 1fr;padding:calc(1.12em + var(--free)*.02) 0}
-.facts>li+li{border-top:1px solid #080f2b1a}
-.facts h2{margin-top:-.16em;font-size:1.14em;letter-spacing:-.02em;line-height:1.25;white-space:nowrap}
-.facts h2 a{display:inline-flex;align-items:center;gap:.6em;text-decoration:none}
-.facts h2 a:before{content:attr(data-key);content:attr(data-key)/'';display:grid;place-items:center;box-sizing:border-box;width:1.62em;height:1.6em;padding-bottom:.1em;border-radius:.44em;color:#fff;background:var(--red-glass);box-shadow:var(--edge),0 .3em .5em -.22em #b6170acc;font-weight:700}
-.facts a{text-decoration-color:#080f2b40}
-.facts a:hover{text-decoration-color:currentColor}
-.facts p,.facts span{color:var(--soft)}
-.facts b,.facts .fact{color:var(--ink);font-weight:600;letter-spacing:-.022em}
-.facts .to{display:flex;gap:1.1em}
-.pair{display:flex;justify-content:space-between;gap:1em}
-.pair span{white-space:nowrap}
-.facts p:not(.pair)+.pair{margin-top:.55em}
-.names{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:.3em 1em;white-space:nowrap}
-.reach{display:grid;grid-template-columns:1fr auto}
-.reach .more{grid-column:1/-1}
+/* The six sections on the first screen, each with its most important facts. The whole row opens the section, apart from the
+   links in it. */
+.facts{display:grid;gap:calc(var(--f)*2.1);padding:calc(var(--air)*1.15) var(--air)}
+.facts li{position:relative;display:grid;grid-template-columns:13.4em 1fr auto;column-gap:1.3em}
+.facts h2{grid-row:1/3;font-size:1.12em;letter-spacing:-.02em;line-height:1.3}
+.facts h2 a{display:flex;align-items:center;gap:.85em}
+.facts h2 a:before{content:attr(data-key);content:attr(data-key)/'';display:grid;place-items:center;flex:none;width:2.4em;height:2.4em;border-radius:.75em;color:var(--red);background:var(--card);box-shadow:var(--low);font-weight:700;transition:color .15s,background .15s}
+.facts h2 a:after{content:'';position:absolute;inset:0}
+.facts li:hover h2 a{color:inherit}
+.facts li:hover h2 a:before{color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509)}
+.facts p{grid-area:1/2;color:var(--ink);text-wrap:balance}
+.facts p span{color:inherit}
+.facts p+p{grid-area:2/2/3/4;margin-top:.1em;color:var(--soft);font-size:max(12px,.92em)}
+.facts p.links{grid-area:1/3;display:flex;gap:1.4em;margin:0;color:var(--ink);font-size:1em}
+.facts p a{position:relative;margin:-.35em 0;padding:.35em 0}
 
-/* The menu bar, which stays on top once the first screen is gone: my name, the sections, and two keys. The red key lies behind
-   the section on the screen and glides to the next one; keypad.js gives its place. */
-.bar{position:fixed;z-index:5;inset:8px calc(var(--pad) - 14px) auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,1.6vw,28px);box-sizing:border-box;height:calc(var(--bar) - 10px);padding:0 7px 0 14px;border-radius:19px;background:var(--float);box-shadow:var(--rim),var(--lift);-webkit-backdrop-filter:blur(12px) saturate(1.8);backdrop-filter:blur(12px) saturate(1.8);font-size:clamp(14px,1.08vw,17px);transform:translateY(-130%);visibility:hidden;transition:transform .25s,visibility .25s}
+/* The menu bar, which stays on top once the first screen is gone. The section on the screen is pressed in, like a key. The place
+   of the pressed key glides to the next one; keypad.js gives it. */
+.bar{position:fixed;z-index:5;inset:10px max(12px,(100vw - min(100vw - clamp(13px,min(1.12vw,2.25vh),34px)*8,clamp(13px,min(1.12vw,2.25vh),34px)*82))/2) auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:clamp(10px,1.6vw,28px);box-sizing:border-box;height:calc(var(--bar) - 8px);padding:0 8px 0 22px;border-radius:28px;background:#eceff5eb;box-shadow:var(--up);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);font-size:clamp(14px,1.05vw,17px);transform:translateY(-150%);visibility:hidden;transition:transform .25s,visibility .25s}
 .bar.on{transform:none;visibility:visible}
-.bar a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:2.5em;border-radius:12px;color:var(--ink);font-weight:500;text-decoration:none;white-space:pre}
-.bar .name{justify-self:start;font-size:1.22em;font-weight:600;letter-spacing:-.025em}
-.bar .name:hover{color:var(--red)}
-.bar ul{position:relative;display:flex;gap:.15em}
-.bar ul:before{content:'';position:absolute;top:0;left:0;width:var(--wide);height:2.5em;border-radius:12px;background:var(--red-glass);box-shadow:var(--edge),0 7px 12px -6px #b6170acc;transform:translateX(var(--left));transition:transform .3s cubic-bezier(.3,.9,.35,1),width .3s cubic-bezier(.3,.9,.35,1)}
-.bar li a{position:relative;padding:0 .9em .12em;transition:color .2s}
-.bar li a:hover{color:var(--red)}
-.bar li a[aria-current]{color:#fff}
-.bar .get,.bar .top{padding:0 1em .12em;color:#fff;background:var(--dark-glass);box-shadow:var(--edge),0 7px 12px -6px #080f2b99;font-weight:600}
-.bar .get:hover,.bar .top:hover{background:var(--red-glass)}
-.bar .get:active,.bar .top:active{transform:translateY(1px)}
+.bar a{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;border-radius:20px;white-space:pre}
+.bar .name{justify-self:start;font-size:1.15em;font-weight:600;letter-spacing:-.025em}
+.bar ul{position:relative;display:flex}
+.bar ul:before{content:'';position:absolute;top:0;left:0;width:var(--wide);height:40px;border-radius:20px;box-shadow:var(--in);transform:translateX(var(--left));transition:transform .3s cubic-bezier(.3,.9,.35,1),width .3s cubic-bezier(.3,.9,.35,1)}
+.bar li a{position:relative;padding:0 1.05em;transition:color .2s}
+.bar li a[aria-current]{color:var(--red)}
+.bar .get,.bar .top{padding:0 1.25em;background:var(--card);box-shadow:var(--low);font-weight:600;letter-spacing:-.015em}
 .bar .list{display:contents}
 .bar .pick{display:none}
-.bar .keys{display:flex;gap:.5em;justify-self:end}
-.bar .top{width:2.5em;padding:0 0 .12em;color:var(--ink);background:var(--clear);box-shadow:var(--rim),0 0 0 1px #080f2b0f,0 6px 12px -7px #080f2b80}
-.bar .top:hover{color:#fff}
-.bar svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:1000px){
-.bar{grid-template-columns:1fr auto}
-.bar .name{display:none}
-.bar ul{justify-content:space-between}
-.bar li a{padding:0 .65em .12em}
-}
+.bar .keys{display:flex;gap:12px;justify-self:end}
+.bar .top{width:40px;padding:0}
+.bar svg{width:16px;height:16px;stroke-width:2}
 
-/* One screen for each key, on the same table */
-.part{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0 clamp(20px,4vw,80px);align-items:center;box-sizing:border-box;min-height:100vh;padding:calc(var(--bar) + 20px) var(--edges) 28px;overflow:hidden}
-.one{justify-self:center;width:min(150%,104vh);aspect-ratio:1;margin:-14vh -25%;background:50%/contain no-repeat;pointer-events:none}
-.say,.tools{position:relative;z-index:0}
-.part{--air:clamp(14px,min(2.2vw,3.4vh),44px);--side:calc(var(--air)*1.6);--reach:0px;--edges:calc(var(--pad) + var(--side) + var(--tray) - 14px)}
-.flip{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
-.flip>.one{order:2}
-header p{margin-top:.5em;color:var(--soft);font-size:clamp(17px,min(1.75vw,3.1vh),32px);line-height:1.35;text-wrap:balance}
-.say>p{max-width:34em;margin-top:1em;color:#262d45}
-.say .to{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;max-width:none;margin-top:clamp(12px,3vh,34px)}
-#my-projects .one{background-image:url(keypad/key-projects.webp?v=3.42)}
-#my-demos .one{background-image:url(keypad/key-demos.webp?v=3.42)}
-#my-experience .one{background-image:url(keypad/key-experience.webp?v=3.42)}
-#my-education .one{background-image:url(keypad/key-education.webp?v=3.42)}
-#my-skills .one{background-image:url(keypad/key-skills.webp?v=3.42)}
-#my-contact .one{background-image:url(keypad/key-contact.webp?v=3.42)}
+/* One screen for each key */
+.rows{display:grid;gap:calc(var(--f)*1.5)}
+.rows li{display:grid;grid-template-columns:1fr auto;gap:.2em 2.4em;align-items:baseline}
+.rows b,.groups dt{font-size:1.08em}
+.jobs .at,.jobs .when{grid-column:2;text-align:right}
+.jobs .at{grid-row:1;color:var(--ink)}
+.jobs .when{font-size:max(12px,.92em);white-space:nowrap}
+.jobs .did{grid-area:2/1;font-size:max(12px,.92em);text-wrap:balance}
+/* The years are as large as the time on a clock. */
+.years{gap:calc(var(--f)*2)}
+.years li{grid-template-columns:7.4em 1fr;gap:0 1.4em}
+.years .when{grid-row:1/3;align-self:center;font-size:max(12px,.92em)}
+.years .when i,.two dd{display:block;color:var(--ink);font-size:3.1em;font-weight:300;letter-spacing:-.055em;line-height:1}
+.years b{align-self:end}
+.years b+span{align-self:start;margin-top:.15em}
 
-.rows{margin-top:clamp(12px,3vh,36px)}
-.rows li{display:grid;grid-template-columns:1fr auto;gap:0 1.5em;align-items:center;padding:clamp(5px,1.3vh,14px) 0;border-top:1px solid var(--line);font-size:.94em;line-height:1.4}
-.rows span{grid-column:1;color:var(--soft)}
-.rows .when{grid-area:1/2/3}
-.jobs li{align-items:baseline}
-.jobs .when{grid-area:1/2}
-.jobs .did{grid-column:1/-1;font-size:.94em;text-wrap:balance}
-.jobs .did span{color:inherit}
-.jobs div b{margin-right:.35em}
-.jobs div span{white-space:nowrap}
-.less{display:none}
-#my-experience{grid-template-columns:minmax(0,2fr) minmax(0,1fr)}
-#my-experience .one{width:min(170%,104vh);margin:-14vh -35%}
-.groups{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,2.6vh,30px) clamp(24px,3.4vw,64px);margin:clamp(12px,3vh,36px) 0 0}
-.groups div{padding-top:clamp(6px,1.3vh,14px);border-top:1px solid var(--line);font-size:.94em;line-height:1.45}
-.groups dt{font-weight:600}
-.groups dd{margin:.15em 0 0;color:var(--soft)}
+.groups{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--f)*2.4) calc(var(--f)*3)}
+.groups dd{margin-top:.35em;text-wrap:pretty}
 
-#my-demos{grid-template-columns:minmax(0,4fr) minmax(0,9fr);column-gap:clamp(20px,2.6vw,56px)}
-.lead .one{width:min(112%,60vh);margin:-7vh -8% -7vh -14%}
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2.4vh,26px) clamp(14px,1.5vw,28px)}
-.tools a{display:block;font-size:.92em;font-weight:600;line-height:1.35;text-decoration:none}
-.tools img{display:block;width:100%;height:auto;aspect-ratio:3/2;margin-bottom:.6em;border-radius:12px;object-fit:contain;background:#fff;box-shadow:0 1px 1px #080f2b1f,0 14px 24px -14px #080f2b59;transition:transform .15s,box-shadow .15s}
-.tools a>span{display:block;color:var(--soft);font-weight:400}
-.tools a:hover img{box-shadow:0 1px 1px #080f2b33;transform:translateY(3px)}
+/* Six switches, each with a round button */
+.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--f)*1.4);padding:calc(var(--f)*1.9)}
+.tools a{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:calc(var(--f)*13);padding:calc(var(--f)*1.4);border-radius:calc(var(--f)*1.4);box-shadow:var(--in)}
+.tools svg{box-sizing:border-box;width:calc(var(--f)*3.6);height:calc(var(--f)*3.6);margin-bottom:auto;padding:calc(var(--f)*1.02);border-radius:50%;color:var(--ink);background:var(--card);box-shadow:var(--low);stroke-width:1.7;transition:color .15s,background .15s}
+.tools a:hover{color:inherit}
+.tools a:hover svg{color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509)}
+.tools b{margin-top:1em;line-height:1.3}
+.tools span{margin-top:.2em;font-size:max(12px,.9em);line-height:1.4;text-wrap:balance}
 
-.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,2.5vw,56px);margin-top:clamp(16px,4vh,56px)}
-.nums{display:flex;gap:clamp(14px,1.7vw,44px);margin:.5em 0 .7em}
-.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
-.nums dd{margin:0 0 .06em -.03em;font-size:clamp(46px,min(5.6vw,11vh),112px);font-weight:600;letter-spacing:-.05em;line-height:1}
-.nums dt{color:var(--soft);font-size:max(14px,.84em);line-height:1.3;text-wrap:balance}
-.nums div:first-child dt{white-space:nowrap}
-.two p{text-wrap:balance}
-.nums .critical{color:var(--red)}
-.two>div{display:flex;flex-direction:column;align-items:flex-start;padding-top:clamp(9px,1.6vh,18px);border-top:1px solid var(--line)}
-.two p{margin:.3em 0 .6em;font-size:.92em}
-.two a{margin-top:auto;font-size:.94em}
-.say .note{font-size:.86em}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--f)*1.4);padding:calc(var(--f)*1.9)}
+.two>div{display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--f)*1.8);border-radius:calc(var(--f)*1.4);box-shadow:var(--in)}
+.two h3{font-size:1.08em}
+.two dl{display:grid;gap:.5em;margin:1.5em 0 1.4em}
+.two dl div{display:flex;flex-direction:row-reverse;justify-content:flex-end;align-items:baseline;gap:.6em}
+.two dd{min-width:1.12em;font-size:3.9em}
+.two .critical{color:var(--red)}
+.two dt{color:var(--soft);font-weight:400}
+.two div p{margin-bottom:1.5em;font-size:.94em;text-wrap:pretty}
+.two .plain{margin-top:auto;font-size:max(13px,.88em)}
+.two .note{grid-column:1/-1;text-wrap:pretty;padding:0 .4em;font-size:max(12px,.86em)}
 
-#my-contact p{max-width:30em}
-#my-contact .mail{margin-top:.5em;font-size:clamp(23px,2.9vw,50px);font-weight:300;letter-spacing:-.02em}
+.reach{padding:calc(var(--f)*3.4)}
+.mail{font-size:2.5em;font-weight:300;letter-spacing:-.04em}
+.mail a{color:var(--ink)}
+.mail a:hover{color:var(--red)}
+.mail+p{margin-top:1em}
+.ways{display:flex;gap:1.2em;margin-top:2.4em}
+.ways a{color:var(--ink)}
 
-/* The key lies with one side under the glass and shows through it. */
-@media (min-width:821px) and (min-aspect-ratio:1/1){
-.part{--reach:clamp(40px,7.5vw,170px)}
-.part>.one{z-index:-2;translate:9% 0}
-.flip>.one{translate:-6% 0}
-#my-experience>.one{translate:-2.4% 0}
-.part>.say:before{left:calc((var(--side) + var(--tray) + var(--reach))*-1)}
-.flip>.say:before{left:calc((var(--side) + var(--tray))*-1);right:calc((var(--side) + var(--tray) + var(--reach))*-1)}
-}
-
-/* Very wide and low windows */
-@media (min-aspect-ratio:21/10){
-.part{padding-right:max(var(--edges),50vw - 95vh);padding-left:max(var(--edges),50vw - 95vh)}
-}
-
-/* Narrow windows */
-@media (max-width:1120px) and (min-aspect-ratio:1/1){
-.landing{--gap:calc(var(--f)*3);--w:calc(var(--full) - var(--f)*5);--l:calc(var(--w)*.32)}
-.facts{--side:calc(var(--f)*1.1)}
-.facts>li{grid-template-columns:13.4em 1fr}
-.hello p{font-size:calc(var(--l)/17.4)}
-.hello .more,#my-experience header .more{display:none}
-.hello .less,#my-experience header .less{display:inline}
-.hello .solid{text-transform:capitalize}
-.jobs .long,.two .long{display:none}
-.flip>.one{translate:-5% 0}
+/* Narrow and low windows */
+@media (max-width:1120px) and (min-aspect-ratio:1/1),(max-height:520px) and (min-aspect-ratio:1/1){
+.landing,.part{--w:calc(var(--full) - var(--f)*4);--l:calc(var(--w)*.3);column-gap:calc(var(--f)*3.4)}
+.facts li{grid-template-columns:13em 1fr auto;column-gap:.8em}
+.to{gap:8px}
+.to .solid{padding:.86em 1.1em}
+.view{gap:.45em;letter-spacing:-.02em}
+.view i{width:2.7em;height:1.6em}
+.view i:before{top:.16em;width:1.28em;height:1.28em}
+.jobs b{grid-row:1/3}
+.jobs .did{display:none}
+.jobs .when{grid-row:2}
+.bar li a{padding:0 .8em}
 }
 @media (max-width:1000px) and (min-aspect-ratio:1/1){
-.landing{--need:52}
-.facts>li{grid-template-columns:1fr;gap:.5em;padding:.9em 0}
+.bar{grid-template-columns:1fr auto;padding-left:10px}
+.bar .name{display:none}
+.landing,.part{--l:calc(var(--w)*.33)}
+.facts li{column-gap:.7em}
+.facts p.links{gap:.8em}
+.to{gap:6px}
+.to .solid{font-size:13px}
+.view{gap:.35em;font-size:13px}
 }
 
-/* Low windows */
-@media (min-width:821px) and (max-height:760px){
-:root{--tray:7px;--band:22}
-.part{--air:13px;--side:26px}
-h2{font-size:clamp(30px,6vh,46px)}
-.rows,.groups{margin-top:14px}
-}
-@media (min-width:821px) and (max-height:700px){
-.two{margin-top:12px}
-.say .to{margin-top:10px}
-.say .note{margin-top:.5em}
-}
-
-/* Phones and tablets: one column with the same margins, --pad, on every screen. */
-@media (max-width:820px),(max-aspect-ratio:1/1){
-:root{--bar:56px;--over:var(--bar);--under:0px;--lip:30px;--foot:16px;--band:22;--frost:5;--pad:clamp(26px,8.6vw,84px)}
-h2{font-size:clamp(27px,7.4vw,54px);white-space:nowrap}
-/* What only a computer has room for */
+/* Phones and tablets: one column. The title and its key, the card, and what to open next at the bottom, near the thumb.
+   --pad is the margin of the text, --side is how far the card reaches over it. */
+@media (max-width:820px) and (min-height:521px),(max-aspect-ratio:1/1){
+:root{--pad:clamp(26px,8.8vw,84px);--over:var(--bar);--under:0px}
 .more{display:none}
 .less{display:inline}
+.landing,.part{--f:clamp(12.5px,min(3.75vw,1.92vh),27px);--w:calc(var(--full) - var(--pad)*2);--l:var(--w);--side:calc(var(--pad)*.58);--air:calc(var(--f)*1.7);--foot:calc(var(--f)*1.7);
+grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto 1fr auto;column-gap:0;padding:calc(var(--over) + var(--f)*1.4) var(--pad) calc(var(--under) + var(--f)*1.4)}
+.card{grid-area:3/1/4/3;align-self:stretch;align-content:space-evenly;margin:0 calc(var(--side)*-1);padding:var(--air) var(--side);border-radius:calc(var(--f)*2)}
+.to{grid-area:4/1/5/3;margin-top:var(--foot)}
 
-/* There is room for one layer of glass, which lies behind the list, so that the key looks out from under it. */
-.say:before,.say:after,.facts:before,.tools:before{content:none}
-.rows,.groups,.two{position:relative}
-.facts:after,.rows:after,.groups:after,.two:after,.tools:after{content:'';position:absolute;z-index:-1;inset:calc(var(--lip)*-1) calc(var(--pad)*-.66) calc(var(--foot)*-1);border-radius:30px;background:var(--sheet);box-shadow:var(--rim),var(--lift);pointer-events:none}
-.rows li:first-child,.groups div:first-child,.two>div:first-child{border-top-color:#0000}
+/* The first screen. The desk gets the height that the rest leaves. */
+.landing{padding-top:calc(var(--f)*1.4);padding-bottom:14px;--foot:calc(var(--f)*1.5)}
+.hello{grid-area:1/1/2/3}
+.hello p{margin-top:.35em;font-size:calc(var(--w)/17.4);line-height:1.34}
+.board{--b:clamp(170px,(var(--h) - var(--w)*.35 - var(--f)*var(--rest,27.3) - 60px)/.609,var(--w)/.86);grid-area:2/1/3/3;left:calc(var(--w)*.5 - var(--b)*.45);margin:calc(var(--f)*1.1 - var(--b)*.03) calc(var(--b)*-.3) calc(var(--f)*1.2 - var(--b)*.03) 0}
+.facts{gap:0;padding:calc(var(--air)*.6) var(--side)}
+.facts li{grid-template-columns:1fr auto;align-content:center;padding:calc(var(--f)*.32) 0 calc(var(--f)*.32) calc(var(--f)*3.7)}
+.facts h2{grid-area:1/1;font-size:1.1em}
+.facts h2 a:before{position:absolute;left:0;top:50%;width:2.3em;height:2.3em;margin-top:-1.15em}
+.facts p{grid-area:2/1/3/3;color:var(--soft);font-size:max(12px,min(.9em,3.35vw));letter-spacing:-.01em}
+.facts p.links{grid-area:1/2;align-self:center;gap:1.1em;color:var(--soft);font-size:max(12px,min(.9em,3.35vw))}
+.facts p a{margin:-.4em 0;padding:.4em 0}
 
-/* The first screen. The name, the sentence and the last row are as wide as the column, --w. The desk gets the height that
-   the rest leaves. The resume and the switch are at the bottom, near the thumb. */
-.landing{--lip:18px;--f:clamp(12.5px,min(3.3vw,1.86vh),30px);--w:calc(var(--full) - var(--pad)*2);--l:var(--w);--rest:calc(var(--w)*.34 + var(--f)*31 + var(--lip) + var(--foot) + 24px);--b:clamp(200px,(var(--h) - var(--rest))/.578,var(--w)/.86)}
-.stage{grid-template-columns:1fr auto;grid-template-rows:repeat(3,auto) 1fr auto;column-gap:1.4em;box-sizing:border-box;height:auto;min-height:var(--h);padding:1.1em 0}
-h1{grid-area:1/1/2/3}
-.hello p{grid-area:2/1/3/3;margin-top:.3em;font-size:calc(var(--w)/17.4);line-height:1.32}
-.board{grid-area:3/1/4/3;left:calc(var(--w)*.5 - var(--b)*.45);margin:calc(var(--f) - var(--b)*.044) calc(var(--b)*-.3) calc(var(--f)*.85 + var(--lip)*.8 - var(--b)*.047) 0}
-.hello .to{display:contents}
-.hello .to .more{display:inline}
-.hello .solid{white-space:nowrap;grid-area:5/1;margin-top:calc(var(--foot) + 14px);padding:0 .8em;font-size:1.16em;line-height:max(44px,2.8em);text-align:center}
-.hello .view{grid-area:5/2;margin-top:calc(var(--foot) + 14px);font-size:1.1em;white-space:nowrap}
-.facts{grid-area:4/1/5/3;align-self:stretch;display:flex;flex-direction:column}
-.facts>li{position:relative;flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;padding:.25em 0 .25em 3.9em}
-.facts>li+li{border-top:1px solid #080f2b24}
-.facts h2{margin:0;font-size:1.22em;letter-spacing:-.02em;line-height:1.3}
-/* The whole row opens the section, apart from the links in it. */
-.facts h2 a:after{content:'';position:absolute;inset:0}
-.facts h2 a:before{position:absolute;left:0;top:50%;width:1.8em;height:1.75em;margin-top:-.87em;font-size:1.36em}
-.facts p.fact{display:block;color:var(--soft);font-size:max(12px,min(1.04em,3.35vw));font-weight:400;letter-spacing:-.01em;line-height:1.35}
-.facts .to{position:absolute;top:50%;right:0;gap:1em;margin-top:-1.62em;font-size:max(12px,min(1.04em,3.35vw))}
-.facts p a{position:relative;padding:.35em 0;margin:-.35em 0}
-
-/* The other screens: the title beside its key, which is as high as the title and its sentence, then the content, and what to
-   open next at the bottom. --key is the side of the picture, in which the key takes the middle half. */
-.part,.flip,#my-demos,#my-experience{--top:12px;--head:clamp(78px,min(12.6vh,24vw),150px);--key:calc(var(--head)*1.85);grid-template-rows:1fr;grid-template-columns:minmax(0,1fr);align-items:stretch;padding:calc(var(--over) + var(--top)) var(--pad) calc(var(--under) + 18px)}
-.one,.flip>.one,.lead .one,#my-experience .one{position:absolute;z-index:-1;top:calc(var(--over) + var(--top) + var(--head)*.5 - var(--key)*.23);right:calc(var(--pad) - var(--key)*.195);order:0;width:var(--key);margin:0}
-header{display:flex;flex-direction:column;justify-content:center;max-width:calc(100% - var(--key)*.62);min-height:var(--head)}
-header p{margin-top:.25em;font-size:clamp(15px,4.1vw,28px)}
-.say{display:flex;flex-direction:column}
-.rows,.groups,.tools,.two{flex:1;margin-top:calc(var(--lip) + 4px)}
-.say .to{margin-top:calc(var(--foot) + 16px)}
-
-.rows{display:grid}
-.rows li,.groups div{align-content:center}
-.rows b{grid-column:1/-1}
-.rows .when{grid-area:2/2}
-.jobs{font-size:clamp(14px,1.95vh,24px)}
-.jobs li{padding:.3em 0}
-.jobs div{display:contents}
-.jobs div b{margin:0}
-.jobs .did{grid-column:1/-1;color:var(--ink);font-size:max(12.5px,.9em);margin-top:.2em;line-height:1.35}
-#my-experience .solid{padding:.8em .95em}
-#my-experience .to{flex-wrap:nowrap;gap:12px;justify-content:space-between;white-space:nowrap}
-/* A column with the years */
-#my-education .rows{font-size:clamp(14px,2.05vh,25px)}
-#my-education li{grid-template-columns:5em 1fr;gap:.15em 1em;padding:.4em 0}
-#my-education b,#my-education span{grid-column:2}
-#my-education b{align-self:end}
-#my-education li>b+span{align-self:start}
-#my-education .when{grid-area:1/1/3;display:flex;flex-direction:column-reverse;font-size:.92em;line-height:1.3}
-#my-education .when i{color:var(--ink);font-size:2.05em;font-weight:600;letter-spacing:-.045em;line-height:1.1}
-
-.groups{grid-template-columns:1fr;gap:0;font-size:clamp(14px,2.05vh,25px)}
-.groups div{display:grid;padding:.35em 0;line-height:1.35}
-.groups dd{text-wrap:balance}
-
-.two{grid-template-columns:1fr;gap:12px;font-size:clamp(14px,1.95vh,24px)}
-/* The numbers of both projects stand in the same two columns. */
-.nums{display:grid;grid-template-columns:1fr 2fr;gap:0 12px;width:100%;margin:.2em 0 .4em}
-.nums dd{font-size:clamp(38px,6.4vh,90px)}
-.two h3{font-size:1.06em}
-.two p{margin:.15em 0 .3em;font-size:.95em;line-height:1.4}
-.two a{margin-top:0;font-size:1em}
-.say .note{margin-top:.6em;font-size:13px;line-height:1.38}
-
-#my-demos{grid-template-rows:auto 1fr;row-gap:0}
-.tools{grid-template-columns:1fr 1fr;gap:12px;align-content:space-between}
-.tools a{font-size:clamp(14px,1.95vh,22px);line-height:1.3}
-.tools img{margin-bottom:.4em;border-radius:9px}
-.tools a>span{font-size:.92em;letter-spacing:-.015em}
-
-/* The key takes the space that is left. The last row is the one of the first screen. */
-#my-contact{grid-template-rows:auto 1fr auto auto auto}
-#my-contact .say{display:contents}
-#my-contact header{max-width:none;min-height:0}
-#my-contact .one{position:static;grid-area:2/1;justify-self:stretch;width:auto;aspect-ratio:auto;margin:0 calc(var(--pad)*-1);background-size:min(96vw,52vh)}
-#my-contact .mail{margin:0;font-size:calc((100vw - var(--pad)*2)/12.8);line-height:1.4}
-#my-contact .mail+p{margin-top:.4em}
-#my-contact .to{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
-#my-contact .to a{padding:.8em .3em;border-radius:12px;font-size:15px;line-height:1.2;text-align:center;text-decoration:none;white-space:nowrap}
-#my-contact .to a:not(.solid){grid-row:1;background:var(--float);box-shadow:var(--rim),var(--lift);font-weight:600}
-#my-contact .view{justify-self:end;white-space:nowrap}
-
-.bar{grid-template-columns:1fr auto;font-size:15px}
-.bar .name,.bar .get{display:none}
-.bar ul{justify-content:space-between}
-.bar li a{padding:0 .9em .12em}
+/* The other screens. The key is as high as the title and its sentence. */
+header{grid-area:1/1;align-self:center}
+h2{font-size:clamp(22px,6.8vw,54px)}
+header p{white-space:nowrap;min-height:0;margin-top:.35em;font-size:clamp(13px,3.7vw,26px);line-height:1.35}
+.one{grid-area:1/2;align-self:center;width:auto;height:clamp(76px,min(12vh,22vw),170px);margin:0 -14% 0 0}
+.part .card{margin-top:calc(var(--f)*1.2)}
+.rows,.groups,.reach{font-size:1em}
+.rows{gap:0}
+.rows b,.groups dt{font-size:1.04em}
+.rows li{gap:.15em 1em;line-height:1.35}
+.jobs b{grid-column:1/-1}
+.jobs .at{grid-area:2/1;color:var(--soft);font-size:max(12px,.92em);text-align:left}
+.jobs .when{grid-area:2/2}
+.jobs .did{display:none}
+.years li{grid-template-columns:5em 1fr;gap:0 1em}
+.years .when i{font-size:2.3em}
+.groups{grid-template-columns:1fr;gap:0}
+.groups dd{margin-top:.12em;font-size:max(12px,.93em);line-height:1.38;text-wrap:balance}
+.two{grid-template-columns:1fr;gap:calc(var(--f)*.9);align-content:stretch;grid-template-rows:1fr 1fr auto;padding:calc(var(--f)*.9)}
+.two>div{position:relative;display:grid;grid-template-columns:1fr auto;align-content:space-evenly;align-items:center;padding:calc(var(--f)*.9) calc(var(--f)*1.1)}
+.two>div :is(dl,p){grid-column:1/-1}
+.two dl{display:flex;gap:1.5em;margin:.35em 0 .5em}
+.two dl div{gap:.5em}
+.two dt{line-height:1.25;text-wrap:balance}
+.two dl div:first-child dt{white-space:nowrap}
+.two dd{flex:none;min-width:0;font-size:2.5em}
+.two div p{margin:0;font-size:max(12px,.92em);line-height:1.42}
+/* The whole panel opens the case study. */
+.two .plain{grid-area:1/2;min-height:0;margin:0 -.2em 0 0;padding:.72em 1.1em;font-size:max(12.5px,.86em)}
+.two .plain:after{content:'';position:absolute;inset:0}
+.two .note{padding:0 .3em;font-size:max(12px,.8em);line-height:1.35}
+.tools{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(var(--f)*.9);align-content:stretch;padding:calc(var(--f)*.9)}
+.tools a{min-height:0;padding:calc(var(--f)*.95)}
+.tools svg{width:calc(var(--f)*2.8);height:calc(var(--f)*2.8);padding:calc(var(--f)*.76)}
+.tools b{margin-top:.5em}
+.tools span{font-size:max(12px,.84em);line-height:1.32}
+/* The key takes the space that is left. */
+#my-contact{grid-template-rows:auto 1fr auto auto}
+#my-contact header{grid-area:1/1/2/3;align-self:start}
+#my-contact .one{grid-area:2/1/3/3;align-self:stretch;height:auto;margin:0;aspect-ratio:auto;background-position:54% 50%;background-size:auto min(100%,82vw)}
+.reach{padding:calc(var(--f)*1.7) var(--side)}
+.mail{font-size:calc((100vw - var(--pad)*2)/12.8)}
+.mail+p{margin-top:.7em}
+.ways{margin-top:1.3em}
 }
 /* Tablets */
-@media (min-width:600px) and (max-width:820px),(min-width:600px) and (max-aspect-ratio:1/1){
-.landing{--f:clamp(14px,min(2.6vw,1.7vh),30px);--w:min(var(--full) - var(--pad)*2,var(--f)*32)}
-body{font-size:clamp(17px,2.4vw,26px)}
-.part,.flip,#my-demos,#my-experience{--top:3vh;padding-bottom:4vh}
-.tools a{font-size:.9em}
-.tools img{max-height:18vh}
+@media (min-width:600px) and (max-width:820px) and (min-height:521px),(min-width:600px) and (max-aspect-ratio:1/1){
+.landing{--f:clamp(14px,min(2.3vw,1.7vh),30px);--rest:29}
+.part{--f:clamp(16px,min(2.8vw,2.05vh),34px)}
+.landing{--w:min(var(--full) - var(--pad)*2,var(--f)*30);padding-right:calc((var(--full) - var(--w))/2);padding-left:calc((var(--full) - var(--w))/2)}
+.bar{grid-template-columns:1fr auto;padding-left:10px}
+.bar .name,.bar .get{display:none}
+.bar ul{justify-content:space-between}
 }
-/* Phones: the menu is one drop of glass near the thumb. It names the section on the screen and opens the list of all of them. */
+/* Phones: the menu is one button near the thumb. It names the section on the screen and opens the list of all of them. */
 @media (max-width:599px){
-:root{--over:0px;--under:58px;--band:18}
-/* The same space below the first screen as below the others, which leave room for the menu */
-.landing{padding-bottom:var(--under)}
-.bar{inset:auto var(--pad) 10px auto;display:block;height:auto;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;transform:translateY(160%);pointer-events:none}
-.bar .pick,.bar .list{background:var(--float);box-shadow:var(--rim),0 0 0 1px #080f2b14,0 14px 28px -10px #080f2b73;-webkit-backdrop-filter:blur(12px) saturate(1.9);backdrop-filter:blur(12px) saturate(1.9);pointer-events:auto}
-.bar .pick{display:flex;align-items:center;gap:11px;-webkit-tap-highlight-color:#0000;box-sizing:border-box;height:48px;margin:0 0 0 auto;padding:0 18px 0 7px;border-radius:24px;overflow:hidden;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:width .3s cubic-bezier(.3,.9,.35,1)}
-.bar .pick b,.bar li a:before{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:17px;color:#fff;background:var(--red-glass);box-shadow:var(--edge),0 4px 7px -3px #b6170acc;font-size:16px;font-weight:700}
+:root{--over:0px;--under:60px}
+.bar{inset:auto calc(var(--pad)*.42) 12px auto;display:block;height:auto;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;transform:translateY(160%);pointer-events:none}
+.bar .pick,.bar .list{background:#eceff5f0;box-shadow:var(--up);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:auto}
+.bar .pick{display:flex;align-items:center;gap:11px;-webkit-tap-highlight-color:#0000;box-sizing:border-box;height:50px;margin:0 0 0 auto;padding:0 19px 0 8px;border-radius:25px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;transition:width .3s cubic-bezier(.3,.9,.35,1)}
+.bar .pick b,.bar li a:before{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:17px;color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509);box-shadow:var(--glow);font-size:15px;font-weight:700}
 .bar .pick svg{width:14px;margin-left:auto;transition:transform .25s}
-.bar .list{position:absolute;right:0;bottom:58px;display:block;box-sizing:border-box;width:284px;padding:8px;border-radius:32px;visibility:hidden;opacity:0;transform:translateY(40px) scale(.5,.3);transform-origin:100% 100%;transition:transform .3s cubic-bezier(.3,1.25,.4,1),opacity .18s,visibility .3s}
+.bar .list{position:absolute;right:0;bottom:62px;display:block;box-sizing:border-box;width:272px;padding:12px;border-radius:32px;visibility:hidden;opacity:0;transform:translateY(40px) scale(.5,.3);transform-origin:100% 100%;transition:transform .3s cubic-bezier(.3,1.25,.4,1),opacity .18s,visibility .3s}
 .bar.open .list{visibility:visible;opacity:1;transform:none}
 .bar.open .pick svg{transform:scaleY(-1)}
-.bar ul{display:block}
+.bar ul{display:grid;gap:3px}
 .bar ul:before{display:none}
-.bar li a{justify-content:flex-start;height:46px;-webkit-tap-highlight-color:#0000;padding:0 8px;border-radius:23px;font-size:17px;font-weight:600;letter-spacing:-.02em}
-.bar li a:before{content:attr(data-key);content:attr(data-key)/'';margin-right:13px;color:var(--red);background:#ffffff8c;box-shadow:var(--rim),0 0 0 1px #080f2b0f}
-.bar li a[aria-current]{color:var(--ink);background:#ffffff9e;box-shadow:var(--rim),0 0 0 1px #080f2b0f}
-.bar li a[aria-current]:before{color:#fff;background:var(--red-glass);box-shadow:var(--edge),0 4px 7px -3px #b6170acc}
+.bar li a{justify-content:flex-start;height:46px;-webkit-tap-highlight-color:#0000;padding:0 6px;border-radius:23px;font-size:16px;font-weight:600;letter-spacing:-.02em}
+.bar li a:before{content:attr(data-key);content:attr(data-key)/'';margin-right:14px;color:var(--ink);background:var(--card);box-shadow:var(--low)}
+.bar li a[aria-current]{color:var(--ink);box-shadow:var(--in)}
+.bar li a[aria-current]:before{color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509);box-shadow:none}
+.bar .name{display:none}
 .bar .more{display:inline}
-.bar .keys{justify-self:auto;gap:8px;margin-top:8px}
+.bar .keys{justify-self:auto;gap:12px;margin-top:14px}
 .bar .get{display:flex;flex:1}
 .bar .get,.bar .top{height:46px;padding:0;border-radius:23px;font-size:15px}
-.bar .top{width:46px;background:#ffffff8c}
-/* The pictures share the height that is left, so that the gaps between them stay the same. */
-.tools{grid-auto-rows:1fr;gap:14px 12px;align-content:stretch;margin-bottom:var(--foot)}
-.long,.tall{display:none}
-.tools a{display:flex;flex-direction:column;height:100%}
-.tools img{flex:1 1 1px;height:1px;aspect-ratio:auto}
-.tools a{font-size:clamp(13px,min(1.95vh,3.9vw),22px)}
-.tools a>span{font-size:max(12px,min(.92em,3.35vw));white-space:nowrap}
+.bar .top{width:46px}
+}
+@media (max-width:480px){
+.to{gap:8px}
+.to .solid{padding-right:1.25em;padding-left:1.25em}
+.view{gap:.5em;letter-spacing:-.02em}
+.view i{width:2.7em;height:1.6em}
+.view i:before{top:.16em;width:1.28em;height:1.28em}
+}
+/* Small phones */
+@media (max-width:599px) and (max-height:690px){
+.landing,.part{--air:calc(var(--f)*1.2);--foot:calc(var(--f)*1.1)}
+.part{padding-top:calc(var(--f)*.9);padding-bottom:calc(var(--under) + 10px)}
+.one{height:clamp(72px,12vh,90px)}
+.part .card{margin-top:calc(var(--f)*.7)}
+.two>div{padding:calc(var(--f)*.6) calc(var(--f)*1)}
+.two dd{font-size:2.2em}
+.two dl{margin:0}
+}
+@media (max-width:599px) and (max-height:600px){
+.landing{--rest:21}
+.facts p:not(.links){display:none}
+.facts h2 a:before{width:1.9em;height:1.9em;margin-top:-.95em}
+.groups{font-size:.94em}
+.groups dd{font-size:12px;line-height:1.3}
+.two dd{font-size:1.9em}
+.tools a{padding:calc(var(--f)*.7) calc(var(--f)*.9)}
+.tools svg{width:calc(var(--f)*2.3);height:calc(var(--f)*2.3);padding:calc(var(--f)*.6)}
+.tools b{margin-top:.2em;font-size:.96em}
+.tools span{display:none}
 }
 /* Narrow phones */
 @media (max-width:380px){
-#my-experience .solid{padding:.75em 1em}
-#my-experience .to{gap:8px}
-#my-contact .to .solid{font-size:15px}
-.hello .view{gap:.4em;letter-spacing:-.02em}
+.to{gap:8px}
+.solid,.plain,.view{font-size:14px}
+.solid,.plain{padding:.95em 1.15em}
+.view{gap:.45em;letter-spacing:-.02em}
 }
 @media (max-width:340px){
-:root{--pad:20px}
-h2{font-size:23px}
-.say .to{font-size:14px}
-#my-experience .solid{padding:.75em .85em;font-size:14px}
-.hello .solid{font-size:1.05em}
-#my-contact .to .solid{font-size:14px}
-#my-contact .view{gap:.4em;font-size:14px}
+.solid,.plain,.view{font-size:13px}
+.solid,.plain{padding:1.1em 1.05em}
 }
-/* Small phones */
-@media (max-width:599px) and (max-height:700px){
-:root{--lip:22px;--foot:12px;--band:15}
-.part,.flip,#my-demos,#my-experience{--top:9px;padding-bottom:calc(var(--under) + 14px)}
-.jobs li{padding:.15em 0}
-.say .to{margin-top:calc(var(--foot) + 12px)}
-.say .solid{padding:.7em 1.2em}
-.two>div{padding-top:7px}
-.say .note{margin-top:5px}
+
+/* Phones held sideways, and very low windows */
+@media (max-height:520px) and (min-aspect-ratio:1/1){
+:root{--bar:56px}
+.landing,.part{--f:13px;--w:calc(var(--full) - 48px);--air:18px;column-gap:26px}
+.card{border-radius:22px}
+.hello p{margin-top:.5em;line-height:1.3}
+.board{--b:min(var(--l)/.84,(var(--h) - 150px)*1.36);margin:6px 0 4px calc(var(--b)*-.03)}
+.facts{gap:min(12px,2.2vh);padding:16px 18px}
+.facts li{align-items:center}
+.facts h2 a:before{width:2.1em;height:2.1em}
+.facts p:not(.links){display:block}
+.facts p.more{display:none}
+.to .solid,.to .plain{min-height:40px;padding:.7em 1.1em}
+header p{min-height:0;margin-top:.3em;font-size:14px}
+.one{width:min(62%,(var(--h) - 190px)*1.17);margin:4px 0 4px -3%}
+.rows{gap:9px}
+.rows li{line-height:1.3}
+.years .when i{font-size:2.1em}
+.groups{gap:12px 22px}
+.groups dd{margin-top:.1em;font-size:12px;line-height:1.35}
+.tools,.two{gap:10px;padding:12px}
+.tools a{min-height:0;padding:10px 12px}
+.tools svg{width:28px;height:28px;padding:7px}
+.tools b{margin-top:6px}
+.tools span{display:none}
+.two>div{padding:10px 14px}
+.two dl{display:flex;gap:1.2em;margin:.3em 0 .5em}
+.two dl div{gap:.4em}
+.two dd{flex:none;min-width:0;font-size:2.1em}
+.two dt{line-height:1.2}
+.two div p{margin-bottom:.7em;font-size:12px;line-height:1.35}
+.two .plain{min-height:36px;padding:.7em 1.1em}
+.reach{padding:22px 26px}
+.mail{font-size:2.1em}
+.mail+p{margin-top:.6em}
+.ways{margin-top:1.2em}
+.bar{top:6px}
 }
-@media (max-width:599px) and (max-height:650px){
-.nums dd{font-size:36px}
-.two>div{padding-top:3px}
-}
-@media (max-width:599px) and (max-height:600px){
-.jobs .did{display:none}
-.groups{font-size:13px}
-.groups div{padding:.15em 0;line-height:1.3}
-.nums{margin:0 0 .2em}
-.say .to{margin-top:calc(var(--foot) + 6px)}
-.say .note{margin-top:2px;font-size:12px}
-:root{--lip:12px;--foot:8px;--band:12}
-.two{gap:4px}
-.two>div{padding-top:2px}
-.landing{--rest:calc(var(--w)*.34 + var(--f)*24 + var(--lip) + var(--foot) + 24px)}
-.facts p.less{display:none}
-.facts h2 a:before{font-size:1em}
-.facts>li{padding-left:3em}
-.part,.flip,#my-demos,#my-experience{--top:6px;--head:68px}
-.jobs{font-size:13px}
-.jobs li{line-height:1.32}
-.two p,.nums dt{font-size:13px;line-height:1.3}
-.nums dd{font-size:28px}
+@media (max-width:820px) and (max-height:520px) and (min-aspect-ratio:1/1){
+.landing,.part{--w:calc(var(--full) - 32px);--air:14px;column-gap:18px}
+.hello p{font-size:max(12px,var(--l)/17.4)}
+.board{--b:min(var(--l)/.84,(var(--h) - 190px)*1.36)}
+#my-contact .one{width:min(62%,(var(--h) - 235px)*1.17)}
+.to:has(.view){flex-direction:column;align-items:flex-start;gap:0}
+.facts li{grid-template-columns:12.2em 1fr}
+.facts{padding:12px 14px}
+.facts h2 a{gap:.6em}
+.facts p{font-size:12px}
+.facts p.links{display:none}
+.facts p a{padding:.45em 0;margin:-.45em 0}
+.bar{font-size:14px}
+.bar .get{display:none}
+.two dl{gap:.9em}
+.two>div{padding:8px 10px}
 }
 
 @supports (height:1svh) and (width:1cqw){
-.landing{--h:100svh;--full:100cqw}
-.part{min-height:100svh}
+.landing,.part{--h:100svh;--full:100cqw}
 }
 /* The arrival, see intro.js. At first the places of the seven keys are empty: a picture of the open switches covers each of
    them. The keys then come down one after the other. As a key clicks into place, its cover goes and its section appears. */
@@ -494,13 +453,13 @@ h2{font-size:23px}
 }
 @keyframes shade{0%{opacity:0;transform:translate(35%,-25%) scale(2.2)}100%{opacity:1;transform:none}}
 @keyframes rise{from{opacity:0;transform:translateY(1.4em)}to{opacity:1;transform:none}}
-/* Without the blur, or for visitors who prefer less transparency or more contrast, the sheets are solid. */
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
-:root{--float:linear-gradient(#f3f5fa,#f3f5fa)}
+/* A frame for visitors who prefer more contrast */
+@media (prefers-contrast:more),(forced-colors:active){
+:root{--soft:#2b334d}
+.card,.plain,.tools a,.two>div,.bar .get,.bar .top,.bar .pick,.bar .list{border:1px solid}
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
-:root{--sheet:linear-gradient(#fff,#fff);--clear:linear-gradient(#f3f5fa,#f3f5fa);--float:linear-gradient(#fff,#fff);--red-glass:linear-gradient(#b6170a,#b6170a);--dark-glass:linear-gradient(#080f2b,#080f2b)}
-.bar,.bar .pick,.bar .list{-webkit-backdrop-filter:none;backdrop-filter:none}
+.bar,.bar .pick,.bar .list{background:var(--table);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 @media (prefers-reduced-motion:reduce){
 .glide{scroll-behavior:auto}

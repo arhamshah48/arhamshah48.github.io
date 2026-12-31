@@ -2,6 +2,20 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.46.0 (2026-12-31)
+
+### Changed
+- A cleaner classic view. Each section is one card in the colour of the background, shaped only by soft light and a soft shadow. There are no frames, dividing lines or underlines, and red marks only what you can press and the current section.
+- All sections have the same layout: title and key on the left, the card on the right, and what to open next below the key. On phones, the title and key are on top and the button is at the bottom.
+- The first screen shows one or two short facts for each section instead of a paragraph.
+- The demos have simple icons instead of small screenshots.
+- The menu shows the current section pressed in, like a key.
+- The pages behind the homepage have the same soft cards and buttons.
+- The pictures of the red keys are rendered again, with clean edges and a softer shadow.
+
+### Removed
+- The liquid glass (`assets/glass.js`), and the screenshots of the demos on the homepage.
+
 ## 3.45.0 (2026-12-31)
 
 ### Changed
