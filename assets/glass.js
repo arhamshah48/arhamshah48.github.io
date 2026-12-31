@@ -1,6 +1,6 @@
-// The liquid glass of the classic view. Each sheet is a thick slab with rounded edges that bends what lies behind it, the
-// coloured light on the table and the key. It is drawn once for each size of the window and then stays a picture, so that the
-// page scrolls as fast as without it. Without WebGL, or for visitors who prefer less transparency, classic.css draws plain sheets.
+// The liquid glass of the classic view. Each sheet is a thick slab with round edges, which bend the key that lies under them and
+// mirror the light of the room. It is drawn once for each size of the window and then stays a picture, so that the page scrolls
+// as fast as without it. Without WebGL, or for visitors who prefer less transparency, classic.css draws plain sheets.
 (() => {
   const keypad = document.querySelector('.keypad');
   const plain = matchMedia('(prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active)');
@@ -12,6 +12,7 @@
   const FRAGMENT = `precision highp float;
 uniform sampler2D table;
 uniform vec2 size, texel;   // the sheet and one CSS pixel of the table's picture
+uniform vec4 words;          // the place of the content on the sheet: left, top, right, bottom
 uniform float scale, corner, band, around, frost;
 
 vec3 look(vec2 p) { return texture2D(table, (p + around) * texel).rgb; }
@@ -26,41 +27,36 @@ void main() {
 
   // The edge is round like a drop: steep at the outline, flat where the slab begins.
   float t = clamp(depth / band, 0., 1.), u = 1. - t;
-  float high = pow(max(1. - u * u * u * u, 1e-4), .25);
-  float steep = u * u * u / (high * high * high);
-  vec3 up = normalize(vec3(away * min(steep, 6.), 1.));
+  float high = pow(max(1. - u * u * u, 1e-4), 1. / 3.);
+  float steep = u * u / (high * high);
+  vec3 up = normalize(vec3(away * min(steep, 5.), 1.));
   vec3 ray = refract(vec3(0., 0., -1.), up, 1. / 1.5);
-  vec2 bend = ray.xy / -ray.z * band * (high + .55);
+  vec2 bend = ray.xy / -ray.z * band * (high + .8);
 
-  // Red bends less than blue at the edge. The middle is slightly frosted, so that text stays easy to read.
+  // Behind the content the glass is frosted and white, so that text stays easy to read. The rest is clear.
+  vec2 off = max(max(words.xy - p, p - words.zw), 0.);
+  float calm = smoothstep(band * 1.1, 0., length(off)) * smoothstep(.5, 1., t);
+
+  // Red bends less than blue at the edge.
   vec3 color = vec3(0.);
-  float soft = mix(.6, frost, smoothstep(.55, 1., t)), turn = 0.;
-  if (depth > band) {
-    for (int i = 0; i < 8; i++) {
-      turn += 2.39996;
-      color += look(p + vec2(cos(turn), sin(turn)) * sqrt((float(i) + .5) / 8.) * soft);
-    }
-    color /= 8.;
-  } else {
-    for (int i = 0; i < 10; i++) {
-      turn += 2.39996;
-      vec2 at = p + vec2(cos(turn), sin(turn)) * sqrt((float(i) + .5) / 10.) * soft;
-      color += vec3(look(at + bend * .93).r, look(at + bend).g, look(at + bend * 1.07).b);
-    }
-    color /= 10.;
+  float soft = mix(.7, frost, calm), turn = 0.;
+  for (int i = 0; i < 10; i++) {
+    turn += 2.39996;
+    vec2 at = p + vec2(cos(turn), sin(turn)) * sqrt((float(i) + .5) / 10.) * soft;
+    if (depth > band) color += look(at);
+    else color += vec3(look(at + bend * .88).r, look(at + bend).g, look(at + bend * 1.12).b);
   }
+  color /= 10.;
+  color = mix(color, vec3(1.), .12 * smoothstep(.4, 1., t) + .50 * calm);
 
-  // Clear at the edge, with a breath of white behind the text
-  float across = dot(p / size, vec2(.5));
-  color = mix(color, vec3(1.), smoothstep(.2, 1., t) * mix(.40, .26, across));
-
-  // The light comes from the top left. It shines on the outline there, and leaves the glass at the bottom right.
-  float to = dot(away, normalize(vec2(-.62, -.78)));
-  float body = pow(u, 1.6);
-  color *= mix(vec3(1.), vec3(.70, .75, .92), body * (.30 + .42 * smoothstep(.15, .8, abs(to))));
-  color += body * .26 * smoothstep(.1, 1., -to) * vec3(.9, .95, 1.);
-  float line = smoothstep(1.7, .5, abs(depth - .9));
-  color = mix(color, vec3(1.), line * (.42 + .58 * pow(abs(to), 1.4)));
+  // The light comes from the top left. Thick glass is darker where it turns away from the room. It mirrors the light on that
+  // side, and gathers it on the other side, where it leaves the glass.
+  float to = dot(away, normalize(vec2(-.6, -.8))), lit = smoothstep(-.2, .9, to), far = smoothstep(-.2, .9, -to);
+  color *= mix(vec3(1.), vec3(.42, .48, .62), pow(u, 1.5) * (.52 + .20 * lit));
+  color += exp(-pow((t - .20) * 11., 2.)) * lit * lit * vec3(.62);
+  color += smoothstep(0., .25, t) * pow(u, 1.2) * far * vec3(.33, .335, .35);
+  float line = smoothstep(1.6, .3, abs(depth - 1.1));
+  color = mix(color, vec3(1.), line * (.35 + .65 * abs(to)));
 
   float solid = clamp(depth * scale + .5, 0., 1.);
   gl_FragColor = vec4(clamp(color, 0., 1.) * solid, solid);
@@ -92,8 +88,8 @@ void main() {
   }
 
   // The picture in the background of an element
-  function picture(element, pseudo) {
-    const [, url] = getComputedStyle(element, pseudo).backgroundImage.match(/url\("?([^")]+)/) || [];
+  function picture(element) {
+    const [, url] = getComputedStyle(element).backgroundImage.match(/url\("?([^")]+)/) || [];
     if (!url) return null;
     if (!pictures.has(url)) pictures.set(url, new Promise((done) => {
       const image = new Image();
@@ -104,32 +100,16 @@ void main() {
     return pictures.get(url);
   }
 
-  // What lies behind a sheet: the table with its light, which fades at the top and at the bottom, then the key or the desk
-  function behind(section, sheet, things, wave, scale) {
+  // What lies behind a sheet: the table, and on it the key or the desk
+  function behind(section, sheet, things, scale) {
     const canvas = document.createElement('canvas'), pen = canvas.getContext('2d');
-    const { width, height } = section.getBoundingClientRect(), style = getComputedStyle(section);
+    const { width, height } = section.getBoundingClientRect();
     canvas.width = Math.round((sheet.width + AROUND * 2) * scale);
     canvas.height = Math.round((sheet.height + AROUND * 2) * scale);
     pen.scale(scale, scale);
     pen.translate(AROUND - sheet.left, AROUND - sheet.top);
-    const table = style.getPropertyValue('--table').trim();
-    pen.fillStyle = table;
+    pen.fillStyle = getComputedStyle(section).getPropertyValue('--table').trim();
     pen.fillRect(-width, -height, width * 3, height * 3);
-    if (wave) {
-      const fit = Math.max(width / wave.width, height / wave.height), w = wave.width * fit, h = wave.height * fit;
-      pen.save();
-      if (style.getPropertyValue('--mirror').trim() === '-1') { pen.translate(width, 0); pen.scale(-1, 1); }
-      pen.drawImage(wave, (width - w) / 2, (height - h) / 2, w, h);
-      pen.restore();
-      const fade = pen.createLinearGradient(0, 0, 0, height), stop = parseFloat(style.getPropertyValue('--fade')) / 100;
-      const first = section.matches('.landing');
-      fade.addColorStop(0, first ? `${table}00` : table);
-      fade.addColorStop(stop, `${table}00`);
-      fade.addColorStop(1 - stop, `${table}00`);
-      fade.addColorStop(1, table);
-      pen.fillStyle = fade;
-      pen.fillRect(-width, -height, width * 3, height * 3);
-    }
     for (const { image, left, top, width: w, height: h } of things) {
       const fit = Math.min(w / image.width, h / image.height);
       pen.drawImage(image, left + (w - image.width * fit) / 2, top + (h - image.height * fit) / 2, image.width * fit, image.height * fit);
@@ -140,7 +120,7 @@ void main() {
   async function draw(section) {
     const from = section.getBoundingClientRect();
     if (!from.width) return;
-    const wave = await picture(section, '::before'), things = [];
+    const things = [];
     for (const element of section.querySelectorAll('.one, .board')) {
       const image = await picture(element), r = element.getBoundingClientRect(), s = section.getBoundingClientRect();
       if (image && r.width) things.push({ image, left: r.left - s.left, top: r.top - s.top, width: r.width, height: r.height });
@@ -148,23 +128,24 @@ void main() {
     const canvases = slabs.get(section) || [];
     let used = 0;
     for (const element of section.querySelectorAll(SHEETS)) {
-      // classic.css gives the place of the sheet, which stands out as far on the left as on the right.
+      // classic.css gives the place of the sheet, around the content.
       const name = ['::before', '::after'].find((pseudo) => getComputedStyle(element, pseudo).content !== 'none');
       const place = name && getComputedStyle(element, name), width = parseFloat(place?.width), height = parseFloat(place?.height);
       if (!(width > 0 && height > 0) || place.position !== 'absolute') continue;
       const r = element.getBoundingClientRect(), s = section.getBoundingClientRect();
-      const sheet = { width, height, left: r.left - s.left - (width - r.width) / 2, top: r.top - s.top - (height - r.height) / 2 };
+      const sheet = { width, height, left: r.left - s.left + parseFloat(place.left), top: r.top - s.top + parseFloat(place.top) };
       const scale = Math.min(devicePixelRatio, 3, Math.sqrt(MOST / (width * height)));
       // The bars of a phone's browser come and go, which changes the window, but not the sheets.
       const now = [width, height, sheet.left, sheet.top, s.width, s.height, scale].map((n) => n.toFixed(1)).join();
       if (canvases[used]?.drawn === now) { used++; continue; }
-      const sharp = Math.min(scale, 1.6), table = behind(section, sheet, things, wave, sharp), style = getComputedStyle(section);
+      const sharp = Math.min(scale, 1.6), table = behind(section, sheet, things, sharp), style = getComputedStyle(section);
       const round = parseFloat(place.borderTopLeftRadius);
       light.width = Math.round(width * scale);
       light.height = Math.round(height * scale);
       gl.viewport(0, 0, light.width, light.height);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, table);
       gl.uniform2f(uniforms('size'), width, height);
+      gl.uniform4f(uniforms('words'), -parseFloat(place.left), -parseFloat(place.top), r.width - parseFloat(place.left), r.height - parseFloat(place.top));
       gl.uniform2f(uniforms('texel'), sharp / table.width, sharp / table.height);
       for (const [key, value] of [['scale', scale], ['corner', round], ['band', parseFloat(style.getPropertyValue('--band'))], ['around', AROUND], ['frost', parseFloat(style.getPropertyValue('--frost'))]]) gl.uniform1f(uniforms(key), value);
       gl.drawArrays(gl.TRIANGLES, 0, 3);

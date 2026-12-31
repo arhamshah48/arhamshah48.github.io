@@ -36,7 +36,7 @@ assets/      Homepage styles, drawings, menu and the resume
   intro.js           The arrival of the classic homepage: the keys drop onto the keyboard
   keypad.js, keypad/ The keys and the monitor, and their pictures, which are rendered in Blender
   glass.js           The sheets of liquid glass on the classic homepage, drawn with WebGL
-  icon.js, icon/     The tab icon, a glass key with a blinking cursor
+  icon.js, icon/     The tab icon, a small monitor with an A and a blinking cursor
   classic-pages.css  The classic view of all other pages, on top of their own styles
 demos/       One HTML page and one script for each demo
   ui.js              Helpers the demos share: building elements, tables, starting a worker

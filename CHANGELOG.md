@@ -2,6 +2,19 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.45.0 (2026-12-31)
+
+### Changed
+- Stronger liquid glass in the classic view. The sheets are thicker and reach over the keys, so that you see each key bend and shift inside the glass. Their round edges are dark on one side and gather the light on the other. White haze lies only behind the text.
+- More room in the classic view. Text stays away from the edge of the glass, the sheets are as wide as the menu bar, and there are fewer lines on phones.
+- The tab icon is a small monitor with an A and a blinking red cursor, like the monitor on the homepage.
+
+### Fixed
+- On computers, the keys of Work experience, Projects and Skills lay on top of the glass instead of under it.
+
+### Removed
+- The folds of blue and red light in the background of all pages.
+
 ## 3.44.0 (2026-12-30)
 
 ### Added
