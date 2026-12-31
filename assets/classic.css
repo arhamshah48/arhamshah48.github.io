@@ -152,14 +152,14 @@ header p{min-height:2.8em;margin-top:.6em;font-size:1.22em;line-height:1.4}
 .groups{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--f)*2.4) calc(var(--f)*3)}
 .groups dd{margin-top:.35em;text-wrap:pretty}
 
-/* Six switches, each with a round button */
-.tools{display:grid;grid-template-columns:repeat(3,1fr);gap:calc(var(--f)*1.4);padding:calc(var(--f)*1.9)}
-.tools a{display:flex;flex-direction:column;box-sizing:border-box;height:100%;min-height:calc(var(--f)*13);padding:calc(var(--f)*1.4);border-radius:calc(var(--f)*1.4);box-shadow:var(--in)}
-.tools svg{box-sizing:border-box;width:calc(var(--f)*3.6);height:calc(var(--f)*3.6);margin-bottom:auto;padding:calc(var(--f)*1.02);border-radius:50%;color:var(--ink);background:var(--card);box-shadow:var(--low);stroke-width:1.7;transition:color .15s,background .15s}
-.tools a:hover{color:inherit}
-.tools a:hover svg{color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509)}
-.tools b{margin-top:1em;line-height:1.3}
-.tools span{margin-top:.2em;font-size:max(12px,.9em);line-height:1.4;text-wrap:balance}
+/* The six demos. Each picture has no background of its own, so it seems to lie in the card. */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:calc(var(--f)*1.7) calc(var(--f)*1.4);padding:calc(var(--f)*1.9)}
+.tools a{display:flex;flex-direction:column;height:100%}
+.tools img{display:block;box-sizing:border-box;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;border-radius:calc(var(--f)*1.4);box-shadow:var(--in);transition:box-shadow .15s}
+.tools a:hover img{box-shadow:var(--low)}
+.tools a:active img{box-shadow:var(--in)}
+.tools b{margin:.75em .3em 0;line-height:1.3}
+.tools span{margin:.1em .33em 0;font-size:max(12px,.9em);line-height:1.4}
 
 .two{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--f)*1.4);padding:calc(var(--f)*1.9)}
 .two>div{display:flex;flex-direction:column;align-items:flex-start;padding:calc(var(--f)*1.8);border-radius:calc(var(--f)*1.4);box-shadow:var(--in)}
@@ -269,11 +269,11 @@ header p{white-space:nowrap;min-height:0;margin-top:.35em;font-size:clamp(13px,3
 .two .plain{grid-area:1/2;min-height:0;margin:0 -.2em 0 0;padding:.72em 1.1em;font-size:max(12.5px,.86em)}
 .two .plain:after{content:'';position:absolute;inset:0}
 .two .note{padding:0 .3em;font-size:max(12px,.8em);line-height:1.35}
-.tools{grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:calc(var(--f)*.9);align-content:stretch;padding:calc(var(--f)*.9)}
-.tools a{min-height:0;padding:calc(var(--f)*.8) calc(var(--f)*.95)}
-.tools svg{width:calc(var(--f)*2.5);height:calc(var(--f)*2.5);padding:calc(var(--f)*.68)}
-.tools b{margin-top:.5em}
-.tools span{font-size:min(var(--more),max(12px,.84em));line-height:1.32}
+.tools{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:calc(var(--f)*.9);align-content:stretch;padding:calc(var(--f)*.9) calc(var(--f)*.9) calc(var(--f)*1.2)}
+/* The picture gets the height that the text leaves. */
+.tools img{flex:1 1 1px;height:1px;min-height:0;aspect-ratio:auto;border-radius:calc(var(--f)*1.2)}
+.tools b{margin-top:.4em;font-size:min(1em,3.75vw);line-height:1.25;white-space:nowrap}
+.tools span{margin-top:0;font-size:min(var(--more),max(12px,min(.84em,3.2vw)));line-height:1.35;white-space:nowrap}
 /* The key takes the space that is left. */
 #my-contact{grid-template-rows:auto 1fr auto auto}
 #my-contact header{grid-area:1/1/2/3;align-self:start}
@@ -326,6 +326,8 @@ header p{white-space:nowrap;min-height:0;margin-top:.35em;font-size:clamp(13px,3
 }
 /* Narrow phones */
 @media (max-width:380px){
+.tools{gap:calc(var(--f)*.7);padding:calc(var(--f)*.7) calc(var(--f)*.7) var(--f)}
+.tools b,.tools span{margin-left:.1em;margin-right:0;letter-spacing:-.03em}
 .to{gap:8px}
 .solid,.plain,.view{font-size:14px}
 .solid,.plain{padding:.95em 1.15em}
@@ -357,10 +359,9 @@ header p{min-height:0;margin-top:.3em;font-size:14px}
 .groups{gap:12px 22px}
 .groups dd{margin-top:.1em;font-size:12px;line-height:1.35}
 .tools,.two{gap:10px;padding:12px}
-.tools a{min-height:0;padding:10px 12px}
-.tools svg{width:28px;height:28px;padding:7px}
-.tools b{margin-top:6px}
-.tools span{display:none}
+.tools img{height:calc((var(--h) - 190px)/2);aspect-ratio:auto;border-radius:14px}
+.tools b{margin-top:5px;font-size:13px;white-space:nowrap}
+.tools span,.tools .more{display:none}
 .two>div{padding:10px 14px}
 .two dl{display:flex;gap:1.2em;margin:.3em 0 .5em}
 .two dl div{gap:.4em}
@@ -385,6 +386,8 @@ header p{min-height:0;margin-top:.3em;font-size:14px}
 .facts h2 a{gap:.6em}
 .facts p{font-size:12px}
 .facts p.links{display:none}
+.tools{gap:8px 6px;padding:10px}
+.tools b{margin-left:0;font-size:12px;letter-spacing:-.02em}
 .facts p a{padding:.45em 0;margin:-.45em 0}
 .bar{font-size:14px}
 .bar .get{display:none}
@@ -456,7 +459,7 @@ header p{min-height:0;margin-top:.3em;font-size:14px}
 /* A frame for visitors who prefer more contrast */
 @media (prefers-contrast:more),(forced-colors:active){
 :root{--soft:#2b334d}
-.card,.plain,.tools a,.two>div,.bar .get,.bar .top,.bar .pick,.bar .list{border:1px solid}
+.card,.plain,.tools img,.two>div,.bar .get,.bar .top,.bar .pick,.bar .list{border:1px solid}
 }
 @media (prefers-reduced-transparency:reduce),(prefers-contrast:more){
 .bar,.bar .pick,.bar .list{background:var(--table);-webkit-backdrop-filter:none;backdrop-filter:none}

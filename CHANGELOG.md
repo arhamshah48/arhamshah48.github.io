@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.48.0 (2026-12-31)
+
+- The demos of the classic view show a picture of each tool again, in place of an icon. The pictures are new, come from the
+  demo pages as they look now, and lie in the soft cards without a frame or a background of their own.
+
 ## 3.47.0 (2026-12-31)
 
 - The sections of the classic view have no buttons below their cards any more. Each job, certificate and group of skills opens
