@@ -79,7 +79,7 @@ function start() {
       while (order.length) {
         const n = order.shift(), picture = new Image();
         // The version keeps a browser from mixing these with older pictures it has stored.
-        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.17`, import.meta.url).href;
+        picture.src = new URL(`desk/${String(n).padStart(3, '0')}.webp?v=3.51`, import.meta.url).href;
         await picture.decode().then(() => { pictures[n] = picture; if (n === 0) show(0); }, () => {}); // A missing one is skipped.
         left -= 1;
         // Every second picture is enough to start.

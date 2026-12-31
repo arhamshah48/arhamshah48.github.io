@@ -2,6 +2,15 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.51.0 (2026-12-31)
+
+- The colourful view has the same details as the classic view and the resume: the month and year each qualification was
+  completed, what HeaderHound does, two positive findings among the seven of the network assessment, and a link to GitHub.
+- The computer in the film at the end shows the current resume, without a phone number. Nothing else in the film has changed.
+- On small phones held sideways, the cards of the colourful view are no longer cut off. On short phones, all six groups of
+  skills fit on the screen.
+- The line below the motto no longer breaks before or after a separator. On phones, the lists of skills read as sentences.
+
 ## 3.50.0 (2026-12-31)
 
 - The switch between the two views has left the first screen of the classic view, where the resume is now the only button. A
