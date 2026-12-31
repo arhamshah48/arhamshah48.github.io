@@ -26,6 +26,11 @@ svg{fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round}
 /* The colourful view */
 main>section,#up,.corner,#menu{display:none!important}
 
+/* The way to the colourful view, a quiet line below the ways to get in touch */
+.to-colour{display:block;min-height:44px;margin:.8em 0 -.8em;padding:0;color:var(--soft);font-size:max(13px,.86em);line-height:1.4;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1px;text-underline-offset:.3em}
+.to-colour:hover{color:var(--red)}
+.to-colour[hidden]{display:none}
+
 /* The most important button is red, the others have the colour of the table. */
 .solid,.plain{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-height:44px;padding:.86em 1.45em;border-radius:1.6em;font-size:max(15px,1em);font-weight:600;letter-spacing:-.015em;line-height:1.2;white-space:nowrap;transition:box-shadow .15s}
 .solid,.solid:hover{color:#fff;background:linear-gradient(145deg,#c62a1c,#b01509);box-shadow:var(--glow)}
@@ -34,10 +39,6 @@ main>section,#up,.corner,#menu{display:none!important}
 .plain:active,.bar .get:active,.bar .top:active{box-shadow:var(--in)}
 
 /* The switch */
-.view{display:inline-flex;align-items:center;gap:.7em;min-height:44px;padding:0;font-size:max(15px,1em);line-height:1;white-space:nowrap}
-.view[hidden]{display:none}
-.view i{position:relative;width:3em;height:1.7em;border-radius:1em;background:linear-gradient(145deg,#a91408,#c62a1c);box-shadow:inset 2px 2px 5px #6b0a0299,-2px -2px 5px #fff,2px 2px 5px #a3acc566}
-.view i:before{content:'';position:absolute;top:.17em;right:.17em;width:1.36em;height:1.36em;border-radius:1em;background:linear-gradient(145deg,#fff,#e4e7ef);box-shadow:1px 2px 4px #6b0a0280}
 
 /* Every screen has the same layout: the title and a picture on one side, one card on the other. --f is the size of the text.
    Every size follows from it, from the window and from --l, the width of the side with the title. */
@@ -189,11 +190,7 @@ header p{min-height:2.8em;margin-top:.6em;font-size:1.22em;line-height:1.4}
 @media (max-width:1120px) and (min-aspect-ratio:1/1),(max-height:520px) and (min-aspect-ratio:1/1){
 .landing,.part{--w:calc(var(--full) - var(--f)*4);--l:calc(var(--w)*.3);column-gap:calc(var(--f)*3.4)}
 .facts li{grid-template-columns:13em 1fr auto;column-gap:.8em}
-.to{gap:8px}
 .to .solid{padding:.86em 1.1em}
-.view{gap:.45em;letter-spacing:-.02em}
-.view i{width:2.7em;height:1.6em}
-.view i:before{top:.16em;width:1.28em;height:1.28em}
 .jobs b{grid-row:1/3}
 .jobs .did{display:none}
 .jobs .when{grid-row:2}
@@ -205,9 +202,7 @@ header p{min-height:2.8em;margin-top:.6em;font-size:1.22em;line-height:1.4}
 .landing,.part{--l:calc(var(--w)*.33)}
 .facts li{column-gap:.7em}
 .facts p.links{gap:.8em}
-.to{gap:6px}
 .to .solid{font-size:13px}
-.view{gap:.35em;font-size:13px}
 }
 
 /* Phones and tablets: one column. The title and its key, the card, and what to open next at the bottom, near the thumb.
@@ -295,6 +290,7 @@ header p{white-space:nowrap;min-height:0;margin-top:.35em;font-size:clamp(13px,3
 }
 /* Phones: the menu is one button near the thumb. It names the section on the screen and opens the list of all of them. */
 @media (max-width:599px){
+.to .solid{flex:1}
 :root{--over:0px;--under:60px}
 .bar{inset:auto calc(var(--pad)*.42) 12px auto;display:block;height:auto;padding:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:16px;transform:translateY(160%);pointer-events:none}
 .bar .pick,.bar .list{background:#eceff5f0;box-shadow:var(--up);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);pointer-events:auto}
@@ -318,23 +314,17 @@ header p{white-space:nowrap;min-height:0;margin-top:.35em;font-size:clamp(13px,3
 .bar .top{width:46px}
 }
 @media (max-width:480px){
-.to{gap:8px}
 .to .solid{padding-right:1.25em;padding-left:1.25em}
-.view{gap:.5em;letter-spacing:-.02em}
-.view i{width:2.7em;height:1.6em}
-.view i:before{top:.16em;width:1.28em;height:1.28em}
 }
 /* Narrow phones */
 @media (max-width:380px){
 .tools{gap:calc(var(--f)*.7);padding:calc(var(--f)*.7) calc(var(--f)*.7) var(--f)}
 .tools b,.tools span{margin-left:.1em;margin-right:0;letter-spacing:-.03em}
-.to{gap:8px}
-.solid,.plain,.view{font-size:14px}
+.solid,.plain{font-size:14px}
 .solid,.plain{padding:.95em 1.15em}
-.view{gap:.45em;letter-spacing:-.02em}
 }
 @media (max-width:340px){
-.solid,.plain,.view{font-size:13px}
+.solid,.plain{font-size:13px}
 .solid,.plain{padding:1.1em 1.05em}
 }
 
@@ -380,7 +370,6 @@ header p{min-height:0;margin-top:.3em;font-size:14px}
 .hello p{font-size:max(12px,var(--l)/17.4)}
 .board{--b:min(var(--l)/.84,(var(--h) - 190px)*1.36)}
 #my-contact .one{width:min(62%,(var(--h) - 235px)*1.17)}
-.to:has(.view){flex-direction:column;align-items:flex-start;gap:0}
 .facts li{grid-template-columns:12.2em 1fr}
 .facts{padding:12px 14px}
 .facts h2 a{gap:.6em}

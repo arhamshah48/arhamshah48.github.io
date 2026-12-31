@@ -44,16 +44,15 @@
   }
 
   document.addEventListener('DOMContentLoaded', () => {
-    const buttons = [...document.querySelectorAll('.view')], sections = [...document.querySelectorAll('main > section')];
+    // The colourful view has a switch, the classic view has a link in its contact section.
+    const buttons = [...document.querySelectorAll('.view,.to-colour')], sections = [...document.querySelectorAll('main > section')];
     const parts = [...document.querySelectorAll('.keypad .part')];
-    let from = '';
 
     // Each part of the keypad names the sections it stands for, so that an address such as #projects works in both views.
     const partFor = (id) => parts.find((part) => part.dataset.for.split(' ').includes(id));
     function twin(id) {
       if (view === 'classic') return partFor(id)?.id;
-      const names = parts.find((part) => part.id === id)?.dataset.for.split(' ');
-      return names?.includes(from) ? from : names?.[0];
+      return parts.find((part) => part.id === id)?.dataset.for.split(' ')[0];
     }
     function go(id) {
       const place = document.getElementById(id);
@@ -64,22 +63,22 @@
     function follow() { const id = twin(location.hash.slice(1)); if (id) go(id); }
 
     async function change() {
-      // The visitor stays in the place they were reading.
-      const here = (view === 'classic' ? parts : sections).findLast((place) => place.getBoundingClientRect().top < innerHeight / 2)?.id;
+      // The colourful view opens at its start. On the way back, the visitor stays in the place they were reading.
+      const here = sections.findLast((place) => place.getBoundingClientRect().top < innerHeight / 2)?.id;
       view = view === 'classic' ? 'colourful' : 'classic';
       remember();
       await loaded();
       apply();
-      if (parts.length) go(twin(here));
-      if (view === 'classic') from = here;
-      // The switch that was pressed belongs to the view that is gone. Its counterpart takes over the focus.
+      if (view === 'colourful') history.replaceState(null, '', location.pathname);
+      // On phones, the colourful sections scroll inside the page, which scrollTo on the window would not reach.
+      go(view === 'classic' ? twin(here) : sections[0]?.id);
+      // The button that was pressed belongs to the view that is gone. Its counterpart takes over the focus.
       buttons.find((button) => button.getClientRects().length)?.focus({ preventScroll: true });
     }
     loaded().then(follow);
     addEventListener('hashchange', follow);
 
     buttons.forEach((button) => {
-      button.setAttribute('aria-checked', String(view === 'classic'));
       button.hidden = false;
       button.addEventListener('click', change);
     });

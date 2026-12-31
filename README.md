@@ -2,7 +2,7 @@
 
 The source of [arhamshah48.github.io](https://arhamshah48.github.io), my portfolio site. It covers my experience and education, two academic security assessments and six demos that run in the browser. The homepage is a desk with a monitor and a keyboard, which has a red key for each section: Work experience, Education, Projects, Demos, Skills and Contact. The first screen lists all six sections beside the desk. A key types its title on the monitor, like a terminal, and leads to a screen with more. When the page opens, the red keys drop onto the keyboard and bring their sections with them.
 
-This is the classic view, in white, blue-black and deep red. A switch on the homepage turns the whole site into a colourful view with drawings and music. Its homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music. [`?view=colourful`](https://arhamshah48.github.io/?view=colourful) at the end of an address opens the site that way, and `?view=classic` leads back.
+This is the classic view, in white, blue-black and deep red. A link in the contact section turns the whole site into a colourful view with drawings and music, and a switch there leads back. Its homepage opens with my ID card, a computer whose menu explains everyday security problems in plain words, and a piano keyboard that moves with the music. [`?view=colourful`](https://arhamshah48.github.io/?view=colourful) at the end of an address opens the site that way, and `?view=classic` leads back.
 
 The site is static: plain HTML, CSS and JavaScript, with no framework and no build step. The Python and PostgreSQL demos run on the visitor's device through WebAssembly, so there is no server to maintain or attack.
 

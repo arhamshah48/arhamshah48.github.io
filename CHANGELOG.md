@@ -2,6 +2,12 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.50.0 (2026-12-31)
+
+- The switch between the two views has left the first screen of the classic view, where the resume is now the only button. A
+  line in the contact section leads to the colourful view, which opens at its start and keeps its switch back.
+- On phones, the resume button on the first screen is as wide as the text above it.
+
 ## 3.49.0 (2026-12-31)
 
 - Mobile Alert Triage has a new layout. The six alerts stand in a row above the open alert, the evidence and the decision are
