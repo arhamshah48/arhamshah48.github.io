@@ -2,6 +2,11 @@
 
 The first number changes with a redesign, the second with new features and the third with fixes or wording. Small releases from the same day are grouped, with the version of each change in brackets.
 
+## 3.52.0 (2027-01-01)
+
+- Classic view: it shows what can be clicked. The email address, LinkedIn and GitHub have a red line below them, as links on
+  the other pages do, and the rows of the first screen that open a section have the small arrow of the rows further down.
+
 ## 3.51.0 (2026-12-31)
 
 - The colourful view has the same details as the classic view and the resume: the month and year each qualification was
